@@ -25,6 +25,7 @@ They complement your coding assistant. An assistant such as Claude Code, Codex o
 ## Quickstart
 
 ```bash
+pipx install "poetry>=2.0,<3"
 pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.14.3"
 ```
 

@@ -1,9 +1,3 @@
-# the quickstart of the build manual runs the tests of the service it creates
-pytest>=8
-fastapi>=0.111
-structlog
-tenacity
-pybreaker
 # the site and the PDFs
 zensical==0.1.7
 markdown>=3.7
