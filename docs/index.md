@@ -6,7 +6,7 @@
 
 ![Your application uses E2A, and E2A uses the model provider, the managed platform or the agent framework you choose](assets/fits.svg)
 
-[See where E2A fits, and what each layer does](why.md)
+[See where E2A fits, and what each layer does](why.md) · [Follow one settlement exception from question to posting](settlement.md)
 
 ## Create a governed agent
 
