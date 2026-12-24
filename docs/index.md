@@ -239,6 +239,8 @@ These rules are not new ideas. They come from enterprise systems that move money
 
 ![E2A has three doors: run, build and connect](assets/family.svg)
 
+[How the parts fit](architecture.md) shows which package uses which, and follows one request through them.
+
 | Component | What it is for | Read |
 |---|---|---|
 | E2A CQRS | Change and read business data with no model deciding | [Manual](cqrs/index.md) |

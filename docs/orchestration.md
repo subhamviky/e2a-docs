@@ -210,6 +210,7 @@ confirmed {'t1-adjust-invoice-7': 20}
 
 - Use a provider's model service here. A managed agent runtime has its own loop, so it is refused. It fits [inside a normal E2A agent](why.md#three-ways-to-combine).
 - The samples use prepared model steps. Evaluate the answers, cost and speed with your own model and questions.
+- Every class and parameter is in the [API reference](adaptive-reference.md).
 - The [design document](https://github.com/subhamviky/e2a-orchestration/blob/main/docs/design/E2A_ORCHESTRATION_DESIGN.md) lists every challenge with its test.
 
 ## What the four results mean

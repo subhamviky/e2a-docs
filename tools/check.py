@@ -132,7 +132,7 @@ if __name__ == '__main__':
     ran, seen = samples(), links('--online' in sys.argv)
     connections()
     build_service()
-    for tool in ('reference.py', 'providers.py'):
+    for tool in ('reference.py', 'components.py', 'providers.py', 'versions.py'):
         done = subprocess.run([sys.executable, str(ROOT / 'tools' / tool), '--check'], capture_output=True, text=True)
         if done.returncode:
             problems.append(done.stderr.strip()[-600:])

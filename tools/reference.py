@@ -103,7 +103,7 @@ def groups():
 def page():
     found = groups()
     shown = sum(role != 'internal' for _, rows in found for _, role, _ in rows)
-    out = ['# API reference', '',
+    out = ['# E2A Core API', '',
            f"All {shown} public names of E2A Core {PIN['version']}. Import each one from `e2a`: `from e2a import BaseAgent`.", '',
            '| Mark | Meaning |', '|---|---|', '| **Call this** | A function or object you use as it is |',
            '| **Implement this** | A class you subclass; write the hooks, and leave the public methods alone |',

@@ -20,6 +20,7 @@ nav:
   - Get started:
       - E2A documentation: index.md
       - Where E2A fits: why.md
+      - How the parts fit: architecture.md
       - Quickstart: core/quickstart.md
       - One exception, end to end: settlement.md
       - Versions: versions.md
@@ -48,6 +49,10 @@ nav:
       - Compare the profiles: providers/profiles.md
   - Reference:
       - E2A Core API: core/reference.md
+      - E2A CQRS API: cqrs/reference.md
+      - Adaptive agents API: adaptive-reference.md
+      - Requests and commands: build/requests.md
+      - E2A AI-DLC API: build/aidlc-reference.md
 plugins: [search]
 markdown_extensions:
   - tables

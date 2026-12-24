@@ -158,4 +158,4 @@ A query is shorter: tenant, governance, cache, and the database only when the ca
 | `RECOVERY_REQUIRED` | An earlier attempt may have worked | Reconcile it with the ledger first |
 | `FAILED_FINAL` | It cannot succeed as it is | Correct the request |
 
-Next: [how-to guides](guides.md). The full design, with every method, is in the [CQRS playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md).
+Next: [how-to guides](guides.md) and the [API reference](reference.md). The design behind it is in the [CQRS playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md).

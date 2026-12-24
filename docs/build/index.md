@@ -26,7 +26,7 @@ They complement your coding assistant. An assistant such as Claude Code, Codex o
 
 ```bash
 pipx install "poetry>=2.0,<3"
-pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.17.0"
+pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.17.1"
 ```
 
 It needs Python 3.12 and `poetry`. No account is needed: `aidlc-build` works from templates, so it is offline and gives the same result each time.
@@ -104,4 +104,4 @@ The generated classes are normal E2A classes, so the [Core guides](../core/guide
 
 `E2A_VERIFIED` means that all three passed. `retryable` in a failed report says whether the same request can work later, or must be corrected first.
 
-Next: [how-to guides](guides.md) for changes, upgrades and pull requests.
+Next: [how-to guides](guides.md) for changes, upgrades and pull requests, and [every field and option](requests.md).
