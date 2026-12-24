@@ -10,3 +10,11 @@ boto3>=1.40
 openai>=3.0
 google-genai>=3.0
 google-auth>=2.30
+# the stores and messages of the cloud profiles: the same lists as the gcp and azure extras
+google-cloud-firestore>=2.16
+google-cloud-pubsub>=2.21
+google-cloud-secret-manager>=2.20
+azure-identity>=1.19
+azure-cosmos>=4.7
+azure-servicebus>=7.12
+azure-keyvault-secrets>=4.8
