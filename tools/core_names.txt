@@ -1,0 +1,188 @@
+# Every public name of the e2a package. A name missing here fails the build.
+# role: call = you use it; implement = you subclass it; type = you receive or pass it; error = you catch it; internal = left out on purpose
+## Agents
+create_governed_agent | call | One call for a read-only agent with a required answer check (experimental).
+BaseAgent | implement | One governed agent run. You write the hooks; `run()` owns the order and the controls.
+LLMOnlyAgent | implement | For text, audio, image or document input with no tool or retrieval. Uses its own set of hooks.
+PreparedResponse | type | Returned from `_build_messages` when the answer already exists, so no model is called.
+TurnBudget | call | Caps the model calls, tool calls, tokens, cost and time of one adaptive turn.
+LocalAgentExecutor | call | Runs specialist agents in a bounded worker pool, with no waiting queue.
+LocalAgentDelegate | call | Lets one agent call one named specialist, with its own narrower settings.
+SpecialistModelBudget | type | The token and price limits given to a delegated specialist.
+DelegatedRuntime | implement | Connects an agent runtime managed by a provider. Read-only tools only.
+## Workflows and approval
+BaseWorkflow | implement | A business process: steps, one claim per request, pause and resume.
+Steps | call | The ordered steps of a workflow.
+Step | call | One agent run in a workflow. `material=True` marks the step that changes data.
+Route | call | A step whose agent is chosen by a field of the state.
+operation_digest | call | A fingerprint of exactly what a person approved.
+verify_approval | call | Checks that the approved operation still matches the current facts.
+ArgumentSource | type | Where an argument of a proposed action came from.
+SourceKind | type | The kinds of source an argument can have.
+## Request and access
+RequestContext | type | Who is asking, for which tenant, with which key, deadline and settings. Read-only.
+ReadAccess | type | `io_read`: calls read-only tools and hands out named resources.
+ModifyAccess | type | `io_modify`: calls tools that change data, always with an idempotency key.
+MessageLog | type | The structured log of the run. Hooks add events to it.
+FailedKeys | type | The items that failed, so a batch can continue without them.
+Deadline | type | The time left for the whole request, shared by every step.
+## Tools
+BaseToolService | implement | A client for one tool or service, with timeout, retry and a typed result.
+RestToolService | implement | The REST version of `BaseToolService`.
+MCPToolService | implement | The Model Context Protocol version, over HTTP.
+BaseMCPServer | implement | Publishes your tool services as an MCP server.
+CapabilityRegistry | call | Lists business capabilities and the implementations allowed to serve them.
+CapabilitySpec | type | One business capability: its version, input, output and risk.
+ImplementationBinding | type | One implementation of a capability, and which versions it serves.
+CapabilityRequest | type | A request for a capability by business name, not by tool name.
+CapabilityReadTool | call | Exposes a read-only capability as an ordinary tool.
+IntentRouter | call | Suggests which capability fits a request. It never runs anything itself.
+CapabilityRoute | type | Connects an intent to one capability and version.
+RouteBinding | type | What a route may run, and the smallest confidence it accepts.
+RouteDecision | type | The router's suggestion.
+## Governance stages
+BaseGovernanceFramework | implement | Holds the ordered stages and the tool policy of an application.
+IngressStage | implement | A check before the model or a tool runs.
+EgressStage | implement | A check on the answer before the caller sees it.
+CapacityStage | call | Refuses work when the service is full or a dependency is down.
+InflightLimiter | call | Counts the requests in progress for `CapacityStage`.
+TokenBudgetStage | call | Stops before another model call when the token budget is used.
+FirewallStage | call | Refuses known injection patterns and masks sensitive input. Reads `state['query']` by default.
+ApprovalStage | call | Pauses for a person when your rule says so.
+SandboxStage | call | Requires a sandbox setting before a pending MCP tool runs.
+RedactionStage | call | Masks sensitive text in the answer.
+compile_redactions | call | Turns masking rules into the form the stages expect.
+redact_text | call | Applies masking rules to one text.
+ManagedGuardrailStage | implement | Uses a provider's guardrail service on the input.
+ManagedGuardrailEgressStage | implement | Uses a provider's guardrail service on the answer.
+GuardrailVerdict | type | What a guardrail service said about a text.
+BaseValidationService | implement | Checks the request before any agent runs.
+ValidationResult | type | Valid or not, with the errors.
+## Models
+BaseLLMAgentService | implement | The one gateway to a model: limits, retries, caching and accounting. Provider adapters subclass it.
+Message | type | One message, in the same shape for every provider.
+ModelResult | type | What an adapter returns, in the same shape for every provider.
+ToolCall | type | A tool the model asked for.
+ToolDeclaration | type | A tool described to the model.
+Usage | type | Tokens in, out and cached.
+StopReason | type | Why the model stopped.
+schema_errors | call | Lists where a value breaks a JSON schema.
+build_profile_llm | call | The model of a profile, or a simulated one when no profile is set.
+REASONING_EFFORTS | type | The accepted reasoning effort values.
+DLP_MARKER | internal | The mark left where the model gateway masked text.
+## Retrieval
+RAGPipeline | implement | Both sides of retrieval in one object.
+BaseRAGPipeline | implement | The read side: retrieve, rerank and check an answer.
+BaseIndexingPipeline | implement | The write side: split, embed and store documents.
+BaseEmbeddingModel | implement | One embedding model for both sides.
+BaseVectorIndex | implement | One index, separated by tenant.
+BaseReranker | implement | Reorders the hits for a question.
+PagedIndex | call | Walks a list of ids page by page.
+check_dimensions | call | Refuses an index built for another vector size.
+## Providers and configuration
+bindings_from_profile | call | Loads a provider profile. This is where you choose a provider.
+Bindings | type | The objects a profile connects. `config()` feeds a run; `verify()` checks features at start.
+Profile | type | The content of a profile.
+register_provider_package | call | Allows a package's classes to be named in a profile.
+register_capability | call | Adds a feature name that a provider package can declare.
+capabilities_of | call | The features an object declares.
+resolve_config | call | Reads one setting: call, then config, environment, profile, default.
+scoped_config | call | The settings for one agent or tenant.
+register_config_key | call | Adds your own setting to the registry.
+unknown_config_keys | call | Finds misspelled settings.
+config_reference_markdown | call | Writes the full list of settings as a table.
+env_example | call | Writes an example environment file.
+ConfigKey | type | One registered setting.
+E2A_CONFIG | type | The registry of all settings.
+## Stores, locks and messages
+BaseIdempotencyStore | implement | One owner per request key, so a repeat does not run twice.
+BaseCheckpointStore | implement | Where a paused workflow waits for a decision.
+BaseTransactionalStore | implement | Versioned reads and writes that detect a conflict.
+BaseCacheStore | implement | A cache with a lifetime per entry.
+BaseDistributedLock | implement | A lock that expires, with a token that shows who holds it.
+LeaseHandle | type | Proof that you hold a lock.
+ClaimResult | type | What a claim on a request key returned.
+ClaimStatus | type | Claimed, in progress, replayed, conflict, recovery required or failed.
+CommitResult | type | Whether a versioned write was committed.
+BaseMessageBroker | implement | Publish and receive on one message broker.
+BrokerMessage | type | One delivered message.
+IdempotentConsumer | implement | Handles a repeated message once.
+BaseOutboxStore | implement | Saves an event in the same transaction as the data.
+BaseOutboxSweeper | implement | Sends saved events that were not sent yet.
+BrokerOutboxSweeper | call | The sweeper for an outbox store and a broker.
+BaseReconciliationService | implement | Settles requests whose result is unknown.
+BaseWebhookDispatcher | implement | Sends signed webhooks.
+BaseSchemaTransformer | implement | Converts events between versions.
+InMemoryBroker | call | A broker for tests, in one process.
+InMemoryOutboxStore | call | An outbox for tests, in one process.
+## Conversation and memory
+ConversationStore | implement | Versioned conversation history per tenant and participant.
+Conversation | type | One conversation at one version.
+ConversationMessage | type | One stored message with its evidence.
+EvidenceRef | type | A pointer to a source and its version.
+WorkflowRef | type | A pointer to a workflow and its status.
+InMemoryConversationStore | call | Conversation history for tests.
+BaseMemoryManager | implement | Chooses what an agent remembers between turns.
+BasePromptRegistry | implement | Supplies prompts by name and version.
+## Identity and credentials
+BaseIdentityResolver | implement | Turns verified token claims into an identity.
+ClaimMapIdentityResolver | call | The resolver driven by a mapping in the configuration.
+Identity | type | The tenant, subject and roles of the caller.
+require_roles | call | Refuses a caller who lacks a role.
+BaseCredentialProvider | implement | Supplies credentials for tools and gateways.
+TokenCredentialProvider | call | The simple version: one bearer token from the settings.
+## Resilience
+ResiliencePolicy | call | Retry, circuit breaker and bulkhead for one dependency.
+RetryBudget | call | Limits retries to a share of normal traffic.
+CircuitBreaker | call | Stops calling a dependency that keeps failing.
+Bulkhead | call | Limits the calls in progress to one dependency.
+validate_capacity | call | Checks that the worker, pool and queue sizes fit together.
+run_sync | call | Runs an async call from normal code.
+classify_error | call | Says what kind of failure an upstream call had.
+ErrorClass | type | The kind of failure, and how long to wait.
+is_retryable | call | Whether the same request may succeed if it is sent again.
+outcome_of | call | Reads the typed outcome of a tool result.
+PhysicalOutcome | type | `COMMITTED`, `NOT_COMMITTED` or `UNKNOWN`. Evidence, not the model's word.
+## Evaluation and telemetry
+EvalOutcome | type | A score, whether it passed, and why.
+score_case | call | Scores one test case against the state of a run.
+calibration_report | call | Compares a grader's scores with human verdicts.
+promote_candidates | call | Picks production records worth a regression test.
+BaseOnlineEvaluator | implement | Receives finished runs for scoring, outside the request.
+ScoringOnlineEvaluator | call | Scores finished runs in the background.
+RecordingOnlineEvaluator | call | Writes finished runs to a file.
+OutboxOnlineEvaluator | call | Sends finished runs through the outbox.
+BaseObservability | implement | Exports traces, metrics and logs.
+E2A_METRICS | type | The names of the metrics E2A emits.
+## Delivery
+BasePipeline | implement | A release pipeline with the framework's own checks.
+BaseInfraProvisioner | implement | Produces and checks infrastructure for a deployment.
+OrderOpsValidationService | internal | An example validator.
+GCPInfraProvisioner | internal | An example provisioner.
+## Errors
+GovernanceRefusal | error | Any refusal by a stage. Carries `code`, `stage`, `reason` and `retryable`.
+CapacityRefusal | error | The service is full. Can be retried.
+TokenBudgetRefusal | error | The token budget is used.
+FirewallRefusal | error | The input was refused.
+SandboxRefusal | error | A sandbox is required.
+ToolRefusal | error | A tool call was refused.
+ToolDenied | error | This agent may not use this tool.
+MaterialToolRefused | error | A tool that changes data was offered to a managed runtime.
+IdentityRefused | error | The caller's identity is missing or not enough.
+ApprovalRequired | error | Not a failure: the run waits for a person.
+ResumeRefused | error | The decision was refused: unknown, already made, or not allowed for this person.
+DehydrationInterrupt | error | Not a failure: the signal that a workflow is pausing.
+NFRViolationError | error | A measured limit was broken. The next four are kinds of it.
+AdmissionTimeout | error | No free capacity within the allowed wait.
+DeadlineExceeded | error | The request ran out of time.
+CircuitOpenError | error | The dependency is failing, so the call was not tried.
+BulkheadFullError | error | Too many calls to one dependency.
+ConcurrencyConflict | error | Someone else changed the data first.
+ConversationConflict | error | Someone else added to the conversation first.
+BudgetExceeded | error | The adaptive turn reached a limit.
+DelegatedTurnLimit | error | A managed runtime asked for too many tool calls.
+ModelRefusal | error | The model declined for policy reasons.
+StructuredOutputInvalid | error | The structured answer does not match its schema.
+StructuredOutputUnsupported | error | This model does not offer structured output.
+CapabilityError | error | The deployment needs a feature that nothing provides.
+CapabilityReadUnavailable | error | A capability's source is unavailable for now.

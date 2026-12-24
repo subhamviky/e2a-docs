@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Installs the versions in pins.json. The provider package is installed without its own pin on E2A,
+# because that pin can name a tag that does not exist yet while a release is being prepared.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+pin() { python -c "import json; p = json.load(open('pins.json'))['$1']; print(f\"git+https://github.com/{p['repo']}.git@{p['ref']}\")"; }
+pip install -q -r tools/requirements.txt
+pip install -q "e2a-framework @ $(pin core)"
+pip install -q --no-deps "e2a-adapters @ $(pin core)#subdirectory=adapters" "e2a-managed-providers @ $(pin providers)"

@@ -1,0 +1,5 @@
+{
+  "note": "What this site documents and tests against. 'ref' is a commit until the version is tagged; then it is the tag.",
+  "core": {"repo": "subhamviky/e2a-framework", "version": "v1.20.0", "ref": "a25420624bd3973cce6f8a8a435981737c599942"},
+  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.3.1", "ref": "92dcc4cfc2b4aba4d190cb117d46569b24aecab6"}
+}

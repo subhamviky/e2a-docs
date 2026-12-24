@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Your application calls E2A, which has three doors: run, build and connect. The connect door leads to the provider you choose." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16">
+<rect width="760" height="400" rx="12" fill="#f4f8fa"/>
+<g text-anchor="middle" fill="#14283a">
+<rect x="230" y="18" width="300" height="50" rx="8" fill="#fff" stroke="#5b6b7a"/><text x="380" y="49" font-weight="600">Your business application</text>
+<path d="M380 68v24" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="100" width="712" height="176" rx="10" fill="#e3f3f2" stroke="#007a78" stroke-width="2"/>
+<text x="380" y="126" font-weight="700" fill="#005c5a">E2A: tenant, policy, approval, safe repeats, evidence</text>
+<g>
+<rect x="44" y="144" width="212" height="114" rx="8" fill="#fff" stroke="#007a78"/><text x="150" y="172" font-weight="700">Run</text><text x="150" y="198">E2A Core</text><text x="150" y="220">E2A CQRS</text><text x="150" y="242">Orchestration</text>
+<rect x="274" y="144" width="212" height="114" rx="8" fill="#fff" stroke="#007a78"/><text x="380" y="172" font-weight="700">Build</text><text x="380" y="198">E2A AI-DLC</text><text x="380" y="220">P0, G2C</text><text x="380" y="242">A2C</text>
+<rect x="504" y="144" width="212" height="114" rx="8" fill="#fff" stroke="#007a78"/><text x="610" y="172" font-weight="700">Connect</text><text x="610" y="198">Managed providers</text><text x="610" y="220">Cloud adapters</text><text x="610" y="242">Profiles</text>
+</g>
+<path d="M610 276v28" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="312" width="712" height="70" rx="8" fill="#fff" stroke="#5b6b7a"/>
+<text x="380" y="340" font-weight="600">The provider you choose</text><text x="380" y="364">Models, search, guardrails, agent runtimes, stores, queues</text>
+</g>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#5b6b7a"/></marker></defs>
+</svg>

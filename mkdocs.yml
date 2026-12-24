@@ -1,0 +1,41 @@
+# Built with Zensical, which reads this MkDocs-style file.
+site_name: E2A documentation
+site_url: https://subhamviky.github.io/e2a-docs/
+site_description: The E2A family of frameworks - run governed AI applications, build software with AI, connect managed services
+repo_url: https://github.com/subhamviky/e2a-docs
+repo_name: e2a-docs
+copyright: Independent reference engineering with synthetic data. No affiliation with or endorsement by any named provider is implied.
+theme:
+  name: material
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: lucide/moon, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: lucide/sun, name: Light mode}
+  features: [navigation.sections, navigation.footer, navigation.top, content.code.copy, toc.follow, search.highlight]
+nav:
+  - Home: index.md
+  - E2A Core:
+      - Overview: core/index.md
+      - Quickstart: core/quickstart.md
+      - Concepts: core/concepts.md
+      - How-to guides: core/guides.md
+      - API reference: core/reference.md
+      - Limits and evidence: core/limits.md
+  - Providers:
+      - Choose a provider: providers/index.md
+      - Provider profiles: providers/profiles.md
+  - Versions: versions.md
+plugins: [search]
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+extra_css: [assets/e2a.css]
+extra_javascript: [assets/providers.js, assets/e2a.js]
