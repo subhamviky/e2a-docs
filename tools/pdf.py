@@ -18,7 +18,7 @@ BOOKS = {
                          ['index.md', 'why.md', 'settlement.md', 'providers/index.md', 'providers/profiles.md', 'providers/gemini_api.md', 'providers/google_vertex.md', 'providers/openai_azure.md',
                           'providers/anthropic_bedrock.md', 'providers/anthropic_claude_platform_aws.md', 'providers/ogx_aws.md', 'versions.md']),
     'E2A_Core_Manual': ('E2A Core Manual', 'Run one AI-assisted request under enterprise rules',
-                        ['core/index.md', 'core/quickstart.md', 'core/concepts.md', 'core/guides.md', 'core/limits.md', 'core/reference.md']),
+                        ['core/index.md', 'core/quickstart.md', 'core/concepts.md', 'core/guides.md', 'core/limits.md', 'java.md', 'core/reference.md']),
     'E2A_CQRS_and_Adaptive_Agents_Manual': ('E2A CQRS and Adaptive Agents', 'Change and read data with fixed rules, and let a model collect evidence safely',
                                             ['cqrs/index.md', 'cqrs/guides.md', 'orchestration.md']),
     'E2A_Build_Manual': ('E2A Build Manual', 'Create a service that follows the rules, and keep every change inside them', ['build/index.md', 'build/guides.md']),

@@ -19,7 +19,7 @@ If your code already knows what to read, [`create_governed_agent`](core/quicksta
 ## Install
 
 ```bash
-pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.4.4"
+pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.5.0"
 ```
 
 It needs Python 3.12, and installs the matching E2A Core.
@@ -212,10 +212,17 @@ confirmed {'t1-adjust-invoice-7': 20}
 - The samples use prepared model steps. Evaluate the answers, cost and speed with your own model and questions.
 - The [design document](https://github.com/subhamviky/e2a-orchestration/blob/main/docs/design/E2A_ORCHESTRATION_DESIGN.md) lists every challenge with its test.
 
-## Known limits
+## What the four results mean
 
-| Limit | What to do |
-|---|---|
-| `refused` can be returned although the posting was made, when a later step is refused or the same change is submitted again ([issue 25](https://github.com/subhamviky/e2a-orchestration/issues/25)). | Bind a workflow whose only changing step is the last one. After `refused`, look in the ledger before a new request. |
-| A question can fail when the model asks for two reads in one reply ([issue 26](https://github.com/subhamviky/e2a-orchestration/issues/26)). | Set `adaptive_concurrency` to the number of reads you expect in one reply. |
-| Read parameters named `config` or `run_manager` do not arrive ([issue 27](https://github.com/subhamviky/e2a-orchestration/issues/27)). | Use other names. |
+| `Status` | What happened | What to do |
+|---|---|---|
+| `CONFIRMED` | Your `readback` found the change in the ledger | Nothing |
+| `PENDING` | A second person must decide | Wait |
+| `REFUSED` | Nothing was sent | A new request is safe |
+| `UNKNOWN` | It is not clear | Look in the ledger before a new request |
+
+A later step, such as a notification, never hides the result of the posting.
+
+## Good names for read parameters
+
+LangChain keeps `config`, `run_manager` and `self` for itself. E2A refuses a logical read with such a field when the agent is built, so choose other names.

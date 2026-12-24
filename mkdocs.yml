@@ -28,6 +28,7 @@ nav:
       - Concepts: core/concepts.md
       - How-to guides: core/guides.md
       - Evidence and limits: core/limits.md
+      - E2A for Java: java.md
   - E2A CQRS:
       - Overview and quickstart: cqrs/index.md
       - How-to guides: cqrs/guides.md
