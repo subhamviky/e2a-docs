@@ -1,6 +1,6 @@
 # Versions
 
-Install the packages from one row. pip refuses a mix, because each package names the exact E2A version it was tested with.
+Install the packages from one row. pip refuses most mixes, because orchestration, the managed providers and A2C each name one exact E2A version. The adapters accept several, so take them from the same tag as Core.
 
 | Set | E2A Core | Adapters | Orchestration | Managed providers | A2C |
 |---|---|---|---|---|---|
