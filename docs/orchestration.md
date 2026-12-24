@@ -211,3 +211,11 @@ confirmed {'t1-adjust-invoice-7': 20}
 - Use a provider's model service here. A managed agent runtime has its own loop, so it is refused. It fits [inside a normal E2A agent](why.md#three-ways-to-combine).
 - The samples use prepared model steps. Evaluate the answers, cost and speed with your own model and questions.
 - The [design document](https://github.com/subhamviky/e2a-orchestration/blob/main/docs/design/E2A_ORCHESTRATION_DESIGN.md) lists every challenge with its test.
+
+## Known limits
+
+| Limit | What to do |
+|---|---|
+| `refused` can be returned although the posting was made, when a later step is refused or the same change is submitted again ([issue 25](https://github.com/subhamviky/e2a-orchestration/issues/25)). | Bind a workflow whose only changing step is the last one. After `refused`, look in the ledger before a new request. |
+| A question can fail when the model asks for two reads in one reply ([issue 26](https://github.com/subhamviky/e2a-orchestration/issues/26)). | Set `adaptive_concurrency` to the number of reads you expect in one reply. |
+| Read parameters named `config` or `run_manager` do not arrive ([issue 27](https://github.com/subhamviky/e2a-orchestration/issues/27)). | Use other names. |

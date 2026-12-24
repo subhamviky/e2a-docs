@@ -148,3 +148,11 @@ The idempotency store and the transactional store must be shared by all instance
 | `BaseObservability`, `BaseGovernanceFramework`, `BaseValidationService` and `ValidationResult` exist in both profiles | For CQRS, import them from `e2a_cqrs_base`. |
 | A slow command | It is reported in the log as `command_latency_slo_breached` and still returns its result. |
 | A slow query | It raises `NFRViolationError`, because nothing was changed and it is safe to ask again. |
+
+## Known limits
+
+| Limit | What to do |
+|---|---|
+| If the cache update fails after a saved command, a repeat runs the command again ([issue 117](https://github.com/subhamviky/e2a-framework/issues/117)). | Catch cache errors inside `_synchronize_cache`, and use the version check. |
+| A command that is cancelled before it saves is recorded as done ([issue 116](https://github.com/subhamviky/e2a-framework/issues/116)). | Catch the cancellation in your service, set the outcome to `UNKNOWN` and reconcile. |
+| With DynamoDB or Firestore, a saved change can be reported as `CONFLICT` when its answer is lost ([issue 115](https://github.com/subhamviky/e2a-framework/issues/115)). | Load the data and check whether your change is already there before you decide again. |

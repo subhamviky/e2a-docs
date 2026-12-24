@@ -27,6 +27,7 @@ Would you like to try one of these with your own scenario? [Tell me about it](ht
 |---|---|
 | A posting can repeat when the same step raises an error after it posted ([issue 106](https://github.com/subhamviky/e2a-framework/issues/106)). The fix is prepared for v1.20.1. | Do nothing in `_act` after the posting that can fail. Let the target system also recognise the key. |
 | A request that is repeated while a workflow waits for approval can post again, if a posting step comes before the approval ([issue 107](https://github.com/subhamviky/e2a-framework/issues/107)). The fix is prepared for v1.20.1. | Put the approval before the first step that changes data, as in the guide. |
+| With DynamoDB or Firestore, a saved write can be reported as a conflict when its answer is lost ([issue 115](https://github.com/subhamviky/e2a-framework/issues/115)). | Read the record and check for your own change before you decide again. |
 | `run()` and `execute()` are synchronous. | Use a worker thread in an async web service. |
 | Model requests per minute are counted in each process. | Set `llm_replica_count`, so E2A gives each instance its share. |
 | `_evaluate_output` and `_fallback` are needed for a model step, but Python does not enforce them when the class is created. | Add the `AgentContract` tests, or use `create_governed_agent`. |
