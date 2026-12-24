@@ -4,10 +4,10 @@ Install the packages from one row. pip refuses a mix, because each package names
 
 | Set | E2A Core | Adapters | Orchestration | Managed providers | A2C |
 |---|---|---|---|---|---|
-| **This documentation** | v1.20.1 | 1.13.0, same tag as Core | v0.4.3 | v0.3.2 | v1.14.3 |
-| Before | v1.20.0 | 1.13.0, same tag as Core | v0.4.2 | v0.3.1 | v1.14.2 |
+| **This documentation** | v1.20.2 | 1.13.1, same tag as Core | v0.4.4 | v0.3.3 | v1.14.4 |
+| Before | v1.20.1 | 1.13.0, same tag as Core | v0.4.3 | v0.3.2 | v1.14.3 |
 
-Take the first row. It fixes two cases of a repeated posting, and services built with A2C now install the current E2A. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) names the changes in behaviour.
+Take the first row. It closes three cases in which a posting or its event could be lost or repeated. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) names the changes in behaviour.
 
 | You want | Install |
 |---|---|

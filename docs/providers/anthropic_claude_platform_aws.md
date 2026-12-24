@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export AWS_REGION=us-east-1
 export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
 ```
@@ -87,4 +87,4 @@ E2A refuses to give such a runtime a tool that changes data. Tools that you conf
 
 - **Not in this profile:** hybrid search, MCP gateway.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.3.2/docs/design/anthropic/ANTHROPIC_OPERATED_CLAUDE_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.3.3/docs/design/anthropic/ANTHROPIC_OPERATED_CLAUDE_DESIGN.md).

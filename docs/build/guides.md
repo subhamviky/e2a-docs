@@ -120,7 +120,7 @@ Add two fields to `a2c_sdlc` in the request:
 
 ```json
 {"provider_profile": "anthropic_bedrock",
-  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"}
+  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"}
 ```
 
 The generated tests keep using the offline model, so they need no account.
