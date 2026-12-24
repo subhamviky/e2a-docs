@@ -1,13 +1,21 @@
 # Versions
 
-Install the packages from one row. pip refuses most mixes, because orchestration, the managed providers and A2C each name one exact E2A version. The adapters accept several, so take them from the same tag as Core.
+These versions belong together, and this site is tested with them. pip refuses most mixes, because some packages name one exact version of another. The adapters accept several versions of Core, so take both from the same tag.
 
-| Set | E2A Core | Adapters | Orchestration | Managed providers | A2C |
-|---|---|---|---|---|---|
-| **This documentation** | v1.22.0 | 1.14.0, same tag as Core | v0.5.2 | v0.4.1 | v1.17.0 |
-| Before | v1.20.2 | 1.13.1, same tag as Core | v0.5.1 | v0.4.0 | v1.14.5 |
+<!-- table:begin (tools/versions.py writes this part) -->
+| Package | Version | Python | Needs exactly | Reference |
+|---|---|---|---|---|
+| `e2a-framework` | 1.22.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.14.0 (tag `v1.22.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.5.2 | 3.12+ | e2a-framework 1.22.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.4.1 | 3.12+ | e2a-framework 1.22.0, e2a-adapters 1.14.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.17.1 | 3.11+ | e2a-framework 1.22.0 | [Requests and commands](build/requests.md) |
+| `e2a-java` | 1.21.0 | Java 21 |  | [E2A for Java](java.md) |
+<!-- table:end -->
 
-Take the first row. It closes gaps in approvals, credentials, tenant checks and message handling, so some behaviour is stricter.
+The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.20.2 with adapters 1.13.1, orchestration v0.5.1, managed providers v0.4.0 and A2C v1.14.5.
+
+Upgrade to the current set. It closes gaps in approvals, credentials, tenant checks and message handling, so some behaviour is stricter.
 
 ## Moving to Core v1.22.0
 
@@ -34,5 +42,4 @@ The changelogs name every change: [Core](https://github.com/subhamviky/e2a-frame
 | A model provider | `e2a-managed-providers` with the provider's extra |
 | A LangChain agent under E2A's rules | `e2a-orchestration[adaptive]` |
 | AI-DLC, P0, G2C and A2C | `a2c-framework` |
-
-Core needs Python 3.11 or newer. Orchestration and the managed providers need 3.12. **For Java 21**, use e2a-java 1.21.0: see [E2A for Java](java.md).
+| A service in Java | `e2a-java`: see [E2A for Java](java.md) |

@@ -1,0 +1,97 @@
+# The public names of CQRS, the adaptive agents and AI-DLC. A name or a required hook that is missing here fails the build.
+# @page | title | introduction          a page
+# @module name                           where the next names live
+# Name | role | text                     roles: see tools/core_names.txt
+# Name.method | shown | text             the method with its parameters; a function shows them by itself
+# Name.hook | hook | text                what you write; "Required" comes from the code
+@page cqrs/reference.md | E2A CQRS API | core | The public names of E2A CQRS. They come with `e2a-framework`, but have their own module.
+@module e2a_cqrs_base
+BaseOrchestrator | implement | The one entrance for commands and queries. It owns the key, the approval, the deadline and the log.
+BaseOrchestrator.execute | shown | Runs one command or query. The state needs a `tenant_id`. Returns the state with the result or a `status`.
+BaseOrchestrator.resume | shown | Decides a command that waits for a person: `decision` is `{'approved': bool, 'decided_by': str}`. Raises `ResumeRefused`.
+BaseOrchestrator._is_read_scenario | hook | `True` when the request only reads.
+BaseOrchestrator._get_query_service | hook | The service that answers this read.
+BaseOrchestrator._get_command_service | hook | The service that runs this command.
+BaseOrchestrator._generate_idempotency_key | hook | The business key, used when the caller sends none.
+BaseOrchestrator._handle_error | hook | React to an error.
+BaseOrchestrator._authorize_decision | hook | Who may decide. By default a named person who is not the requester.
+BaseOrchestrator._request_fingerprint | hook | What makes two requests with the same key the same request.
+BaseOrchestrator._replayable_result | hook | What a repeat gets back.
+BaseCommandService | implement | One kind of change. It checks the input, applies your rule and saves.
+BaseCommandService.mutate | shown | Runs the command without the orchestrator. Useful in tests; a service calls `execute()`.
+BaseCommandService._execute_business_logic | hook | Your rule. Return the new version of the data.
+BaseCommandService._execute_outbox_commit | hook | Save the event for other systems.
+BaseCommandService._synchronize_cache | hook | Replace the old cached copy.
+BaseCommandService._entity_key | hook | The storage key of the changed record. It turns on the version check.
+BaseCommandService._commit_versioned | hook | Your own save, for example the change and its event in one write.
+BaseQueryService | implement | One kind of read, through a cache.
+BaseQueryService.fetch | shown | Runs the read without the orchestrator.
+BaseQueryService._generate_cache_key | hook | The cache key. Start it with the tenant.
+BaseQueryService._execute_db_read | hook | The read from the database.
+BaseQueryService._read_from_cache | hook | Your own cache. Not used when `config['cache_store']` is set.
+BaseQueryService._write_to_cache | hook | Your own cache. Not used when `config['cache_store']` is set.
+BaseGovernanceFramework | implement | The checks before any service runs. Not the class of the same name in `e2a`.
+BaseGovernanceFramework._requires_approval | hook | `True` when a second person must decide this command.
+BaseGovernanceFramework._execute_semantic_firewall | hook | Screen the request. Return it, or raise an error.
+BaseGovernanceFramework._verify_sandbox_profile | hook | Check the place where an external call runs.
+BaseGovernanceFramework._circuit_breaker | hook | `True` when a failing system should not be called.
+BaseGovernanceFramework._dehydrate_state_to_perimeter | hook | Called when a command starts to wait, for example to tell the approvers.
+BaseObservability | implement | Sends the log of a request to your tools. Not the class of the same name in `e2a`.
+BaseObservability._ship_logs | hook | Send the log entries.
+BaseObservability._emit_metrics | hook | Send the counts of commands, queries, cache hits and errors.
+BaseObservability._export_traces | hook | Send the trace.
+BaseValidationService | implement | Checks a request before the orchestrator. Not the class of the same name in `e2a`.
+BaseValidationService.validate | shown | Returns a `ValidationResult`.
+ValidationResult | type | The answer of a validation: a dictionary that can be sent as an HTTP 400 body.
+@page adaptive-reference.md | Adaptive agents API | orchestration | The public names of `e2a-orchestration`. Each one has its own import path.
+@module e2a_orchestration.adaptive.agents
+AdaptiveEvidenceAgent | call | Lets a model choose reads for one question, inside E2A's limits. Use a new object for each question.
+AdaptiveEvidenceAgent.__init__ | shown | `authorize`, `redact` and `evaluate` are your functions. `reuse_prepared_answer=True` checks the model's last answer directly and saves one call.
+AdaptiveEvidenceAgent.investigate | shown | Answers the question. Returns the state with `response`, `evaluation` and `adaptive_usage`.
+@module e2a_orchestration.adaptive.middleware
+Prices | type | The highest price of a token, in millionths of a dollar, and the size of an answer.
+Turn | internal | The accounting of one question.
+@module e2a_orchestration.adaptive.chat_model
+GovernedChatModel | internal | Connects E2A's model service with LangChain.
+canonical | internal | Turns a LangChain message into E2A's form.
+@module e2a_orchestration.tools.governed_tools
+Read | type | A tool that the model may read: its description, what the model sees of the result, and the cost.
+LogicalRead | type | A read by business capability instead of by tool name.
+Query | type | The input of a `Read`: one text.
+wrap | internal | Puts a read under E2A's rules.
+@module e2a_orchestration.tools.retrieval
+RetrievalTool | call | Offers an E2A retrieval pipeline as a read, always with the tenant.
+@module e2a_orchestration.dispatch
+Dispatcher | call | Turns a proposal into an approved change. It accepts only operations that you registered.
+Dispatcher.submit | shown | Checks the proposal and starts its workflow. Returns an `Outcome`, normally `PENDING`.
+Dispatcher.decide | shown | Records the decision of a second person. `reviewed_digest` proves what that person saw.
+Binding | type | Everything the dispatcher must know about one operation. [Its fields](orchestration.md#turn-a-proposal-into-an-approved-change)
+Proposal | type | An operation, the revision of its record, and the facts with their sources.
+Outcome | type | A `Status`, with a `checkpoint_id` when someone must decide.
+Status | type | `CONFIRMED`, `PENDING`, `REFUSED` or `UNKNOWN`. [What each one means](orchestration.md#what-the-four-results-mean)
+@module e2a_orchestration.conversation
+converse | call | One turn of a conversation. It saves the turn only when the answer was accepted. Raises `ConversationConflict` when the version is old or another turn runs.
+Answer | type | The text, the new version of the conversation, and whether the answer was verified.
+@page build/aidlc-reference.md | E2A AI-DLC API | core | The build pipeline as Python, for a platform team that offers builds as a service. For one build, use the command [`aidlc-build`](requests.md#aidlc-build). The module comes with `e2a-framework` and needs `a2c-framework`.
+@module ai_dlc_pipeline
+AIDLCPipelineOrchestrator | call | Runs one build: G2C and P0, then A2C, then the verification.
+AIDLCPipelineOrchestrator.execute_pipeline | shown | Runs the request and returns an `AIDLCPipelineResult`. With an `idempotency_store`, two builds of the same project never run together.
+AIDLCPipelineRequest | type | The request. [What to fill in](requests.md#the-request). The pipeline writes `build_key`, `generator_key` and `correlation_id` itself.
+AIDLCPipelineResult | type | The result. Look at `success`, `phase_reached`, `errors` and `retryable` first.
+PipelineStateRecord | type | One saved state of a build, in `config['pipeline_state_store']`.
+AIDLCStaticPipeline | implement | The checks of phase C. The default accepts everything: set your own as `config['static_pipeline']`, or `E2A_VERIFIED` proves nothing. `aidlc-build` brings one.
+AIDLCStaticPipeline._run_static_security_scans | hook | Search the project for secrets and unsafe code.
+AIDLCStaticPipeline._execute_test_suite | hook | Run the tests of the project.
+AIDLCStaticPipeline._verify_scaffold_contracts | hook | Check the classes against E2A's rules.
+AIDLCStaticPipeline._run_rag_eval | hook | Not used in a build.
+AIDLCStaticPipeline._compile_artifact | hook | Not used in a build; the CI of the project does it.
+AIDLCStaticPipeline._run_dynamic_security_checks | hook | Not used in a build; the CI of the project does it.
+AIDLCStaticPipeline._execute_deployment_rollout | hook | Not used in a build; the CI of the project does it.
+AIDLCSagaCompensator | implement | Cleans up after a failed build. The defaults delete nothing; they only report the action, so write the hooks for your storage and set yours as `config['saga_compensator']`.
+AIDLCSagaCompensator.compensate | shown | Called by the orchestrator. It touches only the failed work of the same build.
+AIDLCSagaCompensator._delete_scaffold | hook | Delete a project that was not completed.
+AIDLCSagaCompensator._delete_inherited_class | hook | Delete the classes of a failed generation.
+AIDLCSagaCompensator._delete_object | hook | Delete one object from your storage.
+AIDLCSagaCompensator._delete_a2c_artifacts | hook | Delete the files that A2C wrote.
+AIDLCSagaCompensator._revert_git_branch | hook | Remove the branch of the build.
+AIDLCSagaCompensator._route_to_dlq | hook | Tell someone about the failed build.

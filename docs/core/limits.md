@@ -11,6 +11,27 @@ Core is evolving. This page shows what supports it today, what comes next, and w
 | Store contracts | The AWS, Google Cloud and Azure stores run the same contract tests against emulators |
 | Google Cloud | Parts of the family ran there in short trials in November and December 2026, with synthetic data |
 
+## What E2A does and what you do
+
+E2A runs inside your service, so the work is shared.
+
+| Topic | What E2A does | What you do |
+|---|---|---|
+| Identity | Reads the user, tenant and roles from a verified token ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_v170.py)) | Set up the sign-in, and refuse requests without a token |
+| Tenants | Puts the tenant on each request, search and store key ([test](https://github.com/subhamviky/e2a-framework/blob/main/reference/e2a/port_contract.py)) | Filter by tenant in your own tools and tables |
+| Approval | Pauses, and refuses the requester as approver ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_approval_entrance.py)) | Say what needs an approval, and show it to the right people |
+| Repeats | One owner for each key; the first result is returned again ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_step_failure.py)) | Choose the key, and pass it to your ledger |
+| Unclear outcome | Marks it `UNKNOWN` and does not send it again ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_contract.py)) | Compare it with the ledger, then settle the key |
+| Hostile text | Screens the question with your patterns, and gives a reading agent no tool that changes data ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_governance_stages.py)) | Keep the patterns and the tool lists current |
+| Personal data | Masks what your patterns match, and card numbers in answers ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_v175.py)) | Define the patterns, how long data is kept, and who may read the logs |
+| Secrets | Reads them from the cloud's secret store, and finds secrets in the code at release ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_release_gate.py)) | Create, limit and renew them |
+| Answer quality | Uses no answer that fails your check ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_governed_agent.py)) | Write the check and an evaluation set, and run it again after a change of model |
+| Load and cost | Limits time, retries, parallel calls and the budget of a turn ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_adaptive_contracts.py)) | Set the limits, test under load, and scale the service |
+| Events | Saves the event with the change, and parks what cannot be published ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_v1220.py)) | Run the sweep on a schedule, and set an alert on `parked` |
+| Evidence | Records the checks, tool calls and outcomes of each run ([test](https://github.com/subhamviky/e2a-framework/blob/main/tests/test_v190.py)) | Store the record as long as your auditors need it |
+| Recovery | Continues from the stored claims and checkpoints | Back up the stores and the ledger, and practise a restore |
+| Compliance | Offers controls that support it | Assess your process; E2A has no certificate |
+
 ## What comes next
 
 The patterns are [well proven in enterprise systems](../why.md#built-on-proven-enterprise-patterns). E2A's own evidence comes from the tests above, and grows with each release. The next steps are:

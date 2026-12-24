@@ -1,4 +1,4 @@
-# API reference
+# E2A Core API
 
 All 168 public names of E2A Core v1.22.0. Import each one from `e2a`: `from e2a import BaseAgent`.
 

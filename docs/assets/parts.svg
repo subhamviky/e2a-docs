@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="Your service uses e2a-orchestration, e2a-managed-providers and e2a-framework. Orchestration, the managed providers, the adapters and a2c-framework use e2a-framework. a2c-framework writes your service. The AI-DLC module in e2a-framework calls a2c-framework." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16">
+<rect width="760" height="500" rx="12" fill="#f4f8fa"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#44596a"/></marker></defs>
+<g fill="none" stroke="#44596a" stroke-width="2" marker-end="url(#p)">
+<path d="M144 78v52"/><path d="M380 78v52"/><path d="M40 78v282"/>
+<path d="M144 208v152"/><path d="M380 208v34"/><path d="M380 306v54"/>
+<path d="M600 208v152"/><path d="M690 396v-188"/>
+<path d="M636 130V48h-92" stroke-dasharray="7 5"/>
+</g>
+<g text-anchor="middle" fill="#14283a">
+<rect x="24" y="18" width="514" height="60" rx="8" fill="#fff" stroke="#44596a"/><text x="281" y="43" font-weight="700">Your service</text><text x="281" y="65">your agents, rules, tools and ledger</text>
+<text x="650" y="42" font-size="14">writes</text>
+<g fill="#e3f3f2" stroke="#007a78"><rect x="64" y="132" width="180" height="76" rx="8"/><rect x="274" y="132" width="212" height="76" rx="8"/><rect x="274" y="244" width="212" height="62" rx="8"/><rect x="516" y="132" width="220" height="76" rx="8"/></g>
+<text x="154" y="162" font-weight="700">Orchestration</text><text x="154" y="188" font-size="14">a model chooses reads</text>
+<text x="380" y="162" font-weight="700">Managed providers</text><text x="380" y="188" font-size="14">models and platforms</text>
+<text x="380" y="270" font-weight="700">Adapters</text><text x="380" y="292" font-size="14">stores, messages, secrets</text>
+<text x="626" y="162" font-weight="700">Build tools</text><text x="626" y="188" font-size="14">P0, G2C and A2C</text>
+<rect x="24" y="362" width="712" height="118" rx="10" fill="#007a78"/>
+<text x="250" y="388" fill="#fff" font-weight="700">The package e2a-framework</text>
+<g fill="#fff"><rect x="44" y="402" width="250" height="60" rx="7" fill="#005c5a"/><text x="169" y="427" font-weight="700">E2A Core</text><text x="169" y="449" font-size="14">agents, workflows, approval</text>
+<rect x="312" y="402" width="196" height="60" rx="7" fill="#005c5a"/><text x="410" y="427" font-weight="700">E2A CQRS</text><text x="410" y="449" font-size="14">commands and reads</text>
+<rect x="526" y="402" width="190" height="60" rx="7" fill="#005c5a"/><text x="621" y="427" font-weight="700">AI-DLC</text><text x="621" y="449" font-size="14">one build, in order</text></g>
+</g>
+</svg>

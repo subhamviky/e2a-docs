@@ -1,8 +1,9 @@
 {
-  "note": "What this site documents and tests against. 'ref' is a commit until the version is tagged; then it is the tag.",
-  "core": {"repo": "subhamviky/e2a-framework", "version": "v1.22.0", "ref": "v1.22.0"},
+  "note": "What this site documents and tests against. 'ref' is a commit until the version is tagged; then it is the tag. 'needs' names the packages that must have the version given here; tools/versions.py compares all of it with the installed packages.",
+  "core": {"repo": "subhamviky/e2a-framework", "version": "v1.22.0", "ref": "v1.22.0", "package": "e2a-framework", "python": "3.11", "needs": [], "reference": ["core/reference.md", "cqrs/reference.md", "build/aidlc-reference.md"]},
+  "adapters": {"repo": "subhamviky/e2a-framework", "version": "1.14.0", "ref": "v1.22.0", "package": "e2a-adapters", "python": "3.11", "needs": [], "reference": ["providers/profiles.md"]},
   "java": {"repo": "subhamviky/e2a-framework", "version": "1.21.0", "ref": "v1.21.0"},
-  "orchestration": {"repo": "subhamviky/e2a-orchestration", "version": "v0.5.2", "ref": "v0.5.2"},
-  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.4.1", "ref": "v0.4.1"},
-  "a2c": {"repo": "subhamviky/a2c-framework", "version": "v1.17.0", "ref": "v1.17.0"}
+  "orchestration": {"repo": "subhamviky/e2a-orchestration", "version": "v0.5.2", "ref": "v0.5.2", "package": "e2a-orchestration", "python": "3.12", "needs": ["core"], "reference": ["adaptive-reference.md"]},
+  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.4.1", "ref": "v0.4.1", "package": "e2a-managed-providers", "python": "3.12", "needs": ["core", "adapters"], "reference": ["providers/profiles.md"]},
+  "a2c": {"repo": "subhamviky/a2c-framework", "version": "v1.17.1", "ref": "v1.17.1", "package": "a2c-framework", "python": "3.11", "needs": ["core"], "reference": ["build/requests.md"]}
 }
