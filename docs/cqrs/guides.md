@@ -67,7 +67,7 @@ Refused: the invoice is now at version 2
 
 The refused change wrote no event. The cloud stores in `e2a-adapters` offer the same `outbox` argument for DynamoDB, Firestore and Cosmos DB.
 
-Without this, the command saves the change first and calls `_execute_outbox_commit` second. If the second step fails, the change stays and the event is missing.
+Without this, the command saves the change first and calls `_execute_outbox_commit` second. If the second step fails, the change stays and the event may be missing. A repeat then gets `RECOVERY_REQUIRED`, so that a person or your reconciliation job can complete it.
 
 ## Protect against two editors
 
@@ -147,12 +147,6 @@ The idempotency store and the transactional store must be shared by all instance
 | An approval by a second person | Use a [Core workflow](../core/guides.md#change-data-with-an-approval). Its pause and `resume()` check who decides. |
 | `BaseObservability`, `BaseGovernanceFramework`, `BaseValidationService` and `ValidationResult` exist in both profiles | For CQRS, import them from `e2a_cqrs_base`. |
 | A slow command | It is reported in the log as `command_latency_slo_breached` and still returns its result. |
+| The cache cannot be updated after a save | The command still returns its result. The log has `cache_sync_failed`: set an alert, because the old entry lives until its time limit. |
+| A command is cancelled | Its key stays in progress until the lease ends, then a repeat gets `RECOVERY_REQUIRED`. |
 | A slow query | It raises `NFRViolationError`, because nothing was changed and it is safe to ask again. |
-
-## Known limits
-
-| Limit | What to do |
-|---|---|
-| If the cache update fails after a saved command, a repeat runs the command again ([issue 117](https://github.com/subhamviky/e2a-framework/issues/117)). | Catch cache errors inside `_synchronize_cache`, and use the version check. |
-| A command that is cancelled before it saves is recorded as done ([issue 116](https://github.com/subhamviky/e2a-framework/issues/116)). | Catch the cancellation in your service, set the outcome to `UNKNOWN` and reconcile. |
-| With DynamoDB or Firestore, a saved change can be reported as `CONFLICT` when its answer is lost ([issue 115](https://github.com/subhamviky/e2a-framework/issues/115)). | Load the data and check whether your change is already there before you decide again. |

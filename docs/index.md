@@ -18,7 +18,7 @@ One agent, any provider. Choose a tab: only the install line, the settings and t
 <details open markdown="1"><summary>Offline, no key</summary>
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.1"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.2"
 ```
 
 <!-- run -->
@@ -48,7 +48,7 @@ ACCEPTED - Billed 20 more than agreed.
 <details markdown="1"><summary>Gemini API</summary>
 
 ```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export GEMINI_API_KEY="your key"
 ```
 
@@ -75,7 +75,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Gemini on Google Cloud</summary>
 
 ```bash
-pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export GOOGLE_CLOUD_PROJECT=my-project
 ```
 
@@ -102,7 +102,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>OpenAI on Azure</summary>
 
 ```bash
-pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
 export LLM_MODEL_ID=my-deployment
 ```
@@ -130,7 +130,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude on Bedrock</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export AWS_REGION=us-east-1
 ```
 
@@ -157,7 +157,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude Platform on AWS</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export AWS_REGION=us-east-1
 export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
 ```
@@ -185,7 +185,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Llama on OGX</summary>
 
 ```bash
-pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
 export OGX_URL=http://localhost:8321
 ```
 
@@ -254,4 +254,13 @@ E2A is not a finished product. It grows release by release, and [Evidence and li
 
 I am actively looking for feedback from people who run real business processes: which rule is missing, which one is in the way, and what your ledger, approval or audit needs. [Share a scenario or a problem](https://github.com/subhamviky/e2a-framework/issues).
 
-To try things in the browser, open the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/). E2A is an independent framework by [Subham Gupta](https://github.com/subhamviky).
+## More about the family
+
+| You want to see | Open |
+|---|---|
+| The frameworks at work, in the browser | [Showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/) |
+| Four finance services built on E2A | [Settlement](https://github.com/subhamviky/financial-settlement-platform) · [Reconciliation](https://github.com/subhamviky/payment-reconciliation-engine) · [Order to cash](https://github.com/subhamviky/order-to-cash-agentic-ai) · [Finance assistant](https://github.com/subhamviky/enterprise-finance-genai-assistant) |
+| The design behind each framework | [All design documents](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md) |
+| Decisions, evidence and the author's background | [Engineering portfolio](https://subhamviky.github.io/subhamviky/) |
+
+E2A is an independent framework by [Subham Gupta](https://github.com/subhamviky).

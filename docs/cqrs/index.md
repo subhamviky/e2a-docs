@@ -27,7 +27,7 @@ Most work around an agent is ordinary software: read an invoice, save an adjustm
 CQRS is part of the Core package, so there is nothing more to install.
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.1"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.2"
 ```
 
 This service adjusts an invoice, repeats the same command, and reads the result.
@@ -155,4 +155,4 @@ A query is shorter: tenant, governance, cache, and the database only when the ca
 | `RECOVERY_REQUIRED` | An earlier attempt may have worked | Reconcile it with the ledger first |
 | `FAILED_FINAL` | It cannot succeed as it is | Correct the request |
 
-Next: [how-to guides](guides.md) and the [known limits](guides.md#known-limits). The full design, with every method, is in the [CQRS playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md).
+Next: [how-to guides](guides.md). The full design, with every method, is in the [CQRS playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md).

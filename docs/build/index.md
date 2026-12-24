@@ -26,7 +26,7 @@ They complement your coding assistant. An assistant such as Claude Code, Codex o
 
 ```bash
 pipx install "poetry>=2.0,<3"
-pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.14.3"
+pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.14.4"
 ```
 
 It needs Python 3.12 and `poetry`. No account is needed: `aidlc-build` works from templates, so it is offline and gives the same result each time.

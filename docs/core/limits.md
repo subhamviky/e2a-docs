@@ -6,7 +6,7 @@ Core is evolving. This page shows what supports it today, what comes next, and w
 
 | Evidence | Scope |
 |---|---|
-| Automated tests in CI | 436 tests and six concurrency and behaviour scripts for v1.20.1 |
+| Automated tests in CI | 450 tests and six concurrency and behaviour scripts for v1.20.2 |
 | The samples in this manual | Every sample marked as offline runs on each build of this site, and its output is compared |
 | Store contracts | The AWS, Google Cloud and Azure stores run the same contract tests against emulators |
 | Google Cloud | Parts of the family ran there in short trials in November and December 2026, with synthetic data |
@@ -25,7 +25,6 @@ Would you like to try one of these with your own scenario? [Tell me about it](ht
 
 | Limit | What to do |
 |---|---|
-| With DynamoDB or Firestore, a saved write can be reported as a conflict when its answer is lost ([issue 115](https://github.com/subhamviky/e2a-framework/issues/115)). | Read the record and check for your own change before you decide again. |
 | `run()` and `execute()` are synchronous. | Use a worker thread in an async web service. |
 | Model requests per minute are counted in each process. | Set `llm_replica_count`, so E2A gives each instance its share. |
 | `_evaluate_output` and `_fallback` are needed for a model step, but Python does not enforce them when the class is created. | Add the `AgentContract` tests, or use `create_governed_agent`. |
