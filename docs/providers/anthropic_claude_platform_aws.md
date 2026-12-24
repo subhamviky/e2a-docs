@@ -9,7 +9,7 @@ Models by Anthropic, through Claude Platform on AWS.
 | Profile | `anthropic_claude_platform_aws` |
 | Default model | `claude-opus-5-5` |
 | Sign-in | The normal AWS credentials and your workspace. |
-| Tested | Offline with the real SDK. Not run live. |
+| Tested | With the provider's real SDK, offline ([details](index.md#how-far-each-one-is-tested)) |
 
 Providers retire models, so check the model id before you deploy.
 

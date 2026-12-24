@@ -72,8 +72,8 @@ Changing the profile keeps your code working. It does not make two models the sa
 | Profile | Offline, with the real SDK | Live |
 |---|---|---|
 | `gemini_api` | Yes | Once, on 21 December 2026: [six synthetic cases, three times each, with a Gemma model](https://github.com/subhamviky/e2a-managed-providers/blob/main/docs/design/evidence/live-gemini-20261221.md) |
-| `anthropic_bedrock`, `anthropic_claude_platform_aws`, `google_vertex`, `openai_azure`, `ogx_aws` | Yes | No |
+| `anthropic_bedrock`, `anthropic_claude_platform_aws`, `google_vertex`, `openai_azure`, `ogx_aws` | Yes | Open: [share your result](https://github.com/subhamviky/e2a-managed-providers/issues) if you try one |
 
 ## Where LangChain fits
 
-LangChain is not a competitor here. Its agent lets a model choose tools in a loop, which is useful for an open question. The [orchestration extension](https://github.com/subhamviky/e2a-orchestration) runs a LangChain agent inside an E2A agent: every read is authorised, the turn has a budget, and only a separate E2A workflow can act on what it proposes.
+A LangChain agent lets a model choose tools in a loop, which is useful for an open question. The [orchestration extension](https://github.com/subhamviky/e2a-orchestration) runs a LangChain agent inside an E2A agent: every read is authorised, the turn has a budget, and only a separate E2A workflow can act on what it proposes.

@@ -1,17 +1,32 @@
 # Where E2A fits
 
-Agent frameworks help you build an agent. Managed platforms host and secure it. **E2A governs what the agent does to the business.**
+Agent frameworks help you build an agent. Managed platforms host and secure it. **E2A is the enterprise layer above them: it looks after the business transaction.** It complements managed solutions and is designed to be used with them.
 
 ## The question each layer answers
 
 | Layer | Examples | The question it answers |
 |---|---|---|
 | Model | Gemini, OpenAI, Claude, Llama | What is a good answer? |
-| Agent framework, runtime or harness | LangChain, LangGraph, Deep Agents, OpenAI Agents SDK, Google ADK | How does the model plan, use tools and keep going? |
+| Agent framework | LangChain, LangGraph, OpenAI Agents SDK, Google ADK | How does the model plan, use tools and keep going? |
 | Managed agent platform | Amazon Bedrock AgentCore, Microsoft Foundry, Gemini Enterprise Agent Platform | Where does the agent run, with which identity, and which tools may it call? |
-| **Enterprise layer** | **E2A** | **Was the business change made once, was it really made, and who approved it?** |
+| **Enterprise domain layer** | **E2A** | **Was the business change made once, was it really made, and who approved it?** |
 
-The first three are good at their job, and many already include approvals, masking, identity or policy. Use them. E2A starts where a technical success is not yet a business success.
+The first three are good at their job, and many already include approvals, masking, identity or policy. Use them, and let them improve for you. E2A starts where a technical success is not yet a business success.
+
+## Built on proven enterprise patterns
+
+The patterns in E2A come from enterprise transaction systems: orders, transport, settlement and payments. Such systems have depended on them for years, because an error there is a wrong payment and not only a wrong sentence.
+
+| Foundation | The pattern | In E2A |
+|---|---|---|
+| **Transactional consistency** | A change and its event are saved together, and an old version never overwrites a new one | Versioned writes and a transactional outbox |
+| **Reliability** | A failure is expected, limited and repaired | Deadlines, retries, circuit breaker, dead-letter queue and reconciliation |
+| **Ledger protection** | One business request makes one posting, and the ledger is the truth | One owner per request key, and a typed outcome for each posting |
+| **Separation of duties** | The person who asks is not the person who approves | An approval pause that another person must release |
+| **Data separation** | One company never sees the data of another | A tenant on every request, search and store key |
+| **Audit evidence** | You can show later what happened and why | A record of the checks, tool calls and outcomes of each run |
+
+What is new is the agent. E2A applies these patterns to a caller that can be wrong in a convincing way.
 
 ## One example
 
@@ -26,7 +41,7 @@ An agent finds that an invoice is 20 too high and proposes an adjustment.
 | The team changes from one provider to another | The profile changes. All of the above stays the same. |
 | Next week a normal program posts the same kind of adjustment, with no AI | CQRS applies the same key and outcome rules. |
 
-The [approval guide](core/guides.md#change-data-with-an-approval) runs this flow on your machine. Two open issues limit the repeat rule in special cases; see [known limits](core/limits.md#known-limits).
+The [approval guide](core/guides.md#change-data-with-an-approval) runs this flow on your machine. For special cases, see [known limits](core/limits.md#known-limits).
 
 ## Three ways to combine
 
@@ -63,7 +78,7 @@ Now the provider's managed agent runtime investigates in place of the plain mode
 
 A LangChain agent takes the same place through the [orchestration extension](https://github.com/subhamviky/e2a-orchestration). It chooses what to read, within a budget. A separate E2A workflow decides and acts.
 
-## How E2A differs, in short
+## What each layer brings
 
 | | Agent framework | Managed platform | E2A |
 |---|---|---|---|
@@ -75,10 +90,14 @@ A LangChain agent takes the same place through the [orchestration extension](htt
 | Work without AI | Not its purpose | Not its purpose | The same rules through CQRS |
 | Hosting | Yours, or their service | Theirs | Yours, on any cloud |
 
-This is a summary from public documentation in December 2026, and these products change quickly. Check their current pages: [LangChain's comparison of runtimes, frameworks and harnesses](https://docs.langchain.com/oss/python/concepts/products), [LangChain guardrails](https://docs.langchain.com/oss/python/langchain/guardrails), [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/faqs/).
+The columns work together: a real solution often uses all three. This is a summary from public documentation in December 2026, and these products change quickly, so check their current pages.
 
 ## When you do not need E2A
 
 - The agent only answers questions and a wrong answer costs little.
 - You have one provider, and its platform rules are enough for you.
-- You need a hosted product with a support contract. E2A is a reference framework that you run yourself.
+- You need a hosted service today. E2A is code that you run yourself, on any cloud.
+
+## Where E2A is going
+
+E2A is an evolving framework. The next step is to test its rules against more real situations, so feedback from people who run such processes is very welcome: [share a scenario or a problem](https://github.com/subhamviky/e2a-framework/issues).

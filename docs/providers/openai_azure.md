@@ -9,7 +9,7 @@ Models by OpenAI, through Microsoft Foundry (formerly Azure AI Foundry).
 | Profile | `openai_azure` |
 | Default model | `gpt-5` |
 | Sign-in | Microsoft Entra ID by default. `AZURE_OPENAI_API_KEY` is used only when it is set. `LLM_MODEL_ID` is your deployment name. |
-| Tested | Offline with the real SDK. Not run live. |
+| Tested | With the provider's real SDK, offline ([details](index.md#how-far-each-one-is-tested)) |
 
 Providers retire models, so check the model id before you deploy.
 

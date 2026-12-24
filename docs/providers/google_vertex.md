@@ -9,7 +9,7 @@ Models by Google, through Gemini Enterprise Agent Platform (formerly Vertex AI).
 | Profile | `google_vertex` |
 | Default model | `gemini-3.8-flash` |
 | Sign-in | Application Default Credentials or Workload Identity. |
-| Tested | Offline with the real SDK. Not run live. |
+| Tested | With the provider's real SDK, offline ([details](index.md#how-far-each-one-is-tested)) |
 
 Providers retire models, so check the model id before you deploy.
 

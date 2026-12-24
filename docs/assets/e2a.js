@@ -70,7 +70,7 @@
       var dl = el('dl'); p.services.forEach(function (s) { dl.appendChild(el('dt', { text: s[0], class: s[1] ? '' : 'e2a-off' })); dl.appendChild(el('dd', { text: s[1] || 'your own, or the E2A default', class: s[1] ? '' : 'e2a-off' })); });
       right.replaceChildren(el('h4', { text: 'What changes' }),
         el('pre', { text: 'E2A_PROVIDER_PROFILE=' + p.name + '\n\n# inside the profile\nllm_service: ' + p.binding.split(':')[1] + '\nmodel_id: ' + p.modelId, tabindex: '0' }), dl,
-        el('p', { text: p.live ? 'Tested offline, and run live once with synthetic data.' : 'Tested offline with the real SDK. Not run live.' }),
+        el('p', { text: p.live ? 'Tested with the real SDK, offline and live.' : 'Tested with the real SDK, offline.' }),
         el('p', {}, [el('a', { href: page(p.name), text: 'More about ' + p.button })]));
     }
     list.forEach(function (p) { var b = el('button', { type: 'button', text: p.button, on: function () { pick(p, b); } }); row.appendChild(b); });

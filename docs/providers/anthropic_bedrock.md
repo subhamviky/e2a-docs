@@ -9,7 +9,7 @@ Models by Anthropic, through Amazon Bedrock.
 | Profile | `anthropic_bedrock` |
 | Default model | `anthropic.claude-opus-5-5` |
 | Sign-in | The normal AWS credentials, for example an IAM role. |
-| Tested | Offline with the real SDK. Not run live. |
+| Tested | With the provider's real SDK, offline ([details](index.md#how-far-each-one-is-tested)) |
 
 Providers retire models, so check the model id before you deploy.
 

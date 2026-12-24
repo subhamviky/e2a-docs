@@ -9,7 +9,7 @@ Models by Meta, through your own OGX server (formerly Llama Stack) on AWS.
 | Profile | `ogx_aws` |
 | Default model | `meta.llama4-maverick-17b-instruct-v1:0` |
 | Sign-in | The address of your server, and `OGX_API_KEY` if it asks for a key. |
-| Tested | Offline with the real SDK. Not run live. |
+| Tested | With the provider's real SDK, offline ([details](index.md#how-far-each-one-is-tested)) |
 
 Providers retire models, so check the model id before you deploy.
 

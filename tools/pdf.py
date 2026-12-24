@@ -87,7 +87,7 @@ def main():
         toc, body = zip(*(chapter(p, pages) for p in pages))
         html = (f'<html lang="en"><head><title>{title}</title><meta name="author" content="Subham Gupta"><style>{CSS}</style></head><body>'
                 f'<div class="cover"><h1>{title}</h1><p>{subtitle}</p><p>E2A Core {VERSION}</p>'
-                f'<small>By Subham Gupta. Independent reference engineering with synthetic data. No affiliation with or endorsement by any named provider is implied.<br><br>Website: {SITE}</small></div>'
+                f'<small>By Subham Gupta. Independent and evolving. Feedback is welcome. No affiliation with or endorsement by any named provider is implied.<br><br>Website: {SITE}</small></div>'
                 f'<div class="toc"><h1>Contents</h1><ol>{"".join(toc)}</ol></div>{"".join(body)}</body></html>')
         doc = HTML(string=html, base_url=str(DOCS) + '/').render()
         doc.write_pdf(OUT / f'{name}.pdf')

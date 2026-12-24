@@ -35,4 +35,4 @@ Teams usually solve these again in every agent. Core solves them once, in the fr
 2. [Concepts](concepts.md): the five ideas, and one request step by step.
 3. [How-to guides](guides.md): tools, approval, your own agent, provider, tests.
 4. [API reference](reference.md): every public name.
-5. [Limits and evidence](limits.md): what is tested and what is not.
+5. [Evidence and limits](limits.md): what is tested, what comes next and what to watch for.

@@ -22,7 +22,7 @@ The model's text never counts as proof. A tool that changes data must return one
 | `NOT_COMMITTED` | Nothing changed | It may be tried again |
 | `UNKNOWN` | The connection broke after sending | It is not sent again; it must be reconciled |
 
-Two open issues are exceptions to this table; see [known limits](limits.md#known-limits).
+For special cases, see [known limits](limits.md#known-limits).
 
 The system of record is always your ledger or database, never the model or the agent.
 

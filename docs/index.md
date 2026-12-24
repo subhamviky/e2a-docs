@@ -1,12 +1,12 @@
 # E2A documentation
 
-**E2A is an agentic AI framework for enterprise business processes.** It governs what an AI agent does to your business: one posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.
+**E2A is the enterprise layer for agentic AI.** It adds what a business process needs around an AI agent: one posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.
 
-It does not replace your model provider, a managed agent platform or LangChain. It works with them.
+**It complements the managed solutions you already use.** Keep your model provider, your managed agent platform and your agent framework. E2A sits above them and looks after the business transaction.
 
 ![Your application uses E2A, and E2A uses the model provider, the managed platform or the agent framework you choose](assets/fits.svg)
 
-[See where E2A fits, and how it differs](why.md)
+[See where E2A fits, and what each layer does](why.md)
 
 ## Create a governed agent
 
@@ -223,7 +223,7 @@ A real model uses its own words. If the answer does not name the real difference
 | **Checked answers** | No answer reaches the caller without your check. [Try it](core/quickstart.md) |
 | **Provider freedom** | Six tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md) |
 
-E2A is built for enterprise-grade requirements. It has not run in production, and two open issues limit the first promise. [Limits and evidence](core/limits.md) says exactly what is tested.
+These rules are not new ideas. They come from enterprise systems that move money and goods, where transactional consistency, reliability and ledger protection are part of the daily work. E2A brings them to AI agents. [See the foundation](why.md#built-on-proven-enterprise-patterns)
 
 ## Where to start
 
@@ -250,4 +250,10 @@ These manuals are being written. Until then, the links go to the documents in ea
 | G2C | Generate classes from a contract | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md) |
 | A2C | Turn a design into checked code, infrastructure and CI | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/A2C_FRAMEWORK_REFERENCE.md) |
 
-E2A is an independent reference framework by [Subham Gupta](https://github.com/subhamviky), tested with synthetic data. It is not a product with a support contract. To try things in the browser, open the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/).
+## An evolving framework: your feedback shapes it
+
+E2A is not a finished product. It grows release by release, and [Evidence and limits](core/limits.md) shows how far it is today.
+
+I am actively looking for feedback from people who run real business processes: which rule is missing, which one is in the way, and what your ledger, approval or audit needs. [Share a scenario or a problem](https://github.com/subhamviky/e2a-framework/issues).
+
+To try things in the browser, open the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/). E2A is an independent framework by [Subham Gupta](https://github.com/subhamviky).

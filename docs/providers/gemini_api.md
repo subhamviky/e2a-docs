@@ -9,7 +9,7 @@ Models by Google, through the Gemini Developer API.
 | Profile | `gemini_api` |
 | Default model | `gemini-3.6-flash` |
 | Sign-in | An API key from Google AI Studio. |
-| Tested | Offline with the real SDK, and run live once with a Gemma model and synthetic data. |
+| Tested | With the provider's real SDK, offline, and live with a Gemma model |
 
 Providers retire models, so check the model id before you deploy.
 

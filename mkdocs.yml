@@ -1,10 +1,10 @@
 # Built with Zensical, which reads this MkDocs-style file.
 site_name: E2A documentation
 site_url: https://subhamviky.github.io/e2a-docs/
-site_description: The E2A family of frameworks - run governed AI applications, build software with AI, connect managed services
+site_description: The enterprise layer for agentic AI - it complements managed solutions with transactional rules, approval and evidence
 repo_url: https://github.com/subhamviky/e2a-docs
 repo_name: e2a-docs
-copyright: Independent reference engineering with synthetic data. No affiliation with or endorsement by any named provider is implied.
+copyright: Independent and evolving. Feedback is welcome. No affiliation with or endorsement by any named provider is implied.
 theme:
   name: material
   font: false
@@ -26,7 +26,7 @@ nav:
       - Overview: core/index.md
       - Concepts: core/concepts.md
       - How-to guides: core/guides.md
-      - Limits and evidence: core/limits.md
+      - Evidence and limits: core/limits.md
   - Providers:
       - Choose a provider: providers/index.md
       - Gemini API: providers/gemini_api.md
