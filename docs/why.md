@@ -41,7 +41,7 @@ An agent finds that an invoice is 20 too high and proposes an adjustment.
 | The team changes from one provider to another | The profile changes. All of the above stays the same. |
 | Next week a normal program posts the same kind of adjustment, with no AI | [CQRS](cqrs/index.md) applies the same key and outcome rules. |
 
-The [approval guide](core/guides.md#change-data-with-an-approval) runs this flow on your machine. For special cases, see [known limits](core/limits.md#known-limits).
+[One settlement exception, end to end](settlement.md) runs this flow on your machine, on six provider profiles. For special cases, see [known limits](core/limits.md#known-limits).
 
 ## Three ways to combine
 

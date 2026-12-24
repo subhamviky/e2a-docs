@@ -19,7 +19,7 @@ The model's text never counts as proof. A tool that changes data must return one
 | Outcome | Meaning | What happens on a repeat |
 |---|---|---|
 | `COMMITTED` | The change is in the system of record | The first result is returned again |
-| `NOT_COMMITTED` | Nothing changed | It may be tried again |
+| `NOT_COMMITTED` | Nothing changed | A workflow returns the same result; to try again, use a new key |
 | `UNKNOWN` | The connection broke after sending | It is not sent again; it must be reconciled |
 
 For special cases, see [known limits](limits.md#known-limits).

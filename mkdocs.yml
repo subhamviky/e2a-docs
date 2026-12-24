@@ -21,6 +21,7 @@ nav:
       - E2A documentation: index.md
       - Where E2A fits: why.md
       - Quickstart: core/quickstart.md
+      - One exception, end to end: settlement.md
       - Versions: versions.md
   - E2A Core:
       - Overview: core/index.md

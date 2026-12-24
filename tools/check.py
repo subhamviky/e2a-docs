@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 SAMPLE = re.compile(r'<!-- run(?P<kind>[^>]*) -->\s*```python\n(?P<code>.*?)```\s*(?:(?!<!-- run).)*?<!-- output -->\s*```text\n(?P<out>.*?)```', re.S)
+PART = re.compile(r'<!-- part -->\s*```python\n(?P<code>.*?)```', re.S)
 TAB = re.compile(r'<!-- tab (?P<name>\w+) -->\s*```python\n(?P<code>.*?)```', re.S)
 # A tab's code runs as written; only the profile's model is replaced by the provider's real SDK with a prepared answer.
 REPLAY = '''import e2a
@@ -75,10 +76,13 @@ def samples():
     for page in sorted(DOCS.rglob('*.md')):
         text = page.read_text()
         found = list(SAMPLE.finditer(text))
+        # a page may build one program in parts: a sample runs after all parts above it
+        parts = [(m.start(), m['code']) for m in PART.finditer(text)]
         if len(found) != len(re.findall(r'<!-- run', text)):
             problems.append(f'{page.relative_to(ROOT)}: a sample marked "run" has no expected output')
         for i, m in enumerate(found, 1):
-            done = subprocess.run([sys.executable, '-I', '-c', m['code']], capture_output=True, text=True, timeout=120)
+            code = '\n'.join([c for at, c in parts if at < m.start()] + [m['code']])
+            done = subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True, timeout=120)
             count += 1
             if done.returncode or done.stdout.strip() != m['out'].strip():
                 problems.append(f'{page.relative_to(ROOT)} sample {i}: expected\n{m["out"]}got\n{done.stdout}{done.stderr[-800:]}')
