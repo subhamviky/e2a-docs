@@ -43,6 +43,24 @@ def connections():
             problems.append(f'{row[0]}: {done.stdout.strip()}{done.stderr[-500:]}')
 
 
+def build_service():
+    """The request on the build page must pass its schema and build a service whose own tests pass."""
+    import json
+    import tempfile
+    body = re.search(r'<!-- request -->\s*```json\n(.*?)```', (DOCS / 'build/index.md').read_text(), re.S)[1]
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / 'request.json').write_text(body)
+        checked = subprocess.run([sys.executable, '-m', 'a2c_request_schema', 'check', 'aidlc-build', 'request.json'],
+                                 cwd=folder, capture_output=True, text=True, timeout=60)
+        if checked.returncode or checked.stdout.strip():
+            problems.append(f'build request: {checked.stdout}{checked.stderr[-500:]}')
+        build = subprocess.run([sys.executable, '-m', 'a2c_cli', '--request', 'request.json', '--output', '.', '--run-tests'],
+                               cwd=folder, capture_output=True, text=True, timeout=300)
+        report = json.loads(build.stdout or '{}')
+        if report.get('phase_reached') != 'E2A_VERIFIED' or report.get('findings'):
+            problems.append(f'build quickstart: {build.stdout[-1500:]}{build.stderr[-500:]}')
+
+
 def slug(title):
     text = re.sub(r'[`*]', '', re.sub(r'\[([^]]*)]\([^)]*\)', r'\1', title)).strip().lower()
     return re.sub(r'[-\s]+', '-', re.sub(r'[^\w\s-]', '', text)).strip('-')
@@ -109,6 +127,7 @@ def links(online):
 if __name__ == '__main__':
     ran, seen = samples(), links('--online' in sys.argv)
     connections()
+    build_service()
     for tool in ('reference.py', 'providers.py'):
         done = subprocess.run([sys.executable, str(ROOT / 'tools' / tool), '--check'], capture_output=True, text=True)
         if done.returncode:

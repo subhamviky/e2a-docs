@@ -6,4 +6,4 @@ cd "$(dirname "$0")/.."
 pin() { python -c "import json; p = json.load(open('pins.json'))['$1']; print(f\"git+https://github.com/{p['repo']}.git@{p['ref']}\")"; }
 pip install -q -r tools/requirements.txt
 pip install -q "e2a-framework @ $(pin core)"
-pip install -q --no-deps "e2a-adapters @ $(pin core)#subdirectory=adapters" "e2a-managed-providers @ $(pin providers)" "e2a-orchestration @ $(pin orchestration)"
+pip install -q --no-deps "e2a-adapters @ $(pin core)#subdirectory=adapters" "e2a-managed-providers @ $(pin providers)" "e2a-orchestration @ $(pin orchestration)" "a2c-framework @ $(pin a2c)"

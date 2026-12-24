@@ -16,10 +16,10 @@
         ['Chooses what to look up', { r: 'The orchestration extension', why: 'A LangChain agent gathers evidence inside E2A limits.', u: 'orchestration/' }],
         ['Nothing, there is no model', { r: 'E2A CQRS', why: 'The same safety rules for ordinary commands and queries.', u: 'cqrs/' }]] }],
       ['Build software with AI', { q: 'Where are you starting?', a: [
-        ['From nothing', { r: 'P0', why: 'It creates the project skeleton.', u: GH + 'a2c-framework/blob/main/docs/P0_FRAMEWORK_REFERENCE.md' }],
-        ['From a contract or base class', { r: 'G2C', why: 'It generates classes and checks them.', u: GH + 'a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md' }],
-        ['From a design', { r: 'A2C', why: 'It turns the design into code, infrastructure and CI.', u: GH + 'a2c-framework/blob/main/docs/A2C_FRAMEWORK_REFERENCE.md' }],
-        ['I want the whole pipeline', { r: 'E2A AI-DLC', why: 'It runs P0, G2C and A2C as one pipeline that can resume.', u: GH + 'e2a-framework/blob/main/docs/AIDLC_IMPLEMENTATION_PLAYBOOK.md' }]] }],
+        ['From nothing', { r: 'P0', why: 'It creates the project skeleton.', u: 'build/guides/#create-only-the-project' }],
+        ['From a contract or base class', { r: 'G2C', why: 'It generates classes and checks them.', u: 'build/guides/#create-only-the-classes' }],
+        ['From a design', { r: 'A2C', why: 'It turns the design into code, infrastructure and CI.', u: 'build/' }],
+        ['I want the whole pipeline', { r: 'E2A AI-DLC', why: 'It runs P0, G2C and A2C as one request.', u: 'build/#quickstart' }]] }],
       ['Connect a provider', { r: 'Managed providers', why: 'Six profiles for models and cloud services.', u: 'providers/' }]]
   };
   function chooser(box) {

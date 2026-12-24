@@ -18,7 +18,7 @@ One agent, any provider. Choose a tab: only the install line, the settings and t
 <details open markdown="1"><summary>Offline, no key</summary>
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.0"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.1"
 ```
 
 <!-- run -->
@@ -48,7 +48,7 @@ ACCEPTED - Billed 20 more than agreed.
 <details markdown="1"><summary>Gemini API</summary>
 
 ```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export GEMINI_API_KEY="your key"
 ```
 
@@ -75,7 +75,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Gemini on Google Cloud</summary>
 
 ```bash
-pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export GOOGLE_CLOUD_PROJECT=my-project
 ```
 
@@ -102,7 +102,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>OpenAI on Azure</summary>
 
 ```bash
-pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
 export LLM_MODEL_ID=my-deployment
 ```
@@ -130,7 +130,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude on Bedrock</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export AWS_REGION=us-east-1
 ```
 
@@ -157,7 +157,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude Platform on AWS</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export AWS_REGION=us-east-1
 export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
 ```
@@ -185,7 +185,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Llama on OGX</summary>
 
 ```bash
-pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.2"
 export OGX_URL=http://localhost:8321
 ```
 
@@ -232,23 +232,21 @@ These rules are not new ideas. They come from enterprise systems that move money
 | Door | Start with | Not for you if |
 |---|---|---|
 | **Run** governed applications | [E2A Core](core/index.md) | You only need one prompt and an answer. Call the provider directly. |
-| **Build** software with AI | [AI-DLC, P0, G2C and A2C](#the-family) | You want a coding assistant in your editor. |
+| **Build** software with AI | [Build with E2A](build/index.md): AI-DLC, P0, G2C and A2C | You want a coding assistant in your editor. |
 | **Connect** managed services | [Providers](providers/index.md) | You use one provider and will never need to change or compare. |
 
 ## The family
 
 ![E2A has three doors: run, build and connect](assets/family.svg)
 
-The manuals for AI-DLC, P0, G2C and A2C are being written. Until then, those links go to the documents in each repository.
-
-| Component | What it is for | Read now |
+| Component | What it is for | Read |
 |---|---|---|
 | E2A CQRS | Change and read business data with no model deciding | [Manual](cqrs/index.md) |
 | Orchestration extension | A LangChain agent gathers evidence; a governed workflow acts | [Manual](orchestration.md) |
-| E2A AI-DLC | Run and resume a governed software delivery pipeline | [Playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/AIDLC_IMPLEMENTATION_PLAYBOOK.md) |
-| P0 | Create a project skeleton | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/P0_FRAMEWORK_REFERENCE.md) |
-| G2C | Generate classes from a contract | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md) |
-| A2C | Turn a design into checked code, infrastructure and CI | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/A2C_FRAMEWORK_REFERENCE.md) |
+| E2A AI-DLC | Create a whole service from one request | [Manual](build/index.md) |
+| P0 | Create a project skeleton | [Guide](build/guides.md#create-only-the-project) |
+| G2C | Generate agents, workflows and their tests | [Guide](build/guides.md#create-only-the-classes) |
+| A2C | Turn a design into checked code, infrastructure and CI | [Manual](build/index.md#the-four-parts) |
 
 ## An evolving framework: your feedback shapes it
 

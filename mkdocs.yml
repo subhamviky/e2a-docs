@@ -32,6 +32,9 @@ nav:
       - How-to guides: cqrs/guides.md
   - Adaptive agents:
       - Adaptive agents: orchestration.md
+  - Build:
+      - Overview and quickstart: build/index.md
+      - Guides: build/guides.md
   - Providers:
       - Choose a provider: providers/index.md
       - Gemini API: providers/gemini_api.md
