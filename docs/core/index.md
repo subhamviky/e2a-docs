@@ -32,7 +32,7 @@ Around the agents:
 | Something in the business changes, or a person must approve | [A `BaseWorkflow`](guides.md#change-data-with-an-approval) that runs the agents as steps |
 | No model decides anything | [E2A CQRS](../cqrs/index.md) |
 
-`bindings_from_profile()` does not create an agent. It connects one to a provider: the model, the stores and the telemetry. `verify()` then checks that every feature you need is there.
+`bindings_from_profile()` does not create an agent. It connects one to a provider: the model, the stores and the telemetry. `verify()` then checks that every feature you need is there. [Why there is no general builder](agent-decision.md)
 
 ## When not to use it
 

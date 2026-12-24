@@ -1,15 +1,29 @@
 # Evidence and limits
 
-Core is evolving. This page shows what supports it today, what comes next, and what to watch for.
+E2A is evolving. This page shows what supports it today, what comes next, and what to watch for.
 
 ## What is tested
 
-| Evidence | Scope |
+A test proves only what it runs against. So each part names its level of evidence.
+
+| Level | What it means |
 |---|---|
-| Automated tests in CI | 502 tests for v1.22.0, on Python 3.11 and 3.12, with six concurrency and behaviour scripts among them |
-| The samples in this manual | Every sample marked as offline runs on each build of this site, and its output is compared |
-| Store contracts | The AWS, Google Cloud and Azure stores run the same contract tests against emulators |
-| Google Cloud | Parts of the family ran there in short trials in November and December 2026, with synthetic data |
+| **Unit** | The code runs with prepared inputs |
+| **Contract** | Every implementation passes the same list of behaviours |
+| **Emulator** | It runs against the cloud vendor's emulator, or a faithful copy of the service |
+| **Offline SDK** | The provider's real package builds the request; a prepared answer comes back |
+| **Live** | It ran against the real service |
+
+| Part | Evidence for the versions on this site |
+|---|---|
+| Core and CQRS | Unit and contract: 502 tests on Python 3.11 and 3.12, with races between threads |
+| Adapters | Contract, on emulators: DynamoDB, Firestore, Cosmos DB, Pub/Sub and Service Bus; the other AWS services on a simulation |
+| Managed providers | Contract, with the offline SDK, for all six profiles. Live: `gemini_api`, [once](../providers/index.md#how-far-each-one-is-tested) |
+| Orchestration | Unit, with prepared model steps |
+| Build tools | Unit, and complete builds in CI: two services are packed in containers and started, and Terraform is tested for three clouds without creating anything |
+| E2A for Java | Unit: 68 tests |
+| Samples on this site | They run on each build, and their output is compared |
+| The family on Google Cloud | Live, in short trials in November and December 2026, with synthetic data |
 
 ## What E2A does and what you do
 

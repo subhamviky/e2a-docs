@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="A request goes through phase A, classes and project; phase B, specification, infrastructure and CI; and phase C, verification, to a verified project. A failed check in any phase stops the build. Later changes and upgrades are checked by aidlc-verify." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="16">
+<rect width="760" height="440" rx="12" fill="#f4f8fa"/>
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#44596a"/></marker></defs>
+<g fill="none" stroke="#44596a" stroke-width="2" marker-end="url(#b)">
+<path d="M230 42H140v50"/><path d="M256 162h16"/><path d="M488 162h16"/>
+<path d="M140 232v36" stroke="#a33a2a"/><path d="M380 232v36" stroke="#a33a2a"/><path d="M620 232v36" stroke="#a33a2a"/>
+<path d="M737 162v178H524"/><path d="M236 366h36"/>
+</g>
+<g text-anchor="middle" fill="#14283a">
+<rect x="230" y="18" width="300" height="48" rx="8" fill="#fff" stroke="#44596a"/><text x="380" y="48" font-weight="700">request.json</text>
+<g fill="#e3f3f2" stroke="#007a78"><rect x="24" y="96" width="232" height="136" rx="8"/><rect x="276" y="96" width="212" height="136" rx="8"/><rect x="508" y="96" width="212" height="136" rx="8"/></g>
+<text x="140" y="124" font-weight="700">Phase A</text><text x="140" y="150">G2C: classes</text><text x="140" y="174">P0: project</text><text x="140" y="212" font-size="14">checked by a critic</text>
+<text x="382" y="124" font-weight="700">Phase B</text><text x="382" y="150">A2C: specification,</text><text x="382" y="174">Terraform, CI, code</text><text x="382" y="212" font-size="14">checked by a critic</text>
+<text x="614" y="124" font-weight="700">Phase C</text><text x="614" y="150">secrets, files,</text><text x="614" y="174">E2A rules, tests</text><text x="614" y="212" font-size="14">nothing is generated</text>
+<rect x="24" y="270" width="696" height="34" rx="8" fill="#fbeeeb" stroke="#a33a2a"/><text x="372" y="292" font-size="14">a failed check stops the build; finished phases stay</text>
+<rect x="276" y="326" width="246" height="80" rx="8" fill="#007a78"/><text x="399" y="358" fill="#fff" font-weight="700">E2A_VERIFIED</text><text x="399" y="384" fill="#fff" font-size="14">you write the logic</text>
+<rect x="24" y="326" width="212" height="80" rx="8" fill="#fff" stroke="#44596a"/><text x="130" y="358" font-weight="700">Every change</text><text x="130" y="384" font-size="14">passes aidlc-verify</text>
+</g>
+</svg>

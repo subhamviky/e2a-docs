@@ -23,12 +23,14 @@ nav:
       - How the parts fit: architecture.md
       - Quickstart: core/quickstart.md
       - One exception, end to end: settlement.md
+      - All examples: examples.md
       - Versions: versions.md
   - E2A Core:
       - Overview: core/index.md
       - Concepts: core/concepts.md
       - How-to guides: core/guides.md
       - Evidence and limits: core/limits.md
+      - "Decision: creating agents": core/agent-decision.md
       - E2A for Java: java.md
   - E2A CQRS:
       - Overview and quickstart: cqrs/index.md
@@ -38,6 +40,7 @@ nav:
   - Build:
       - Overview and quickstart: build/index.md
       - Guides: build/guides.md
+      - How a build works: build/lifecycle.md
   - Providers:
       - Choose a provider: providers/index.md
       - Gemini API: providers/gemini_api.md
@@ -47,12 +50,15 @@ nav:
       - Claude Platform on AWS: providers/anthropic_claude_platform_aws.md
       - Llama on OGX: providers/ogx_aws.md
       - Compare the profiles: providers/profiles.md
+      - Connect your own service: providers/own.md
   - Reference:
       - E2A Core API: core/reference.md
       - E2A CQRS API: cqrs/reference.md
       - Adaptive agents API: adaptive-reference.md
       - Requests and commands: build/requests.md
       - E2A AI-DLC API: build/aidlc-reference.md
+      - P0 and G2C API: build/extend-reference.md
+      - E2A for Java API: java-reference.md
 plugins: [search]
 markdown_extensions:
   - tables

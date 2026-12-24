@@ -27,7 +27,7 @@ mvn -f e2a-framework/java/pom.xml install -DskipTests
 | `e2a-identity` | The caller's verified identity, tenant and roles |
 | `e2a-test` | `AgentContract`: ready-made tests for each agent |
 
-[A2C](build/index.md) can also generate a Java service on these modules.
+Every type is in the [Java API](java-reference.md). [A2C](build/index.md) can also generate a Java service on these modules.
 
 ## Post once, with an approval
 
