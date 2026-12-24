@@ -13,7 +13,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / 'docs'
 SAMPLE = re.compile(r'<!-- run(?P<kind>[^>]*) -->\s*```python\n(?P<code>.*?)```\s*(?:(?!<!-- run).)*?<!-- output -->\s*```text\n(?P<out>.*?)```', re.S)
+TAB = re.compile(r'<!-- tab (?P<name>\w+) -->\s*```python\n(?P<code>.*?)```', re.S)
+# A tab's code runs as written; only the profile's model is replaced by the provider's real SDK with a prepared answer.
+REPLAY = '''import e2a
+from e2a.bindings import Profile
+from e2a_managed.swap import managed_replay
+from e2a_simulated_llm import SimulatedLLMService
+class _Replay:
+    def __init__(self, name):
+        Profile.load(name)
+        self.llm_service = managed_replay(SimulatedLLMService(default_response='Billed 20 more than agreed.'), name)
+e2a.bindings_from_profile = _Replay
+'''
 problems = []
+
+
+def connections():
+    """With only the settings a provider page names, the model, the platform's config and verify() must build."""
+    import os
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from providers import PROFILES, VALUE
+    code = ("import sys\nfrom e2a import bindings_from_profile\np = bindings_from_profile(sys.argv[1])\np.llm_service\n"
+            "for step in ('config', 'verify'):\n    try: getattr(p, step)()\n    except Exception as e: print(step, type(e).__name__, e)")
+    for row in PROFILES:
+        env = {k: v for k, v in os.environ.items() if not k.startswith(('AWS_', 'AZURE_', 'GOOGLE_', 'LLM_', 'E2A_'))}
+        env.update({v: VALUE[v].strip('"') for v in row[7]})
+        done = subprocess.run([sys.executable, '-I', '-c', code, row[0]], capture_output=True, text=True, env=env, timeout=120)
+        if done.returncode or done.stdout.strip():
+            problems.append(f'{row[0]}: {done.stdout.strip()}{done.stderr[-500:]}')
 
 
 def slug(title):
@@ -26,7 +53,7 @@ def anchors(text):
 
 
 def samples():
-    count = 0
+    count, tabs = 0, {}
     for page in sorted(DOCS.rglob('*.md')):
         text = page.read_text()
         found = list(SAMPLE.finditer(text))
@@ -37,6 +64,15 @@ def samples():
             count += 1
             if done.returncode or done.stdout.strip() != m['out'].strip():
                 problems.append(f'{page.relative_to(ROOT)} sample {i}: expected\n{m["out"]}got\n{done.stdout}{done.stderr[-800:]}')
+        for m in TAB.finditer(text):
+            assert f"bindings_from_profile('{m['name']}')" in m['code'], (page, m['name'])
+            tabs.setdefault(m['name'], {}).setdefault(m['code'], page)
+    for name, codes in tabs.items():
+        for code, page in codes.items():
+            done = subprocess.run([sys.executable, '-I', '-c', REPLAY + code], capture_output=True, text=True, timeout=120)
+            count += 1
+            if done.stdout.strip() != 'ACCEPTED - Billed 20 more than agreed.':
+                problems.append(f'{page.relative_to(ROOT)} tab {name}: {done.stdout}{done.stderr[-800:]}')
     return count
 
 
@@ -72,11 +108,12 @@ def links(online):
 
 if __name__ == '__main__':
     ran, seen = samples(), links('--online' in sys.argv)
+    connections()
     for tool in ('reference.py', 'providers.py'):
         done = subprocess.run([sys.executable, str(ROOT / 'tools' / tool), '--check'], capture_output=True, text=True)
         if done.returncode:
             problems.append(done.stderr.strip()[-600:])
-    size = sum(f.stat().st_size for f in ROOT.rglob('*') if f.is_file() and not {'.git', 'site', 'pdf', '__pycache__'} & set(f.relative_to(ROOT).parts))
+    size = sum(f.stat().st_size for f in ROOT.rglob('*') if f.is_file() and not {'.git', '.cache', 'site', 'pdf', '__pycache__'} & set(f.relative_to(ROOT).parts))
     if size > 5_000_000:
         problems.append(f'the sources are {size / 1e6:.1f} MB; the limit is 5 MB')
     print(f'{ran} samples run, {seen} outside links, sources {size / 1000:.0f} kB')

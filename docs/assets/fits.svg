@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Your business application uses E2A, which holds the business rules: one effect per request, evidence, approval and checked answers. E2A uses a model provider, a managed agent platform or an agent framework that you choose." font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="17">
+<rect width="760" height="372" rx="12" fill="#f4f8fa"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#5b6b7a"/></marker></defs>
+<g text-anchor="middle" fill="#14283a">
+<rect x="210" y="16" width="340" height="48" rx="8" fill="#fff" stroke="#5b6b7a"/><text x="380" y="46" font-weight="600">Your business application</text>
+<path d="M380 64v24" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="94" width="712" height="118" rx="10" fill="#007a78"/>
+<text x="380" y="124" font-weight="700" fill="#fff" font-size="20">E2A: the rules of the business</text>
+<g fill="#fff"><rect x="40" y="142" width="160" height="54" rx="7" fill="#005c5a"/><text x="120" y="175">One effect</text><rect x="214" y="142" width="160" height="54" rx="7" fill="#005c5a"/><text x="294" y="175">Evidence</text><rect x="388" y="142" width="160" height="54" rx="7" fill="#005c5a"/><text x="468" y="175">Approval</text><rect x="562" y="142" width="158" height="54" rx="7" fill="#005c5a"/><text x="641" y="175">Checked answers</text></g>
+<path d="M136 212v26" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/><path d="M380 212v26" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/><path d="M624 212v26" stroke="#5b6b7a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="244" width="224" height="76" rx="8" fill="#fff" stroke="#5b6b7a"/><text x="136" y="275" font-weight="600">Model provider</text><text x="136" y="301" font-size="15">Gemini, OpenAI, Claude</text>
+<rect x="268" y="244" width="224" height="76" rx="8" fill="#fff" stroke="#5b6b7a"/><text x="380" y="275" font-weight="600">Managed platform</text><text x="380" y="301" font-size="15">AWS, Azure, Google Cloud</text>
+<rect x="512" y="244" width="224" height="76" rx="8" fill="#fff" stroke="#5b6b7a"/><text x="624" y="275" font-weight="600">Agent framework</text><text x="624" y="301" font-size="15">LangChain, LangGraph</text>
+<text x="380" y="352" font-size="16">You choose one, or combine them. The rules above stay the same.</text>
+</g></svg>

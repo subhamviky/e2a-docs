@@ -2,10 +2,6 @@
 window.E2A_PROVIDERS = [
  {
   "name": "gemini_api",
-  "model": "Gemini",
-  "place": "the Gemini Developer API",
-  "extra": "gemini-api",
-  "live": true,
   "button": "Gemini API",
   "modelId": "gemini-3.6-flash",
   "services": [
@@ -66,36 +62,21 @@ window.E2A_PROVIDERS = [
     "Cloud Trace and Cloud Logging"
    ]
   ],
-  "needs": [],
   "binding": "e2a_managed.providers.google_gemini_api.llm_service:GeminiAPILLMService",
-  "missing": [
-   "prompt caching",
-   "MCP connector",
-   "hybrid search",
-   "reranking",
-   "managed guardrails",
-   "prompt store",
-   "MCP gateway",
-   "managed vector search",
-   "managed agent runtime"
-  ]
+  "live": true
  },
  {
   "name": "google_vertex",
-  "model": "Gemini",
-  "place": "Vertex AI on Google Cloud",
-  "extra": "google-vertex",
-  "live": false,
-  "button": "Gemini on Vertex AI",
+  "button": "Gemini on Google Cloud",
   "modelId": "gemini-3.8-flash",
   "services": [
    [
     "Model",
-    "Gemini on Vertex AI"
+    "Gemini on Google Cloud"
    ],
    [
     "Embeddings",
-    "Gemini embeddings on Vertex AI"
+    "Gemini embeddings on Google Cloud"
    ],
    [
     "Search index",
@@ -146,26 +127,11 @@ window.E2A_PROVIDERS = [
     "Cloud Trace and Cloud Logging"
    ]
   ],
-  "needs": [
-   "VERTEX_INDEX",
-   "VERTEX_INDEX_ENDPOINT",
-   "VERTEX_DEPLOYED_INDEX_ID",
-   "MODEL_ARMOR_TEMPLATE",
-   "VERTEX_AGENT_ENGINE",
-   "MCP_GATEWAY_URL"
-  ],
   "binding": "e2a_managed.providers.google_vertex.llm_service:VertexGeminiLLMService",
-  "missing": [
-   "MCP connector",
-   "prompt store"
-  ]
+  "live": false
  },
  {
   "name": "openai_azure",
-  "model": "OpenAI",
-  "place": "Azure AI Foundry",
-  "extra": "openai-azure",
-  "live": false,
   "button": "OpenAI on Azure",
   "modelId": "gpt-5",
   "services": [
@@ -226,27 +192,11 @@ window.E2A_PROVIDERS = [
     "Application Insights"
    ]
   ],
-  "needs": [
-   "AZURE_OPENAI_ENDPOINT",
-   "AZURE_OPENAI_API_KEY",
-   "AZURE_SEARCH_ENDPOINT",
-   "AZURE_SEARCH_API_KEY",
-   "AZURE_CONTENT_SAFETY_ENDPOINT",
-   "AZURE_CONTENT_SAFETY_KEY",
-   "APIM_MCP_URL",
-   "DELEGATED_RUNTIME_ID"
-  ],
   "binding": "e2a_managed.providers.openai_azure.llm_service:AzureOpenAIResponsesLLMService",
-  "missing": [
-   "prompt store"
-  ]
+  "live": false
  },
  {
   "name": "anthropic_bedrock",
-  "model": "Claude",
-  "place": "Amazon Bedrock",
-  "extra": "anthropic-aws",
-  "live": false,
   "button": "Claude on Bedrock",
   "modelId": "anthropic.claude-opus-5-5",
   "services": [
@@ -307,25 +257,11 @@ window.E2A_PROVIDERS = [
     "CloudWatch and X-Ray"
    ]
   ],
-  "needs": [
-   "S3_VECTOR_BUCKET",
-   "BEDROCK_GUARDRAIL_ID",
-   "BEDROCK_PROMPT_ARN_PREFIX",
-   "AGENTCORE_GATEWAY_URL",
-   "DELEGATED_RUNTIME_ID"
-  ],
   "binding": "e2a_managed.providers.anthropic_aws.llm_service:BedrockClaudeLLMService",
-  "missing": [
-   "MCP connector",
-   "hybrid search"
-  ]
+  "live": false
  },
  {
   "name": "anthropic_claude_platform_aws",
-  "model": "Claude",
-  "place": "Claude Platform on AWS",
-  "extra": "anthropic-aws",
-  "live": false,
   "button": "Claude Platform on AWS",
   "modelId": "claude-opus-5-5",
   "services": [
@@ -386,26 +322,11 @@ window.E2A_PROVIDERS = [
     "CloudWatch and X-Ray"
    ]
   ],
-  "needs": [
-   "ANTHROPIC_AWS_WORKSPACE_ID",
-   "S3_VECTOR_BUCKET",
-   "BEDROCK_GUARDRAIL_ID",
-   "BEDROCK_PROMPT_ARN_PREFIX",
-   "DELEGATED_RUNTIME_ID",
-   "DELEGATED_RUNTIME_ENVIRONMENT"
-  ],
   "binding": "e2a_managed.providers.anthropic_aws.llm_service:ClaudePlatformAWSLLMService",
-  "missing": [
-   "hybrid search",
-   "MCP gateway"
-  ]
+  "live": false
  },
  {
   "name": "ogx_aws",
-  "model": "Llama",
-  "place": "an OGX server on AWS",
-  "extra": "ogx",
-  "live": false,
   "button": "Llama on OGX",
   "modelId": "meta.llama4-maverick-17b-instruct-v1:0",
   "services": [
@@ -466,18 +387,7 @@ window.E2A_PROVIDERS = [
     "CloudWatch and X-Ray"
    ]
   ],
-  "needs": [
-   "OGX_API_KEY",
-   "BEDROCK_GUARDRAIL_ID",
-   "DELEGATED_RUNTIME_ID"
-  ],
   "binding": "e2a_managed.providers.ogx.llm_service:OGXLLMService",
-  "missing": [
-   "prompt caching",
-   "reasoning effort",
-   "MCP connector",
-   "reranking",
-   "MCP gateway"
-  ]
+  "live": false
  }
 ];

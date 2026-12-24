@@ -1,4 +1,4 @@
-/* Three small interactive parts. Without JavaScript the page still shows its tables. They send nothing. */
+/* Four small interactive parts. Without JavaScript the page still shows its tables. They send nothing. */
 (function () {
   function el(tag, props, kids) {
     var n = document.createElement(tag);
@@ -61,6 +61,7 @@
     box.appendChild(all); go(0);
   }
   var CODE = "agent = create_governed_agent(\n    name='invoice_review',\n    instructions=RULES,\n    prepare=read_facts,\n    evaluate=check_answer)\n\nbindings = bindings_from_profile()\nagent.run({'query': question},\n          config=bindings.config(),\n          tenant_id='t1')";
+  function page(name) { return base() + 'providers/' + name + '/'; }
   function providers(box) {
     var list = window.E2A_PROVIDERS; if (!list) return;
     var row = el('div', { class: 'e2a-row', role: 'group', 'aria-label': 'Provider' }), right = el('div', { 'aria-live': 'polite' });
@@ -69,14 +70,38 @@
       var dl = el('dl'); p.services.forEach(function (s) { dl.appendChild(el('dt', { text: s[0], class: s[1] ? '' : 'e2a-off' })); dl.appendChild(el('dd', { text: s[1] || 'your own, or the E2A default', class: s[1] ? '' : 'e2a-off' })); });
       right.replaceChildren(el('h4', { text: 'What changes' }),
         el('pre', { text: 'E2A_PROVIDER_PROFILE=' + p.name + '\n\n# inside the profile\nllm_service: ' + p.binding.split(':')[1] + '\nmodel_id: ' + p.modelId, tabindex: '0' }), dl,
-        el('p', { text: p.live ? 'Tested offline, and run live once with synthetic data.' : 'Tested offline with the real SDK. Not run live.' }));
+        el('p', { text: p.live ? 'Tested offline, and run live once with synthetic data.' : 'Tested offline with the real SDK. Not run live.' }),
+        el('p', {}, [el('a', { href: page(p.name), text: 'More about ' + p.button })]));
     }
     list.forEach(function (p) { var b = el('button', { type: 'button', text: p.button, on: function () { pick(p, b); } }); row.appendChild(b); });
     box.replaceChildren(el('div', { class: 'e2a-w' }, [row, el('div', { class: 'e2a-two' }, [
       el('div', {}, [el('h4', { text: 'What stays the same' }), el('pre', { text: CODE, tabindex: '0' })]), right])]));
     pick(list[0], row.firstChild);
   }
-  var KIND = { chooser: chooser, walk: walk, providers: providers };
+  function remembered(name) { try { if (name === undefined) return sessionStorage.getItem('e2a-tab'); sessionStorage.setItem('e2a-tab', name); } catch (e) { return null; } }
+  function tabs(box) {
+    var parts = Array.prototype.slice.call(box.querySelectorAll(':scope > details')); if (!parts.length) return;
+    var row = el('div', { class: 'e2a-tabs', role: 'tablist', 'aria-label': 'Provider' });
+    var pairs = parts.map(function (d, i) {
+      var name = d.querySelector('summary').textContent, id = 'e2a-tab-' + i;
+      var panel = el('div', { role: 'tabpanel', id: id, 'aria-label': name }); d.querySelector('summary').remove();
+      while (d.firstChild) panel.appendChild(d.firstChild);
+      var tab = el('button', { type: 'button', role: 'tab', 'aria-controls': id, text: name, on: function () { show(i, true); } });
+      row.appendChild(tab); return { name: name, tab: tab, panel: panel };
+    });
+    function show(at, keep) {
+      pairs.forEach(function (p, i) { p.tab.setAttribute('aria-selected', i === at); p.tab.tabIndex = i === at ? 0 : -1; p.panel.hidden = i !== at; });
+      var t = pairs[at].tab; row.scrollLeft = Math.max(0, t.offsetLeft - row.offsetLeft - 24);
+      if (keep) remembered(pairs[at].name);
+    }
+    row.addEventListener('keydown', function (e) {
+      var at = pairs.findIndex(function (p) { return p.tab === document.activeElement; }), go = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: pairs.length - 1 }[e.key];
+      if (go === undefined) return; e.preventDefault(); go = (go + pairs.length) % pairs.length; show(go, true); pairs[go].tab.focus();
+    });
+    box.replaceChildren(row); pairs.forEach(function (p) { box.appendChild(p.panel); });
+    var last = remembered(); show(Math.max(0, pairs.findIndex(function (p) { return p.name === last; })), false);
+  }
+  var KIND = { tabs: tabs, chooser: chooser, walk: walk, providers: providers };
   function start() { document.querySelectorAll('[data-widget]').forEach(function (b) { if (!b.dataset.on) { b.dataset.on = '1'; KIND[b.dataset.widget](b); } }); }
   if (window.document$ && window.document$.subscribe) window.document$.subscribe(start);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

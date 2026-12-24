@@ -68,10 +68,214 @@ FALLBACK - Please refer this invoice to a person.
 
 `evaluate` is not optional. Leave it out and Python refuses to build the agent.
 
+## Use a real provider
+
+Keep the agent and choose a tab. The first tab is the offline version again; the others need an account, and a real call can cost money.
+
+<!-- tabs:begin (tools/providers.py writes this part) -->
+<div data-widget="tabs" markdown="1">
+
+<details open markdown="1"><summary>Offline, no key</summary>
+
+```bash
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.0"
+```
+
+<!-- run -->
+```python
+from e2a import create_governed_agent
+from e2a_simulated_llm import SimulatedLLMService
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+model = SimulatedLLMService(default_response='Billed 20 more than agreed.')
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': model}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+<!-- output -->
+```text
+ACCEPTED - Billed 20 more than agreed.
+```
+
+</details>
+
+<details markdown="1"><summary>Gemini API</summary>
+
+```bash
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export GEMINI_API_KEY="your key"
+```
+
+<!-- tab gemini_api -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('gemini_api')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Gemini API](../providers/gemini_api.md)
+
+</details>
+
+<details markdown="1"><summary>Gemini on Google Cloud</summary>
+
+```bash
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export GOOGLE_CLOUD_PROJECT=my-project
+```
+
+<!-- tab google_vertex -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('google_vertex')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Gemini on Google Cloud](../providers/google_vertex.md)
+
+</details>
+
+<details markdown="1"><summary>OpenAI on Azure</summary>
+
+```bash
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
+export LLM_MODEL_ID=my-deployment
+```
+
+<!-- tab openai_azure -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('openai_azure')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about OpenAI on Azure](../providers/openai_azure.md)
+
+</details>
+
+<details markdown="1"><summary>Claude on Bedrock</summary>
+
+```bash
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AWS_REGION=us-east-1
+```
+
+<!-- tab anthropic_bedrock -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('anthropic_bedrock')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Claude on Bedrock](../providers/anthropic_bedrock.md)
+
+</details>
+
+<details markdown="1"><summary>Claude Platform on AWS</summary>
+
+```bash
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AWS_REGION=us-east-1
+export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
+```
+
+<!-- tab anthropic_claude_platform_aws -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('anthropic_claude_platform_aws')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Claude Platform on AWS](../providers/anthropic_claude_platform_aws.md)
+
+</details>
+
+<details markdown="1"><summary>Llama on OGX</summary>
+
+```bash
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export OGX_URL=http://localhost:8321
+```
+
+<!-- tab ogx_aws -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('ogx_aws')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Llama on OGX](../providers/ogx_aws.md)
+
+</details>
+
+</div>
+<!-- tabs:end -->
+
 ## Next
 
 - [Read real data through a tool](guides.md#read-data-through-a-tool)
-- [Use a real model](guides.md#use-a-real-provider)
+- [Connect a provider's whole platform](../providers/index.md)
 - [See every step of a run](concepts.md#one-request-step-by-step)
 
 > `create_governed_agent` is experimental in v1.20.0. Its arguments may change in a minor release.

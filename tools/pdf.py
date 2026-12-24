@@ -14,8 +14,9 @@ DOCS, OUT = ROOT / 'docs', ROOT / 'pdf'
 SITE = 'https://subhamviky.github.io/e2a-docs/'
 VERSION = json.loads((ROOT / 'pins.json').read_text())['core']['version']
 BOOKS = {
-    'E2A_Family_Guide': ('E2A Family Guide', 'What the family is, how providers fit, and which versions go together',
-                         ['index.md', 'providers/index.md', 'providers/profiles.md', 'versions.md']),
+    'E2A_Family_Guide': ('E2A Family Guide', 'Agentic AI for enterprise business processes: what E2A adds, and how it works with your provider',
+                         ['index.md', 'why.md', 'providers/index.md', 'providers/profiles.md', 'providers/gemini_api.md', 'providers/google_vertex.md', 'providers/openai_azure.md',
+                          'providers/anthropic_bedrock.md', 'providers/anthropic_claude_platform_aws.md', 'providers/ogx_aws.md', 'versions.md']),
     'E2A_Core_Manual': ('E2A Core Manual', 'Run one AI-assisted request under enterprise rules',
                         ['core/index.md', 'core/quickstart.md', 'core/concepts.md', 'core/guides.md', 'core/limits.md', 'core/reference.md']),
 }
@@ -34,8 +35,24 @@ blockquote{margin:4mm 0;padding:1mm 5mm;border-left:1.2mm solid #007a78;backgrou
 '''
 
 
+def one_after_another(match):
+    """A PDF has no tabs: the offline sample in full, then one table with what each provider changes."""
+    parts = re.findall(r'<summary>(.*?)</summary>(.*?)</details>', match[0], re.S)
+    rows = ['| Provider | Install extra | Settings | Profile |', '|---|---|---|---|']
+    for name, body in parts[1:]:
+        rows.append(f"| {name} | `{re.search(r'providers.([a-z-]+)', body.split('managed-', 1)[1])[1]}` | "
+                    + ', '.join(f'`{v}`' for v in re.findall(r'^export (\w+)', body, re.M))
+                    + f" | `{re.search(r'<!-- tab (.*?) -->', body)[1]}` |")
+    return ('**Offline, no key**\n' + parts[0][1] + '\n**With a provider**\n\nInstall `e2a-managed-providers` with the extra, set the values, and take the model '
+            "from the profile: `bindings_from_profile('gemini_api').llm_service`. Nothing else changes.\n\n" + '\n'.join(rows) + '\n')
+
+
 def chapter(path, inside):
     text = (DOCS / path).read_text()
+    text = re.sub(r'<!-- tabs:begin.*?<!-- tabs:end -->', one_after_another, text, flags=re.S)
+    text = text.replace('Choose a tab: only the install line, the settings and the profile name change.', 'Only the install line, the settings and the profile name change.')
+    text = text.replace('The provider tabs were', 'The provider versions were')
+    text = text.replace('Keep the agent and choose a tab. The first tab is the offline version again; the others need an account, and a real call can cost money.', 'The agent stays the same. The provider versions need an account, and a real call can cost money.')
     text = re.sub(r'<div [^>]*data-widget="(?:chooser|providers)"></div>',
                   f'> The website has an interactive version of this part: <{SITE}{path.replace("index.md", "").replace(".md", "/")}>', text)
     text = text.replace('Step through a run. Blue steps belong to E2A and always happen. Green steps are yours.',
@@ -59,7 +76,7 @@ def chapter(path, inside):
     html = re.sub(r'<(h[1-6]) id="([^"]+)"', lambda m: f'<{m[1]} id="{prefix if m[1] == "h1" else prefix + "-" + m[2]}"', html)
     html = html.replace('src="../assets/', 'src="assets/')
     title = re.search(r'<h1[^>]*>(.*?)</h1>', html)[1]
-    subs = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
+    subs = [] if re.fullmatch(r'providers/(?!index|profiles).*', path) else re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
     toc = f'<li><a href="#{prefix}">{title}</a></li>' + ''.join(f'<li class="sub"><a href="#{i}">{t}</a></li>' for i, t in subs)
     return toc, f'<section>{html}</section>'
 

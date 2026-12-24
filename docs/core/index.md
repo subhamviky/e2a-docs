@@ -1,6 +1,6 @@
 # E2A Core
 
-E2A Core runs one AI-assisted request under the rules an enterprise already applies to any other transaction.
+E2A Core runs one AI-assisted request under the rules an enterprise already applies to any other transaction. It works with [any of six provider profiles](../providers/index.md), and the rules stay the same on each.
 
 ## The problem it solves
 

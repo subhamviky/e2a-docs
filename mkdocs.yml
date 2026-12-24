@@ -15,20 +15,29 @@ theme:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle: {icon: lucide/sun, name: Light mode}
-  features: [navigation.sections, navigation.footer, navigation.top, content.code.copy, toc.follow, search.highlight]
+  features: [navigation.tabs, navigation.sections, navigation.footer, navigation.top, content.code.copy, toc.follow, search.highlight]
 nav:
-  - Home: index.md
+  - Get started:
+      - E2A documentation: index.md
+      - Where E2A fits: why.md
+      - Quickstart: core/quickstart.md
+      - Versions: versions.md
   - E2A Core:
       - Overview: core/index.md
-      - Quickstart: core/quickstart.md
       - Concepts: core/concepts.md
       - How-to guides: core/guides.md
-      - API reference: core/reference.md
       - Limits and evidence: core/limits.md
   - Providers:
       - Choose a provider: providers/index.md
-      - Provider profiles: providers/profiles.md
-  - Versions: versions.md
+      - Gemini API: providers/gemini_api.md
+      - Gemini on Google Cloud: providers/google_vertex.md
+      - OpenAI on Azure: providers/openai_azure.md
+      - Claude on Bedrock: providers/anthropic_bedrock.md
+      - Claude Platform on AWS: providers/anthropic_claude_platform_aws.md
+      - Llama on OGX: providers/ogx_aws.md
+      - Compare the profiles: providers/profiles.md
+  - Reference:
+      - E2A Core API: core/reference.md
 plugins: [search]
 markdown_extensions:
   - tables

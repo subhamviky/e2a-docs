@@ -2,11 +2,22 @@
 
 You choose a provider by choosing a profile. The application code stays the same.
 
+| Provider | Models by | Profile |
+|---|---|---|
+| [Gemini API](gemini_api.md) | Google | `gemini_api` |
+| [Gemini on Google Cloud](google_vertex.md) | Google | `google_vertex` |
+| [OpenAI on Azure](openai_azure.md) | OpenAI | `openai_azure` |
+| [Claude on Bedrock](anthropic_bedrock.md) | Anthropic | `anthropic_bedrock` |
+| [Claude Platform on AWS](anthropic_claude_platform_aws.md) | Anthropic | `anthropic_claude_platform_aws` |
+| [Llama on OGX](ogx_aws.md) | Meta | `ogx_aws` |
+
+Each page has the install line, the settings, the code and the services it connects. You can use only the model, the whole platform, or its managed agent: [three ways to combine](../why.md#three-ways-to-combine).
+
 ## Switch the provider
 
 <div data-widget="providers"></div>
 
-The agent on the left never changes. The profile names the class behind each connection point, which E2A calls a seam. There are 20 seams, and a profile fills the ones it needs. [All six profiles are listed here](profiles.md).
+The agent on the left never changes. The profile names the class behind each connection point, which E2A calls a seam. There are 20 seams, and a profile fills the ones it needs. [Compare all six side by side](profiles.md).
 
 <!-- run providers -->
 ```python

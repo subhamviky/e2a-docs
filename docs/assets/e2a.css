@@ -23,3 +23,8 @@
 .e2a-off{opacity:.65}
 .md-typeset table:not([class]){font-size:.72rem}
 @media(max-width:44rem){.md-typeset table:not([class]) :is(th,td){padding:.55em .7em;min-width:0}}
+.e2a-tabs{display:flex;gap:.1rem;overflow-x:auto;border-bottom:1px solid var(--e-line);margin:1rem 0 .4rem;scrollbar-width:thin}
+.md-typeset .e2a-tabs button,.e2a-tabs button{flex:none;font:inherit;font-size:.78rem;font-weight:600;min-height:2.4rem;padding:.3rem .8rem;border:0;border-bottom:3px solid transparent;background:none;color:var(--e-fg);opacity:.75;cursor:pointer}
+.md-typeset .e2a-tabs button:hover,.e2a-tabs button:hover{opacity:1}
+.md-typeset .e2a-tabs button[aria-selected=true],.e2a-tabs button[aria-selected=true]{border-bottom-color:var(--e-on);color:var(--e-on);opacity:1}
+.e2a-tabs button:focus-visible{outline:3px solid var(--e-on);outline-offset:-3px}

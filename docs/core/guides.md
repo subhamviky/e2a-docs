@@ -226,22 +226,17 @@ A hook receives the parameters it declares: ask for `ctx`, `io_read`, `io_modify
 
 ## Use a real provider
 
-Install the provider package with the extra you need, choose a profile, and pass its configuration to the same agent.
-
-```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
-export E2A_PROVIDER_PROFILE=gemini_api
-```
+The [quickstart](quickstart.md#use-a-real-provider) has a tab for each provider. To connect the stores, messages and telemetry too, pass the whole configuration of the profile:
 
 ```python
 from e2a import bindings_from_profile
 
-bindings = bindings_from_profile()      # reads E2A_PROVIDER_PROFILE
-bindings.verify()                       # stops here if a needed feature is missing
-state = agent.run({'query': 'Why is invoice 7 higher?'}, config=bindings.config(), tenant_id='t1')
+provider = bindings_from_profile()      # reads E2A_PROVIDER_PROFILE
+provider.verify()                       # stops here if a needed feature is missing
+state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(), tenant_id='t1')
 ```
 
-This sample needs an account, so it is not run by our checks. A real model can cost money. The [providers page](../providers/index.md) shows what changes for each one.
+Each [provider page](../providers/index.md) lists its services and settings.
 
 ## Test an agent
 

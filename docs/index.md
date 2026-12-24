@@ -1,24 +1,25 @@
 # E2A documentation
 
-**E2A is the enterprise layer for AI applications.** Your model provider supplies the model and the managed services. E2A supplies what the business needs around them: tenant, policy, approval, safe repeats and evidence. It stays the same when the provider changes.
+**E2A is an agentic AI framework for enterprise business processes.** It governs what an AI agent does to your business: one posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.
 
-![E2A sits between your application and the provider you choose](assets/family.svg)
+It does not replace your model provider, a managed agent platform or LangChain. It works with them.
 
-## Where to start
+![Your application uses E2A, and E2A uses the model provider, the managed platform or the agent framework you choose](assets/fits.svg)
 
-Pick the door that matches your job.
+[See where E2A fits, and how it differs](why.md)
 
-| Door | Start with | Not for you if |
-|---|---|---|
-| **Run** governed applications | [E2A Core](core/index.md) | You only need one prompt and an answer. Call the provider directly. |
-| **Build** software with AI | [AI-DLC, P0, G2C and A2C](#the-rest-of-the-family) | You want a coding assistant in your editor. |
-| **Connect** managed services | [Providers](providers/index.md) | You use one provider and will never need to change or compare. |
+## Create a governed agent
 
-<div id="e2a-chooser" data-widget="chooser"></div>
+One agent, any provider. Choose a tab: only the install line, the settings and the profile name change.
 
-## What it looks like
+<!-- tabs:begin (tools/providers.py writes this part) -->
+<div data-widget="tabs" markdown="1">
 
-This agent runs offline, with no account and no key. The [quickstart](core/quickstart.md) explains each line.
+<details open markdown="1"><summary>Offline, no key</summary>
+
+```bash
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.0"
+```
 
 <!-- run -->
 ```python
@@ -36,14 +37,209 @@ state = agent.run({'query': 'Why is invoice 7 higher?'},
                   config={'llm_service': model}, tenant_id='t1')
 print(state['evaluation'], '-', state['response']['text'])
 ```
+
 <!-- output -->
 ```text
 ACCEPTED - Billed 20 more than agreed.
 ```
 
-## The rest of the family
+</details>
 
-These manuals come after this pilot. Until then, the links go to the documents in each repository.
+<details markdown="1"><summary>Gemini API</summary>
+
+```bash
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export GEMINI_API_KEY="your key"
+```
+
+<!-- tab gemini_api -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('gemini_api')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Gemini API](providers/gemini_api.md)
+
+</details>
+
+<details markdown="1"><summary>Gemini on Google Cloud</summary>
+
+```bash
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export GOOGLE_CLOUD_PROJECT=my-project
+```
+
+<!-- tab google_vertex -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('google_vertex')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Gemini on Google Cloud](providers/google_vertex.md)
+
+</details>
+
+<details markdown="1"><summary>OpenAI on Azure</summary>
+
+```bash
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
+export LLM_MODEL_ID=my-deployment
+```
+
+<!-- tab openai_azure -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('openai_azure')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about OpenAI on Azure](providers/openai_azure.md)
+
+</details>
+
+<details markdown="1"><summary>Claude on Bedrock</summary>
+
+```bash
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AWS_REGION=us-east-1
+```
+
+<!-- tab anthropic_bedrock -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('anthropic_bedrock')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Claude on Bedrock](providers/anthropic_bedrock.md)
+
+</details>
+
+<details markdown="1"><summary>Claude Platform on AWS</summary>
+
+```bash
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export AWS_REGION=us-east-1
+export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
+```
+
+<!-- tab anthropic_claude_platform_aws -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('anthropic_claude_platform_aws')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Claude Platform on AWS](providers/anthropic_claude_platform_aws.md)
+
+</details>
+
+<details markdown="1"><summary>Llama on OGX</summary>
+
+```bash
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.1"
+export OGX_URL=http://localhost:8321
+```
+
+<!-- tab ogx_aws -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('ogx_aws')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Llama on OGX](providers/ogx_aws.md)
+
+</details>
+
+</div>
+<!-- tabs:end -->
+
+A real model uses its own words. If the answer does not name the real difference, `evaluate` fails and the caller gets a safe fallback text instead. The provider tabs were tested with each provider's real SDK and a prepared answer. The [quickstart](core/quickstart.md) explains each line.
+
+## What E2A adds
+
+| Rule | What it means |
+|---|---|
+| **One effect per request** | A repeated request returns the first result. A lost connection is `UNKNOWN` and is reconciled, not sent again. [How it works](core/concepts.md#3-the-model-proposes-evidence-decides) |
+| **Approval that holds** | The process pauses, waits in a durable store, and only another person can release it. [Try it](core/guides.md#change-data-with-an-approval) |
+| **Checked answers** | No answer reaches the caller without your check. [Try it](core/quickstart.md) |
+| **Provider freedom** | Six tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md) |
+
+E2A is built for enterprise-grade requirements. It has not run in production, and two open issues limit the first promise. [Limits and evidence](core/limits.md) says exactly what is tested.
+
+## Where to start
+
+<div id="e2a-chooser" data-widget="chooser"></div>
+
+| Door | Start with | Not for you if |
+|---|---|---|
+| **Run** governed applications | [E2A Core](core/index.md) | You only need one prompt and an answer. Call the provider directly. |
+| **Build** software with AI | [AI-DLC, P0, G2C and A2C](#the-family) | You want a coding assistant in your editor. |
+| **Connect** managed services | [Providers](providers/index.md) | You use one provider and will never need to change or compare. |
+
+## The family
+
+![E2A has three doors: run, build and connect](assets/family.svg)
+
+These manuals are being written. Until then, the links go to the documents in each repository.
 
 | Component | What it is for | Read now |
 |---|---|---|
@@ -54,6 +250,4 @@ These manuals come after this pilot. Until then, the links go to the documents i
 | G2C | Generate classes from a contract | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md) |
 | A2C | Turn a design into checked code, infrastructure and CI | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/A2C_FRAMEWORK_REFERENCE.md) |
 
-## What this is, honestly
-
-E2A is an independent reference framework by [Subham Gupta](https://github.com/subhamviky), developed in the open and tested with synthetic data. It is not a product with a support contract. Each manual ends with a page on what was tested and what was not. To try things in the browser, open the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/).
+E2A is an independent reference framework by [Subham Gupta](https://github.com/subhamviky), tested with synthetic data. It is not a product with a support contract. To try things in the browser, open the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/).
