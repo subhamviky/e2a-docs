@@ -6,7 +6,7 @@ Install the packages from one row. pip refuses a mix, because each package names
 |---|---|---|---|---|---|
 | **This documentation** | v1.20.0 | 1.13.0, same tag as Core | v0.4.2 | v0.3.1 | v1.14.2 |
 
-> **Preview.** These versions are merged but not tagged yet. Until the tags exist, the install commands on this site fail. Core v1.19.0 can be installed today, but it has no `create_governed_agent`.
+E2A Core v1.20.1 is also available. It fixes [two cases of a repeated posting](core/limits.md#known-limits). You can install it on its own today; the next version set will include it.
 
 | You want | Install |
 |---|---|

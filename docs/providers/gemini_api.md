@@ -65,4 +65,4 @@ state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(
 
 - **Not in this profile:** prompt caching, MCP connector, hybrid search, reranking, managed guardrails, prompt store, MCP gateway, managed vector search, managed agent runtime.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/92dcc4cfc2b4aba4d190cb117d46569b24aecab6/docs/design/gemini/GEMINI_API_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.3.1/docs/design/gemini/GEMINI_API_DESIGN.md).
