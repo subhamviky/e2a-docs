@@ -76,4 +76,4 @@ Changing the profile keeps your code working. It does not make two models the sa
 
 ## Where LangChain fits
 
-A LangChain agent lets a model choose tools in a loop, which is useful for an open question. The [orchestration extension](https://github.com/subhamviky/e2a-orchestration) runs a LangChain agent inside an E2A agent: every read is authorised, the turn has a budget, and only a separate E2A workflow can act on what it proposes.
+A LangChain agent lets a model choose tools in a loop, which is useful for an open question. The [orchestration extension](../orchestration.md) runs a LangChain agent inside an E2A agent: every read is authorised, the turn has a budget, and only a separate E2A workflow can act on what it proposes.

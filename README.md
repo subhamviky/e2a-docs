@@ -3,11 +3,11 @@
 **E2A is the enterprise layer for agentic AI.** It complements the model provider, managed agent platform and agent framework you choose, and looks after the business transaction: one posting per request, approval by a second person, and evidence. [Where E2A fits](docs/why.md)
 
 - **Website:** https://subhamviky.github.io/e2a-docs/ (after the first release)
-- **Read it here:** [Home](docs/index.md) · [Where E2A fits](docs/why.md) · [E2A Core](docs/core/index.md) · [Providers](docs/providers/index.md) · [Versions](docs/versions.md)
-- **PDF:** [Family guide](pdf/E2A_Family_Guide.pdf) · [E2A Core manual](pdf/E2A_Core_Manual.pdf)
+- **Read it here:** [Home](docs/index.md) · [Where E2A fits](docs/why.md) · [E2A Core](docs/core/index.md) · [E2A CQRS](docs/cqrs/index.md) · [Adaptive agents](docs/orchestration.md) · [Providers](docs/providers/index.md) · [Versions](docs/versions.md)
+- **PDF:** [Family guide](pdf/E2A_Family_Guide.pdf) · [E2A Core manual](pdf/E2A_Core_Manual.pdf) · [CQRS and adaptive agents](pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf)
 - **Try it in the browser:** [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/)
 
-E2A is evolving, and so is this documentation: the manuals for CQRS, AI-DLC, P0, G2C and A2C follow. [Feedback is very welcome](https://github.com/subhamviky/e2a-framework/issues).
+E2A is evolving, and so is this documentation: the manuals for AI-DLC, P0, G2C and A2C follow. [Feedback is very welcome](https://github.com/subhamviky/e2a-framework/issues).
 
 ## How it stays correct
 

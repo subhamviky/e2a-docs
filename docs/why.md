@@ -39,7 +39,7 @@ An agent finds that an invoice is 20 too high and proposes an adjustment.
 | The user sends the request twice | The second request gets the first result. Nothing is posted again. |
 | The connection breaks after sending | The outcome is `UNKNOWN`. It must be reconciled with the ledger; it is not sent again. |
 | The team changes from one provider to another | The profile changes. All of the above stays the same. |
-| Next week a normal program posts the same kind of adjustment, with no AI | CQRS applies the same key and outcome rules. |
+| Next week a normal program posts the same kind of adjustment, with no AI | [CQRS](cqrs/index.md) applies the same key and outcome rules. |
 
 The [approval guide](core/guides.md#change-data-with-an-approval) runs this flow on your machine. For special cases, see [known limits](core/limits.md#known-limits).
 
@@ -76,7 +76,7 @@ provider = bindings_from_profile(
 
 Now the provider's managed agent runtime investigates in place of the plain model. E2A gives it read-only tools, checks its answer and keeps the action.
 
-A LangChain agent takes the same place through the [orchestration extension](https://github.com/subhamviky/e2a-orchestration). It chooses what to read, within a budget. A separate E2A workflow decides and acts.
+A LangChain agent takes the same place through the [orchestration extension](orchestration.md). It chooses what to read, within a budget. A separate E2A workflow decides and acts.
 
 ## What each layer brings
 

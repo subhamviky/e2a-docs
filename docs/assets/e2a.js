@@ -13,8 +13,8 @@
       ['Run an AI application', { q: 'What does the model do?', a: [
         ['Explains facts my code reads', { r: 'E2A Core, with create_governed_agent', why: 'One call. Your check decides whether the answer is used.', u: 'core/quickstart/' }],
         ['Its answer leads to a change', { r: 'E2A Core, with a workflow', why: 'The action runs once, after an approval you define.', u: 'core/guides/#change-data-with-an-approval' }],
-        ['Chooses what to look up', { r: 'The orchestration extension', why: 'A LangChain agent gathers evidence inside E2A limits.', u: GH + 'e2a-orchestration' }],
-        ['Nothing, there is no model', { r: 'E2A CQRS', why: 'The same safety rules for ordinary commands and queries.', u: GH + 'e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md' }]] }],
+        ['Chooses what to look up', { r: 'The orchestration extension', why: 'A LangChain agent gathers evidence inside E2A limits.', u: 'orchestration/' }],
+        ['Nothing, there is no model', { r: 'E2A CQRS', why: 'The same safety rules for ordinary commands and queries.', u: 'cqrs/' }]] }],
       ['Build software with AI', { q: 'Where are you starting?', a: [
         ['From nothing', { r: 'P0', why: 'It creates the project skeleton.', u: GH + 'a2c-framework/blob/main/docs/P0_FRAMEWORK_REFERENCE.md' }],
         ['From a contract or base class', { r: 'G2C', why: 'It generates classes and checks them.', u: GH + 'a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md' }],

@@ -239,12 +239,12 @@ These rules are not new ideas. They come from enterprise systems that move money
 
 ![E2A has three doors: run, build and connect](assets/family.svg)
 
-These manuals are being written. Until then, the links go to the documents in each repository.
+The manuals for AI-DLC, P0, G2C and A2C are being written. Until then, those links go to the documents in each repository.
 
 | Component | What it is for | Read now |
 |---|---|---|
-| E2A CQRS | Change and read business data with no model deciding | [Playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md) |
-| Orchestration extension | A LangChain agent gathers evidence; a governed workflow acts | [Repository](https://github.com/subhamviky/e2a-orchestration) |
+| E2A CQRS | Change and read business data with no model deciding | [Manual](cqrs/index.md) |
+| Orchestration extension | A LangChain agent gathers evidence; a governed workflow acts | [Manual](orchestration.md) |
 | E2A AI-DLC | Run and resume a governed software delivery pipeline | [Playbook](https://github.com/subhamviky/e2a-framework/blob/main/docs/AIDLC_IMPLEMENTATION_PLAYBOOK.md) |
 | P0 | Create a project skeleton | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/P0_FRAMEWORK_REFERENCE.md) |
 | G2C | Generate classes from a contract | [Reference](https://github.com/subhamviky/a2c-framework/blob/main/docs/G2C_FRAMEWORK_REFERENCE.md) |

@@ -20,8 +20,8 @@ Teams usually solve these again in every agent. Core solves them once, in the fr
 | The model explains facts that your code reads | [`create_governed_agent`](quickstart.md) |
 | The agent has its own policy, tools or evaluation | [A `BaseAgent` subclass](guides.md#write-your-own-agent) |
 | Something in the business changes | [A `BaseWorkflow`](guides.md#change-data-with-an-approval) with an approval |
-| The model should choose which records to read | The [orchestration extension](https://github.com/subhamviky/e2a-orchestration), built on LangChain |
-| No model decides anything | [E2A CQRS](https://github.com/subhamviky/e2a-framework/blob/main/docs/CQRS_IMPLEMENTATION_PLAYBOOK.md) |
+| The model should choose which records to read | An [adaptive agent](../orchestration.md), built on LangChain |
+| No model decides anything | [E2A CQRS](../cqrs/index.md) |
 
 ## When not to use it
 
