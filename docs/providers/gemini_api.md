@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.3.3"
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
 export GEMINI_API_KEY="your key"
 ```
 
@@ -65,4 +65,4 @@ state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(
 
 - **Not in this profile:** prompt caching, MCP connector, hybrid search, reranking, managed guardrails, prompt store, MCP gateway, managed vector search, managed agent runtime.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.3.3/docs/design/gemini/GEMINI_API_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.4.0/docs/design/gemini/GEMINI_API_DESIGN.md).
