@@ -179,6 +179,8 @@ Read the four lines as a story:
 3. A second person approves, and the adjustment is posted once.
 4. The same request arrives again. The first result is returned and nothing is posted.
 
+Always set `requested_by`, and take it from the signed-in identity, not from the request body.
+
 An `approval_granted` field sent with the request is removed. Only `resume()` can approve.
 
 ## Write your own agent

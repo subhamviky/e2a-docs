@@ -16,4 +16,4 @@ Install the packages from one row. pip refuses a mix, because each package names
 | A LangChain agent under E2A's rules | `e2a-orchestration[adaptive]` |
 | AI-DLC, P0, G2C and A2C | `a2c-framework` |
 
-Core needs Python 3.11 or newer. Orchestration and the managed providers need 3.12. Java 21 versions of Core and CQRS are in the [`java` folder](https://github.com/subhamviky/e2a-framework/tree/main/java) of the Core repository, with their own version numbers.
+Core needs Python 3.11 or newer. Orchestration and the managed providers need 3.12. Java 21 versions of Core and CQRS are in the [`java` folder](https://github.com/subhamviky/e2a-framework/tree/main/java) of the Core repository, with their own version numbers. The Java version has [open issues](https://github.com/subhamviky/e2a-framework/issues) about repeated postings; read them before you use it for a posting.
