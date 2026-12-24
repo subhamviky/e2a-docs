@@ -21,6 +21,7 @@ BOOKS = {
                         ['core/index.md', 'core/quickstart.md', 'core/concepts.md', 'core/guides.md', 'core/limits.md', 'core/reference.md']),
     'E2A_CQRS_and_Adaptive_Agents_Manual': ('E2A CQRS and Adaptive Agents', 'Change and read data with fixed rules, and let a model collect evidence safely',
                                             ['cqrs/index.md', 'cqrs/guides.md', 'orchestration.md']),
+    'E2A_Build_Manual': ('E2A Build Manual', 'Create a service that follows the rules, and keep every change inside them', ['build/index.md', 'build/guides.md']),
 }
 CSS = '''
 @page{size:A4;margin:20mm 18mm 18mm;@bottom-left{content:string(book);font:8.5pt sans-serif;color:#5b6b7a}@bottom-right{content:counter(page);font:8.5pt sans-serif;color:#5b6b7a}}

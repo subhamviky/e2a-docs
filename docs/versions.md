@@ -4,9 +4,10 @@ Install the packages from one row. pip refuses a mix, because each package names
 
 | Set | E2A Core | Adapters | Orchestration | Managed providers | A2C |
 |---|---|---|---|---|---|
-| **This documentation** | v1.20.0 | 1.13.0, same tag as Core | v0.4.2 | v0.3.1 | v1.14.2 |
+| **This documentation** | v1.20.1 | 1.13.0, same tag as Core | v0.4.3 | v0.3.2 | v1.14.3 |
+| Before | v1.20.0 | 1.13.0, same tag as Core | v0.4.2 | v0.3.1 | v1.14.2 |
 
-E2A Core v1.20.1 is also available. It fixes [two cases of a repeated posting](core/limits.md#known-limits). You can install it on its own today; the next version set will include it.
+Take the first row. It fixes two cases of a repeated posting, and services built with A2C now install the current E2A. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) names the changes in behaviour.
 
 | You want | Install |
 |---|---|

@@ -3,11 +3,11 @@
 **E2A is the enterprise layer for agentic AI.** It complements the model provider, managed agent platform and agent framework you choose, and looks after the business transaction: one posting per request, approval by a second person, and evidence. [Where E2A fits](docs/why.md)
 
 - **Website:** https://subhamviky.github.io/e2a-docs/
-- **Read it here:** [Home](docs/index.md) · [Where E2A fits](docs/why.md) · [E2A Core](docs/core/index.md) · [E2A CQRS](docs/cqrs/index.md) · [Adaptive agents](docs/orchestration.md) · [Providers](docs/providers/index.md) · [Versions](docs/versions.md)
-- **PDF:** [Family guide](pdf/E2A_Family_Guide.pdf) · [E2A Core manual](pdf/E2A_Core_Manual.pdf) · [CQRS and adaptive agents](pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf)
+- **Read it here:** [Home](docs/index.md) · [Where E2A fits](docs/why.md) · [E2A Core](docs/core/index.md) · [E2A CQRS](docs/cqrs/index.md) · [Adaptive agents](docs/orchestration.md) · [Build](docs/build/index.md) · [Providers](docs/providers/index.md) · [Versions](docs/versions.md)
+- **PDF:** [Family guide](pdf/E2A_Family_Guide.pdf) · [E2A Core manual](pdf/E2A_Core_Manual.pdf) · [CQRS and adaptive agents](pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf) · [Build](pdf/E2A_Build_Manual.pdf)
 - **Try it in the browser:** [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/)
 
-E2A is evolving, and so is this documentation: the manuals for AI-DLC, P0, G2C and A2C follow. [Feedback is very welcome](https://github.com/subhamviky/e2a-framework/issues).
+E2A is evolving, and so is this documentation. [Feedback is very welcome](https://github.com/subhamviky/e2a-framework/issues).
 
 ## How it stays correct
 
@@ -18,6 +18,7 @@ E2A is evolving, and so is this documentation: the manuals for AI-DLC, P0, G2C a
 | The provider pages and tabs match the profile files | `tools/providers.py --check` |
 | Every provider tab runs with the provider's real SDK and a prepared answer | `tools/check.py` |
 | Every provider connects with only the settings its page names | `tools/check.py` |
+| The request of the build quickstart passes its schema and builds a service whose tests pass | `tools/check.py` |
 | Links and headings exist | `tools/check.py` (add `--online` for outside links) |
 
 `pins.json` names the exact versions. The Markdown in `docs/` is the only source: the website and the PDFs are built from it. The built website is not stored here, and the PDFs change only with a documentation release.
