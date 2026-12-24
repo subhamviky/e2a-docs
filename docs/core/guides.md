@@ -224,6 +224,96 @@ An agent with a model step needs `_build_messages`, `_evaluate_output` and `_fal
 
 A hook receives the parameters it declares: ask for `ctx`, `io_read`, `io_modify` or `messages` by name, and leave out what you do not use.
 
+## Answer from your documents
+
+A document answer needs two paths: one writes the index, the other reads it. Both use the same embedding model, and every call names the tenant. The check accepts an answer only if it contains the text that was found.
+
+<!-- run -->
+```python
+from e2a import (BaseEmbeddingModel, BaseIndexingPipeline, BaseRAGPipeline, BaseVectorIndex,
+                 create_governed_agent)
+from e2a_simulated_llm import SimulatedLLMService
+
+
+class WordCount(BaseEmbeddingModel):                    # stands in for a real embedding model
+    def embed_query(self, text):
+        return [float(text.lower().count(word)) for word in ('refund', 'freight', 'days')]
+
+    def embed_documents(self, texts):
+        return [self.embed_query(text) for text in texts]
+
+
+class SmallIndex(BaseVectorIndex):                      # stands in for a real vector index
+    def __init__(self):
+        self.rows = {}
+
+    def upsert(self, namespace, chunks, vectors):
+        for chunk, vector in zip(chunks, vectors):
+            self.rows[namespace, chunk['id']] = (chunk, vector)
+
+    def delete(self, namespace, doc_id):
+        self.rows.pop((namespace, doc_id), None)
+
+    def search(self, namespace, query_text, query_vector, top_k):
+        hits = [(sum(a * b for a, b in zip(vector, query_vector)), chunk['id'], chunk)
+                for (space, _), (chunk, vector) in self.rows.items() if space == namespace]
+        return [chunk for score, _, chunk in sorted(hits, reverse=True, key=lambda h: h[0])[:top_k] if score]
+
+
+class PolicyIndexing(BaseIndexingPipeline):
+    def _chunk_documents(self, document, config=None, **kwargs):
+        return [{'id': document['id'], 'text': document['text']}]       # one chunk for each short text
+
+    def _handle_error(self, error, document, config=None, **kwargs):
+        print('not indexed:', document['id'], error)
+
+
+class Policies(BaseRAGPipeline):
+    def _evaluate_answer(self, answer, config=None, retrieved=(), **kwargs):
+        return float(any(hit['text'] in answer for hit in retrieved))
+
+
+indexing, policies = PolicyIndexing(), Policies()
+indexing.embedding_model = policies.embedding_model = WordCount()       # the same model on both sides
+indexing.vector_index = policies.vector_index = SmallIndex()
+
+indexing.ingest([{'id': 'P1', 'text': 'Refunds are paid within 30 days.'},
+                 {'id': 'P2', 'text': 'Freight is charged above 50 kg.'}], tenant_id='t1')
+indexing.ingest([{'id': 'P1', 'text': 'Refunds are not possible.'}], tenant_id='t2')
+
+
+def find(state, read):
+    return read.resource('policies').retrieve(state['query'], tenant_id='t1', top_k=1)
+
+
+agent = create_governed_agent(
+    name='policy_help', instructions='Answer from the policy only.', prepare=find,
+    evaluate=lambda answer, facts: bool(facts) and policies.evaluate_answer(answer, facts))
+
+
+def ask(question, model_says):
+    config = {'llm_service': SimulatedLLMService(default_response=model_says), 'resources': {'policies': policies}}
+    state = agent.run({'query': question}, config, tenant_id='t1')
+    print(state['evaluation'], [hit['id'] for hit in state['facts']])
+
+
+ask('When is a refund paid?', 'Refunds are paid within 30 days.')
+ask('When is a refund paid?', 'Refunds are paid within a week.')
+ask('Who is the CEO?', 'I think it is Ms Jones.')
+```
+<!-- output -->
+```text
+ACCEPTED ['P1']
+FALLBACK ['P1']
+FALLBACK []
+```
+
+- **Line 1:** the answer is in the policy of this company. The other company has a different `P1`, which is never searched.
+- **Line 2:** the right document was found, but the answer says something else.
+- **Line 3:** nothing was found, so the model's guess is not used.
+
+With a provider, `provider.embedding_model` and `provider.vector_index` replace the two small classes. The check here is strict and simple. For free text, score the overlap or use a second model, and test it with your own questions.
+
 ## Use a real provider
 
 The [quickstart](quickstart.md#use-a-real-provider) has a tab for each provider. To connect the stores, messages and telemetry too, pass the whole configuration of the profile:

@@ -1,4 +1,4 @@
-# The public names of CQRS, the adaptive agents and AI-DLC. A name or a required hook that is missing here fails the build.
+# The public names of CQRS, the adaptive agents, AI-DLC, P0 and G2C. A name or a required hook that is missing here fails the build.
 # @page | title | introduction          a page
 # @module name                           where the next names live
 # Name | role | text                     roles: see tools/core_names.txt
@@ -95,3 +95,60 @@ AIDLCSagaCompensator._delete_object | hook | Delete one object from your storage
 AIDLCSagaCompensator._delete_a2c_artifacts | hook | Delete the files that A2C wrote.
 AIDLCSagaCompensator._revert_git_branch | hook | Remove the branch of the build.
 AIDLCSagaCompensator._route_to_dlq | hook | Tell someone about the failed build.
+@page build/extend-reference.md | P0 and G2C API | a2c | For a platform team that extends the build tools in Python. To use them, you need only the [request and the commands](requests.md). [When to extend](lifecycle.md#extend-the-project-p0)
+@module base_project_bootstrapper
+ProjectBootstrapperFactory | call | Finds the class for a language and a build tool.
+ProjectBootstrapperFactory.create | shown | Raises `ValueError` when nothing is registered for the pair.
+ProjectBootstrapperFactory.register | shown | Adds your class, for this Python process.
+BaseProjectBootstrapper | implement | Creates one kind of project. The order, the claim and the checks are fixed.
+BaseProjectBootstrapper.bootstrap | shown | Creates the project, or returns the existing one with the status `replay`. Look at `success`, `status`, `project_root` and `errors`.
+BaseProjectBootstrapper._validate_request | hook | `True` when the request has all you need.
+BaseProjectBootstrapper._plan_scaffold | hook | The list of files, for the log.
+BaseProjectBootstrapper._scaffold_structure | hook | Create the folders.
+BaseProjectBootstrapper._generate_build_manifest | hook | The text of the build file, such as `pyproject.toml`.
+BaseProjectBootstrapper._generate_git_config | hook | `.gitignore` and `.gitattributes`.
+BaseProjectBootstrapper._generate_env_templates | hook | Examples of the environment files, without values that are secret.
+BaseProjectBootstrapper._generate_readme_scaffold | hook | The README.
+BaseProjectBootstrapper._generate_docker_config | hook | The Dockerfile and `.dockerignore`.
+BaseProjectBootstrapper._generate_starter_files | hook | The first code, tests and CI, as file name and text.
+BaseProjectBootstrapper._generate_dependency_config | hook | A second file for dependencies, if your tool needs one.
+BaseProjectBootstrapper._generate_license | hook | The licence text.
+BaseProjectBootstrapper._generate_makefile | hook | The Makefile.
+BaseProjectBootstrapper._validate_output | hook | `True` when every required file is there.
+BaseProjectBootstrapper._handle_error | hook | React to an error, and return the result.
+PythonPoetryBootstrapper | implement | The project for Python and Poetry. Extend it to change single files.
+JavaMavenBootstrapper | implement | The project for Java, Spring Boot and Maven. Extend it to change single files.
+ScaffoldRequest | type | The request. [What to fill in](requests.md#context-the-project-p0)
+ScaffoldResult | type | The result.
+BootstrapAndGenerateWorkflow | call | Runs P0, then A2C, without G2C.
+BootstrapAndGenerateWorkflow.execute | shown | Returns the results of both.
+resolve_scaffold_request | internal | Reads a request from a file or a text.
+maven_dependency | internal | Writes one Maven dependency.
+validate_adaptive | internal | Checks the rules of an adaptive project.
+@module developer_platform_workflow
+DeveloperPlatformWorkflow | call | The entrance to G2C, for all generators.
+DeveloperPlatformWorkflow.generate | shown | Returns a `GeneratorResult`.
+DeveloperPlatformWorkflow.compensate | shown | Removes a shared base class that only this request had created.
+@module generator_factory
+GeneratorFactory | call | Finds the generator for a `generator_type`.
+GeneratorFactory.create | shown | Raises `ValueError` for an unknown type.
+GeneratorFactory.register | shown | Adds your generator, for this Python process.
+@module base_generator_agent
+BaseGeneratorAgent | implement | Generates one kind of file. The claim, the limits, the review and the writing order are fixed.
+BaseGeneratorAgent.generate | shown | Returns the result with a `status`. Raises `ValueError` when the request or the policy refuses it.
+BaseGeneratorAgent._validate_request | hook | `True` when the request has all you need.
+BaseGeneratorAgent._build_user_prompt | hook | The task for the model.
+BaseGeneratorAgent._template_output | hook | The text when no model is connected.
+BaseGeneratorAgent._evaluate_output | hook | The score of the text, from 0 to 1.
+BaseGeneratorAgent._write_output | hook | Write the files and return their paths.
+BaseGeneratorAgent._changed_output | hook | The files that a person has changed. A list that is not empty stops the writing.
+BaseGeneratorAgent._prepare | hook | Work before the prompt, such as a base class.
+BaseGeneratorAgent._apply_policy | hook | Which languages and types are allowed.
+BaseGeneratorAgent._fallback | hook | What to tell the model before the next try.
+BaseGeneratorAgent._build_system_prompt | hook | The instructions for the model.
+BaseGeneratorAgent._handle_error | hook | React to an error, and return the result.
+@module inherited_generator
+BaseInheritedClassGenerator | internal | What the generators of agents have in common.
+@module typedicts
+GeneratorRequest | type | The request. [What to fill in](requests.md#harness-the-classes-g2c)
+GeneratorResult | type | The result. Look at `success`, `status`, `generated_files`, `critic_report` and `errors`.

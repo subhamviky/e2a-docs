@@ -16,12 +16,12 @@ E2A is evolving, and so is this documentation. [Feedback is very welcome](https:
 |---|---|
 | Every offline sample runs and prints what the page says | `tools/check.py` |
 | Every public name of E2A Core is classified | `tools/reference.py --check` |
-| Every public name of CQRS, the adaptive agents and AI-DLC is classified, and the request page matches A2C's schema | `tools/components.py --check` |
+| Every public name of CQRS, the adaptive agents, AI-DLC, P0 and G2C is classified, and the request page matches A2C's schema | `tools/components.py --check` |
 | The provider pages and tabs match the profile files | `tools/providers.py --check` |
 | Every provider tab runs with the provider's real SDK and a prepared answer | `tools/check.py` |
 | Every provider connects with only the settings its page names | `tools/check.py` |
 | The request of the build quickstart passes its schema and builds a service whose tests pass | `tools/check.py` |
-| The Java example compiles, runs and prints what the page says | `tools/java.py` (needs a JDK 21) |
+| The Java example compiles, runs and prints what the page says, and every public Java type is classified | `tools/java.py` (needs a JDK 21) |
 | The packages name the versions of `pins.json`, their extras too | `tools/versions.py --check` |
 | Links and headings exist | `tools/check.py` (add `--online` for outside links) |
 

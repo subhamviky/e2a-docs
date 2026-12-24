@@ -1,0 +1,90 @@
+# The public types of e2a-java. A type or a hook that is missing here fails tools/java.py.
+# Module: title
+# Type | role | text             roles: see tools/core_names.txt
+# Type.method | hook | text      what you write in a class that you extend
+## e2a-core: Agents, workflows, tools and governance
+BaseAgent | implement | One governed agent run. `run()` is final.
+BaseAgent.buildMessages | hook | The messages for the model, or `null` for an agent without a model.
+BaseAgent.evaluateOutput | hook | The score of the answer, from 0 to 1. Write it for every agent with a model.
+BaseAgent.fallback | hook | The answer used when the check fails.
+BaseAgent.prepare | hook | Read the facts through `ReadAccess`.
+BaseAgent.applyPolicy | hook | Your own rule; throw a `GovernanceRefusal` to stop.
+BaseAgent.act | hook | Change something through `ModifyAccess`.
+BaseAgent.confirm | hook | Read back the physical result.
+BaseAgent.handleError | hook | React to an error.
+BaseAgent.minConfidence | hook | The score that an answer must reach.
+BaseAgent.name | hook | The name of the agent, used by the tool policy.
+BaseWorkflow | implement | A business process: steps, one claim per request, approval. `execute()` is final.
+BaseWorkflow.buildWorkflow | hook | Return the `Steps`.
+BaseWorkflow.generateIdempotencyKey | hook | The business key, used when the context has none.
+BaseWorkflow.requestFingerprint | hook | What makes two requests with the same key the same request.
+BaseWorkflow.replayableResult | hook | What a repeat gets back.
+BaseWorkflow.handleError | hook | React to an error.
+Steps | call | The ordered steps of a workflow.
+Step | call | One agent run. `materialStep()` marks the step that changes data.
+Route | call | A step whose agent is chosen by a field of the state.
+WorkflowStep | type | A `Step` or a `Route`.
+E2AConfig | call | What a request runs with: model, governance, tools and the store for keys. Build it once.
+RequestContext | call | The tenant, the key, the deadline and the approval of one request. It cannot be changed; a `with` method returns a copy.
+Approval | type | The decision of a second person. Build it from your stored decision, never from the request.
+Deadline | type | The point in time by which the request must finish.
+IdempotencyStore | implement | The store for request keys. Use the JPA version, or write your own.
+InMemoryIdempotencyStore | call | A store in memory, for tests.
+Claim | type | The answer of the store to a request for a key.
+ClaimStatus | type | Only `CLAIMED` allows the work.
+PhysicalOutcome | type | What really happened to a change: `COMMITTED`, `NOT_COMMITTED` or `UNKNOWN`.
+ToolService | implement | One tool. `material()` says whether it changes data.
+ToolResult | type | The outcome and the body of a tool call.
+ReadAccess | type | Calls tools that only read.
+ModifyAccess | type | Calls tools that change data, always with a key.
+EffectLog | internal | What the calls of one request really did.
+Governance | call | The stages of a service, and which tools each agent may use.
+Stage | implement | One check. It throws a `GovernanceRefusal`.
+ApprovalStage | call | Pauses a step until a second person has approved it.
+CapacityStage | call | Refuses a request when the service is full.
+FirewallStage | call | Screens the fields that you name.
+Phase | type | Whether a stage runs before or after the facts are read.
+LlmService | implement | The connection to your model.
+LlmResponse | type | The answer of a model and its tokens.
+SimulatedLlmService | call | A model with prepared answers, for tests.
+GovernanceRefusal | error | A check refused the request, with a code and a reason.
+ApprovalRequired | error | Not a failure: the step waits for a person.
+ToolDenied | error | This agent may not use this tool.
+## e2a-cqrs: Commands and queries
+BaseOrchestrator | implement | The one entrance for commands and queries. `execute()` is final.
+BaseOrchestrator.isReadScenario | hook | `true` when the request only reads.
+BaseOrchestrator.getQueryService | hook | The service that answers this read.
+BaseOrchestrator.getCommandService | hook | The service that runs this command.
+BaseOrchestrator.requestFingerprint | hook | What makes two requests with the same key the same request.
+BaseOrchestrator.handleError | hook | React to an error.
+BaseCommandService | implement | One kind of change. `mutate()` is final.
+BaseCommandService.executeBusinessLogic | hook | Your rule. Return the result.
+BaseCommandService.commitVersioned | hook | Save the change, if the version still matches.
+BaseCommandService.executeOutboxCommit | hook | Save the event for other systems.
+BaseCommandService.synchronizeCache | hook | Replace the old cached copy.
+BaseQueryService | implement | One kind of read. `fetch()` is final.
+BaseQueryService.executeDbRead | hook | The read from the database.
+BaseQueryService.generateCacheKey | hook | The cache key, with the tenant.
+BaseQueryService.readFromCache | hook | Your cache.
+BaseQueryService.writeToCache | hook | Your cache.
+CqrsRequest | call | One request: `command(...)` or `query(...)`.
+CqrsResult | call | The HTTP status and the body, and whether it is a repeat.
+CommandContext | type | The tenant, the key and the correlation id of a command.
+CommandOutcomeUnknown | error | The command failed after your rule; the change may be saved.
+## e2a-identity: The caller
+IdentityAtIngress | call | Finds the caller of an HTTP request, from the settings in the environment.
+Identity | type | The tenant, the user and the roles.
+IdentitySettings | type | Where the identity comes from, and which issuers you trust.
+ClaimMapIdentityResolver | call | Turns verified claims into an `Identity`.
+VerifiedClaims | call | Reads the claims that the cloud platform has verified.
+IdentityRefused | error | The caller is unknown or may not act for this tenant.
+## e2a-spring-jpa: Request keys in your database
+JpaIdempotencyStore | call | The `IdempotencyStore` on a table of your database.
+E2AJpaAutoConfiguration | internal | Registers the store in Spring Boot.
+IdempotencyRecord | internal | One row of the table.
+IdempotencyRecordRepository | internal | The access to the table.
+## e2a-test: Ready-made tests
+AgentContract | implement | Tests that every agent must pass. Extend it once for each agent.
+AgentContract.agent | hook | The agent under test.
+AgentContract.validState | hook | A state that this agent can work with.
+AgentContract.config | hook | The configuration for the test.

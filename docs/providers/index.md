@@ -10,6 +10,7 @@ You choose a provider by choosing a profile. The application code stays the same
 | [Claude on Bedrock](anthropic_bedrock.md) | Anthropic | `anthropic_bedrock` |
 | [Claude Platform on AWS](anthropic_claude_platform_aws.md) | Anthropic | `anthropic_claude_platform_aws` |
 | [Llama on OGX](ogx_aws.md) | Meta | `ogx_aws` |
+| [Your own service](own.md) | Anyone | Your class or profile |
 
 Each page has the install line, the settings, the code and the services it connects. You can use only the model, the whole platform, or its managed agent: [three ways to combine](../why.md#three-ways-to-combine).
 

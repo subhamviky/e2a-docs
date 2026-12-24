@@ -28,4 +28,5 @@
 .md-typeset .e2a-tabs button:hover,.e2a-tabs button:hover{opacity:1}
 .md-typeset .e2a-tabs button[aria-selected=true],.e2a-tabs button[aria-selected=true]{border-bottom-color:var(--e-on);color:var(--e-on);opacity:1}
 .e2a-tabs button:focus-visible{outline:3px solid var(--e-on);outline-offset:-3px}
-.md-typeset table:not([class]) td:nth-child(-n+2) code{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.md-typeset table:not([class]) td code{overflow-wrap:normal;word-break:normal}
+.md-typeset table:not([class]) td:nth-child(-n+2) code{white-space:nowrap}

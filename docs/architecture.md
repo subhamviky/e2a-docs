@@ -11,7 +11,7 @@ A solid arrow means "uses". The dashed arrow means "writes": the build tools cre
 | [E2A Core](core/index.md) | Agents, workflows, approval, tools and evidence | Everything else builds on it |
 | [E2A CQRS](cqrs/index.md) | Commands and reads in which no model decides | Your own code decides how a repeat and a conflict are handled |
 | [Orchestration](orchestration.md) | A model chooses what to read | Your code chooses the reads |
-| [Managed providers](providers/index.md) | Six profiles for models and platforms | You write the class for your provider |
+| [Managed providers](providers/index.md) | Six profiles for models and platforms | [You write the class](providers/own.md) for your provider |
 | Adapters | Stores, messages, secrets and identity on three clouds | Only the in-memory stores, for tests |
 | [A2C, G2C, P0](build/index.md) | Create a service and check its changes | You write the structure yourself |
 | AI-DLC | Runs G2C, P0 and A2C as one build | You call them one by one |
@@ -35,7 +35,7 @@ A user asks for an adjustment that needs an approval.
 | 9. Settle the key | Core: the workflow | The result, for the next repeat | The same as in step 2; the posting is not repeated |
 | 10. Tell other systems | Adapters: the outbox | The event, until it is published | The next sweep publishes it |
 
-The approval pauses before the model or the posting, depending on the steps of your workflow. [Try the whole path on your machine](settlement.md).
+The approval pauses before the model or the posting, depending on the steps of your workflow. [Step through a run](core/concepts.md#one-request-step-by-step), or [try the whole path on your machine](settlement.md). [How a build works](build/lifecycle.md) shows the same for the build tools.
 
 ## Where the data lives
 

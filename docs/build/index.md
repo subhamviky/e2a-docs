@@ -104,4 +104,6 @@ The generated classes are normal E2A classes, so the [Core guides](../core/guide
 
 `E2A_VERIFIED` means that all three passed. `retryable` in a failed report says whether the same request can work later, or must be corrected first.
 
+[How a build works](lifecycle.md) shows each step, what is recorded, and how to extend it.
+
 Next: [how-to guides](guides.md) for changes, upgrades and pull requests, and [every field and option](requests.md).

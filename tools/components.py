@@ -317,11 +317,53 @@ def requests():
     return '\n'.join(out)
 
 
+# ------------------------------------------------------------------ the connection points of a profile
+OWN = ROOT / 'docs/providers/own.md'
+BEGIN, END = '<!-- seams:begin (tools/components.py writes this part) -->\n', '<!-- seams:end -->'
+# seam -> (class in e2a, what it is for, contract test in e2a.port_contract)
+SEAM = {
+    'llm_service': ('BaseLLMAgentService', 'The model', 'check_llm_service'),
+    'delegated_runtime': ('DelegatedRuntime', 'A managed agent runtime', ''),
+    'embedding_model': ('BaseEmbeddingModel', 'Vectors for documents and questions', ''),
+    'vector_index': ('BaseVectorIndex', 'The search index', ''),
+    'reranker': ('BaseReranker', 'A better order of the hits', ''),
+    'rag_pipeline': ('BaseRAGPipeline', 'A complete search service', ''),
+    'guardrail_stage': ('ManagedGuardrailStage', 'The provider\'s safety check', ''),
+    'mcp_gateway_tool': ('MCPToolService', 'Tools behind an MCP gateway', ''),
+    'prompt_registry': ('BasePromptRegistry', 'Stored prompts', ''),
+    'idempotency_store': ('BaseIdempotencyStore', 'The keys of requests', 'check_idempotency_store'),
+    'checkpoint_store': ('BaseCheckpointStore', 'Paused workflows', 'check_checkpoint_store'),
+    'transactional_store': ('BaseTransactionalStore', 'Business records with a version', 'check_transactional_store'),
+    'outbox_store': ('BaseOutboxStore', 'Events that wait to be sent', 'check_outbox_store'),
+    'message_broker': ('BaseMessageBroker', 'Messages', 'check_message_broker'),
+    'lease': ('BaseDistributedLock', 'One worker at a time', 'check_lease'),
+    'credential_provider': ('BaseCredentialProvider', 'Tokens for calls to other services', ''),
+    'identity_resolver': ('BaseIdentityResolver', 'The caller, from verified claims', ''),
+    'observability_engine': ('BaseObservability', 'Logs, metrics and traces', ''),
+    'infra_provisioner': ('BaseInfraProvisioner', 'Infrastructure, in CI only', ''),
+    'release_pipeline': ('BasePipeline', 'The release checks, in CI only', ''),
+}
+
+
+def seams():
+    import e2a
+    from e2a import port_contract
+    from e2a.bindings import SEAMS
+    assert set(SEAM) == set(SEAMS), f'seams without a text: {set(SEAMS) ^ set(SEAM)}'
+    out = ['| Seam | What it connects | Class, and what you write | Contract test |', '|---|---|---|---|']
+    for seam, (name, text, test) in SEAM.items():
+        methods = sorted(getattr(getattr(e2a, name), '__abstractmethods__', ()), key=lambda m: m.lstrip('_'))
+        assert not test or test == f'check_{seam}' and callable(getattr(port_contract, test)), test
+        out.append(f"| `{seam}` | {text} | `{name}`: {', '.join(f'`{m}`' for m in methods) or 'only what differs'} | {'Yes' if test else ''} |")
+    text = OWN.read_text()
+    return text[:text.index(BEGIN)] + BEGIN + '\n'.join(out) + '\n' + text[text.index(END):]
+
+
 def files():
     for pin, name in (('core', 'e2a-framework'), ('orchestration', 'e2a-orchestration')):
         from importlib.metadata import version
         assert f'v{version(name)}' == PINS[pin]['version'], (name, version(name), PINS[pin])
-    return {ROOT / 'docs' / 'build/requests.md': requests(), **{ROOT / 'docs' / p[0]: api(*p) for p in pages()}}
+    return {OWN: seams(), ROOT / 'docs' / 'build/requests.md': requests(), **{ROOT / 'docs' / p[0]: api(*p) for p in pages()}}
 
 
 if __name__ == '__main__':
