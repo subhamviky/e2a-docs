@@ -19,6 +19,7 @@ jobs:
           python-version: "3.12"
       - run: bash tools/install.sh
       - run: python tools/check.py
+      - run: python tools/java.py
       - run: zensical build -f mkdocs.yml
       - uses: actions/upload-pages-artifact@v4
         if: ${{ !github.event.repository.private }}
