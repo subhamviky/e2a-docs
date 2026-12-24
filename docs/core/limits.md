@@ -6,7 +6,7 @@ Core is evolving. This page shows what supports it today, what comes next, and w
 
 | Evidence | Scope |
 |---|---|
-| Automated tests in CI | 450 tests and six concurrency and behaviour scripts for v1.20.2 |
+| Automated tests in CI | 502 tests for v1.22.0, on Python 3.11 and 3.12, with six concurrency and behaviour scripts among them |
 | The samples in this manual | Every sample marked as offline runs on each build of this site, and its output is compared |
 | Store contracts | The AWS, Google Cloud and Azure stores run the same contract tests against emulators |
 | Google Cloud | Parts of the family ran there in short trials in November and December 2026, with synthetic data |

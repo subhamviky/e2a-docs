@@ -8,7 +8,7 @@ You need Python 3.11 or newer.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.2"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.22.0"
 ```
 
 The package is installed from its Git tag. It is not on PyPI.
@@ -78,7 +78,7 @@ Keep the agent and choose a tab. The first tab is the offline version again; the
 <details open markdown="1"><summary>Offline, no key</summary>
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.2"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.22.0"
 ```
 
 <!-- run -->
@@ -108,7 +108,7 @@ ACCEPTED - Billed 20 more than agreed.
 <details markdown="1"><summary>Gemini API</summary>
 
 ```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export GEMINI_API_KEY="your key"
 ```
 
@@ -135,7 +135,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Gemini on Google Cloud</summary>
 
 ```bash
-pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export GOOGLE_CLOUD_PROJECT=my-project
 ```
 
@@ -162,7 +162,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>OpenAI on Azure</summary>
 
 ```bash
-pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
 export LLM_MODEL_ID=my-deployment
 ```
@@ -190,7 +190,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude on Bedrock</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export AWS_REGION=us-east-1
 ```
 
@@ -217,7 +217,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude Platform on AWS</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export AWS_REGION=us-east-1
 export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
 ```
@@ -245,7 +245,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Llama on OGX</summary>
 
 ```bash
-pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export OGX_URL=http://localhost:8321
 ```
 

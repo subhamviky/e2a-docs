@@ -19,7 +19,7 @@ If your code already knows what to read, [`create_governed_agent`](core/quicksta
 ## Install
 
 ```bash
-pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.5.1"
+pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.5.2"
 ```
 
 It needs Python 3.12, and installs the matching E2A Core.

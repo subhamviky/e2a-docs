@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"
 export OGX_URL=http://localhost:8321
 ```
 
@@ -85,4 +85,4 @@ E2A refuses to give such a runtime a tool that changes data. Tools that you conf
 
 - **Not in this profile:** prompt caching, reasoning effort, MCP connector, reranking, MCP gateway.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.4.0/docs/design/meta/OGX_SELF_HOSTED_LLAMA_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.4.1/docs/design/meta/OGX_SELF_HOSTED_LLAMA_DESIGN.md).
