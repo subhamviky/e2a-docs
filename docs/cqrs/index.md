@@ -20,14 +20,15 @@ Most work around an agent is ordinary software: read an invoice, save an adjustm
 | Fixed rules decide, and no model is needed | E2A CQRS |
 | A model explains or proposes | [E2A Core](../core/index.md) |
 | A model proposes, then fixed rules post | A Core workflow, with the posting as its last step |
-| The change needs a second person's approval | [A Core workflow](../core/guides.md#change-data-with-an-approval); no model is needed in its steps |
+| One change needs a second person's approval | E2A CQRS. [Example](guides.md#ask-a-second-person) |
+| Several steps, and one of them needs an approval | [A Core workflow](../core/guides.md#change-data-with-an-approval); no model is needed in its steps |
 
 ## Quickstart
 
 CQRS is part of the Core package, so there is nothing more to install.
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.20.2"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.22.0"
 ```
 
 This service adjusts an invoice, repeats the same command, and reads the result.
@@ -135,7 +136,7 @@ You call `execute()` on the orchestrator. It is the only entrance.
 
 1. **Tenant and key.** A request without a tenant is refused. The caller's key is used, or yours is made from the business data.
 2. **Claim.** The first request with a key owns the work. A repeat gets a typed answer and nothing runs again. The same key with other content is a `CONFLICT`.
-3. **Governance.** If you configured an engine, it can refuse the request here.
+3. **Governance.** If you configured an engine, it can refuse the request here, or [ask a second person](guides.md#ask-a-second-person).
 4. **Input check.** The request must fit your Pydantic model.
 5. **Your rule.** `_execute_business_logic` returns the new version of the data.
 6. **Save, if the version still matches.** The store compares and writes in one step.
@@ -150,6 +151,8 @@ A query is shorter: tenant, governance, cache, and the database only when the ca
 |---|---|---|
 | Your own status, or none | The request ran | Use the result |
 | `REPLAYED` | It ran before; this is the first result | Use the result |
+| `AWAITING_WEBHOOK` | It waits for a second person | Show the `checkpoint_id` to an approver |
+| `REJECTED` | The approver said no; nothing ran | Tell the requester |
 | `IN_PROGRESS` | The first request is still running | Ask again later |
 | `CONFLICT` | The data changed, or the key was used for something else | Load the data again and decide again |
 | `RECOVERY_REQUIRED` | An earlier attempt may have worked | Reconcile it with the ledger first |

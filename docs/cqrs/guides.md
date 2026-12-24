@@ -69,6 +69,96 @@ The refused change wrote no event. The cloud stores in `e2a-adapters` offer the 
 
 Without this, the command saves the change first and calls `_execute_outbox_commit` second. If the second step fails, the change stays and the event may be missing. A repeat then gets `RECOVERY_REQUIRED`, so that a person or your reconciliation job can complete it.
 
+## Ask a second person
+
+The rule belongs to the governance engine, in `_requires_approval`. Here, an adjustment above 100 waits. The command is stored, and `resume()` runs it after the approval.
+
+<!-- run -->
+```python
+from pydantic import BaseModel
+from e2a import ResumeRefused
+from e2a_cqrs_base import BaseCommandService, BaseGovernanceFramework, BaseOrchestrator
+from e2a_inmemory_adapters import InMemoryCheckpointStore, InMemoryIdempotencyStore
+
+saved = []
+
+
+class Adjust(BaseModel):
+    invoice: str
+    amount: int
+
+
+class AdjustInvoice(BaseCommandService):
+    input_dto_model = output_dto_model = Adjust
+
+    def _execute_business_logic(self, request, config, **kwargs):
+        return request
+
+    def _execute_outbox_commit(self, adjustment, config, **kwargs):
+        saved.append(adjustment.invoice)               # your store and outbox go here
+
+    def _synchronize_cache(self, adjustment, config, **kwargs):
+        pass
+
+
+class Controls(BaseGovernanceFramework):
+    def _requires_approval(self, state, config, **kwargs):
+        return state['amount'] > 100
+
+    def _execute_semantic_firewall(self, state, config, **kwargs):
+        return state
+
+    def _verify_sandbox_profile(self, config, **kwargs):
+        pass
+
+    def _circuit_breaker(self, failures, config, **kwargs):
+        return False
+
+    def _dehydrate_state_to_perimeter(self, state, correlation_id, tenant_id, config):
+        pass                                           # for example: tell the approvers
+
+
+class InvoiceService(BaseOrchestrator):
+    def _is_read_scenario(self, state, config):
+        return False
+
+    def _get_query_service(self, resource, config):
+        raise NotImplementedError
+
+    def _get_command_service(self, action, config):
+        return AdjustInvoice()
+
+    def _generate_idempotency_key(self, state, config, **kwargs):
+        return f"adjust-{state['invoice']}"
+
+    def _handle_error(self, error, state, config, **kwargs):
+        state['error'] = str(error)
+
+
+config = {'governance_engine': Controls(), 'idempotency_store': InMemoryIdempotencyStore(),
+          'checkpoint_store': InMemoryCheckpointStore()}
+service = InvoiceService()
+command = {'tenant_id': 't1', 'invoice': '7', 'amount': 500, 'requested_by': 'asha'}
+
+waiting = service.execute(dict(command), config)
+print(waiting['status'], saved)
+
+for person in ('asha', 'ravi'):
+    try:
+        service.resume(waiting['checkpoint_id'], {'approved': True, 'decided_by': person}, config, tenant_id='t1')
+        print(person, 'approved', saved)
+    except ResumeRefused as refused:
+        print(person, refused.code, saved)
+```
+<!-- output -->
+```text
+AWAITING_WEBHOOK []
+asha DECIDER_REFUSED []
+ravi approved ['7']
+```
+
+The person who asked cannot approve. A field such as `approval_granted` in the command is ignored, and each stored command is decided once.
+
 ## Protect against two editors
 
 1. Read the data with its version: `store.get_versioned(key)` returns the value and the version.
@@ -144,7 +234,7 @@ The idempotency store and the transactional store must be shared by all instance
 
 | Topic | What to do |
 |---|---|
-| An approval by a second person | Use a [Core workflow](../core/guides.md#change-data-with-an-approval). Its pause and `resume()` check who decides. |
+| A process with several steps and an approval | Use a [Core workflow](../core/guides.md#change-data-with-an-approval). It continues at the step that waited. |
 | `BaseObservability`, `BaseGovernanceFramework`, `BaseValidationService` and `ValidationResult` exist in both profiles | For CQRS, import them from `e2a_cqrs_base`. |
 | A slow command | It is reported in the log as `command_latency_slo_breached` and still returns its result. |
 | The cache cannot be updated after a save | The command still returns its result. The log has `cache_sync_failed`: set an alert, because the old entry lives until its time limit. |

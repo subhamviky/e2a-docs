@@ -26,7 +26,7 @@ They complement your coding assistant. An assistant such as Claude Code, Codex o
 
 ```bash
 pipx install "poetry>=2.0,<3"
-pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.14.5"
+pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.17.0"
 ```
 
 It needs Python 3.12 and `poetry`. No account is needed: `aidlc-build` works from templates, so it is offline and gives the same result each time.
@@ -90,7 +90,7 @@ Search the project for `TODO`. The generated code runs and its tests pass, but t
 2. **The approval rule.** `ApprovalStage` in `services/governance.py` starts with "never". Say when a second person must approve.
 3. **The tools.** `_send_request` in `tools/catalog.py`: call your real system.
 4. **The prompt and the check** of each agent that uses a model.
-5. **The entry point.** `main.py` has only a health check. Add the route that calls the workflow.
+5. **The entry point.** `main.py` has only a health check. Add the route that passes the request to `handle()` in `services/bindings.py`. It checks the request and runs the workflow with your governance.
 
 The generated classes are normal E2A classes, so the [Core guides](../core/guides.md) apply.
 

@@ -179,9 +179,9 @@ Read the four lines as a story:
 3. A second person approves, and the adjustment is posted once.
 4. The same request arrives again. The first result is returned and nothing is posted.
 
-Always set `requested_by`, and take it from the signed-in identity, not from the request body.
+Always set `requested_by`, and take it from the signed-in identity, not from the request body. Without it, nobody can be shown to be a second person, so every decision is refused.
 
-An `approval_granted` field sent with the request is removed. Only `resume()` can approve.
+An `approval_granted` field sent with the request is removed. Only `resume()` can approve. One approval covers one posting: a later step with `material=True` that needs an approval pauses again.
 
 ## Write your own agent
 

@@ -1,8 +1,8 @@
 {
   "note": "What this site documents and tests against. 'ref' is a commit until the version is tagged; then it is the tag.",
-  "core": {"repo": "subhamviky/e2a-framework", "version": "v1.20.2", "ref": "v1.20.2"},
+  "core": {"repo": "subhamviky/e2a-framework", "version": "v1.22.0", "ref": "v1.22.0"},
   "java": {"repo": "subhamviky/e2a-framework", "version": "1.21.0", "ref": "v1.21.0"},
-  "orchestration": {"repo": "subhamviky/e2a-orchestration", "version": "v0.5.1", "ref": "v0.5.1"},
-  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.4.0", "ref": "v0.4.0"},
-  "a2c": {"repo": "subhamviky/a2c-framework", "version": "v1.14.5", "ref": "v1.14.5"}
+  "orchestration": {"repo": "subhamviky/e2a-orchestration", "version": "v0.5.2", "ref": "v0.5.2"},
+  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.4.1", "ref": "v0.4.1"},
+  "a2c": {"repo": "subhamviky/a2c-framework", "version": "v1.17.0", "ref": "v1.17.0"}
 }

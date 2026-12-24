@@ -120,7 +120,7 @@ Add two fields to `a2c_sdlc` in the request:
 
 ```json
 {"provider_profile": "anthropic_bedrock",
-  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.0"}
+  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.4.1"}
 ```
 
 The generated tests keep using the offline model, so they need no account.
@@ -130,7 +130,6 @@ The generated tests keep using the offline model, so they need no account.
 | Limit | What to do |
 |---|---|
 | `aidlc-build` writes templates, not business logic. | Fill the `TODO` marks yourself, with a coding assistant, or with `aidlc-change`. |
-| With `output_path` in the request, a build can overwrite your changes ([issue 103](https://github.com/subhamviky/a2c-framework/issues/103)). | Do not set it for `aidlc-build`. Use `--output`. |
 | A build into an existing monorepo can replace workflows that your team wrote ([issue 112](https://github.com/subhamviky/a2c-framework/issues/112)). | Build on a branch and read the difference before you merge. |
 | A wrong route in a declared workflow is not noticed ([issue 90](https://github.com/subhamviky/a2c-framework/issues/90)). | Compare `route_by` and the agent names with the values your router returns, and test each route. |
 | After failed attempts, `aidlc-change` can leave parts of an earlier attempt in the commit ([issue 115](https://github.com/subhamviky/a2c-framework/issues/115)). | Read the whole difference in the pull request. |
