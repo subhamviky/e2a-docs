@@ -48,7 +48,7 @@ TAIL = """state = agent.run({'query': 'Why is invoice 7 higher?'},
 print(state['evaluation'], '-', state['response']['text'])
 """
 BEGIN, END = '<!-- tabs:begin (tools/providers.py writes this part) -->', '<!-- tabs:end -->'
-TABS = {'docs/index.md': 'providers/', 'docs/core/quickstart.md': '../providers/'}
+TABS = {'docs/core/quickstart.md': '../providers/'}
 SEAM = {   # the seams a reader compares, in this order
     'llm_service': 'Model', 'embedding_model': 'Embeddings', 'vector_index': 'Search index', 'reranker': 'Reranking',
     'guardrail_stage': 'Guardrails', 'prompt_registry': 'Prompt store', 'mcp_gateway_tool': 'MCP gateway',

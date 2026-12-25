@@ -7,7 +7,7 @@ The same rules for services in Java 21: one posting per request, a second person
 There is no package registry. Build the library from its Git tag, on your machine and in your CI:
 
 ```bash
-git clone --depth 1 --branch v1.21.0 https://github.com/subhamviky/e2a-framework.git
+git clone --depth 1 --branch v1.23.0 https://github.com/subhamviky/e2a-framework.git
 mvn -f e2a-framework/java/pom.xml install -DskipTests
 ```
 
@@ -15,7 +15,7 @@ mvn -f e2a-framework/java/pom.xml install -DskipTests
 <dependency>
     <groupId>com.subhamviky.e2a</groupId>
     <artifactId>e2a-core</artifactId>
-    <version>1.21.0</version>
+    <version>1.23.0</version>
 </dependency>
 ```
 
@@ -155,7 +155,10 @@ The same happens when a process dies: after five minutes, its key needs recovery
 |---|---|
 | Continue after an approval | Run the request again with the same key and the `Approval`. There is no `resume()` yet, so put the approval before the first posting. |
 | Posting steps | Mark them with `materialStep()`. A posting in another step is refused. |
-| Adaptive agents and provider profiles | Python only. Connect a model by implementing `LlmService`. |
+| Adaptive agents, search and cloud adapters | Python only |
+| Connect a model | Implement `LlmService`, or use the [adapters for five profiles](python-java.md#models-in-java) |
 | Entry points | `final`, so the compiler protects the order of the checks |
 
-**Coming from an older version?** Versions before 1.21.0 could post twice after a failure. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) lists what to check when you upgrade.
+[Python and Java](python-java.md) compares the two in full.
+
+**Coming from an older version?** Versions before 1.21.0 could post twice after a failure. Since 1.23.0, a CQRS command without a tenant or a key is refused. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) lists what to check when you upgrade.

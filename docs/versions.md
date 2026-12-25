@@ -5,17 +5,36 @@ These versions belong together, and this site is tested with them. pip refuses m
 <!-- table:begin (tools/versions.py writes this part) -->
 | Package | Version | Python | Needs exactly | Reference |
 |---|---|---|---|---|
-| `e2a-framework` | 1.22.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
-| `e2a-adapters` | 1.14.0 (tag `v1.22.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
-| `e2a-orchestration` | 0.5.2 | 3.12+ | e2a-framework 1.22.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.4.1 | 3.12+ | e2a-framework 1.22.0, e2a-adapters 1.14.0 | [Compare the profiles](providers/profiles.md) |
-| `a2c-framework` | 1.17.1 | 3.11+ | e2a-framework 1.22.0 | [Requests and commands](build/requests.md) |
-| `e2a-java` | 1.21.0 | Java 21 |  | [E2A for Java](java.md) |
+| `e2a-framework` | 1.23.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.15.0 (tag `v1.23.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.5.3 | 3.12+ | e2a-framework 1.23.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.5.0 | 3.12+ | e2a-framework 1.23.0, e2a-adapters 1.15.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.19.0 | 3.11+ | e2a-framework 1.23.0 | [Requests and commands](build/requests.md) |
+| `e2a-java` | 1.23.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
-The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.20.2 with adapters 1.13.1, orchestration v0.5.1, managed providers v0.4.0 and A2C v1.14.5.
+The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.22.0 with adapters 1.14.0, orchestration v0.5.2, managed providers v0.4.1 and A2C v1.17.1.
 
-Upgrade to the current set. It closes gaps in approvals, credentials, tenant checks and message handling, so some behaviour is stricter.
+**Core v1.24.0 is out, too.** The other packages do not accept it yet, so stay on v1.23.0 when you use one of them.
+
+**One Python version for all: 3.12.** Core alone runs on 3.11, but orchestration and the managed providers need 3.12. [Which version you need](python-java.md#which-python-version-you-need)
+
+## Moving to Core v1.23.0
+
+What was not done is no longer reported as done, so some behaviour is stricter.
+
+| If you use | Do this |
+|---|---|
+| A tool that changes data | It is sent once. Set `honours_idempotency_key = True` only when the other system recognises a repeated key; then it is retried as before. |
+| The release gate | Add evaluation and red-team cases. Without them the result is `INCOMPLETE`, which is not a pass. A new project can allow it for now. |
+| AI-DLC in your own code | Pass `config['static_pipeline']` with its three checks. `aidlc-build` has them. |
+| Search without an `embedding_model` | Set one, or declare `keyword_search = True` on an index that searches by keyword. |
+| Your own checkpoint store | Make `save()` create and never replace, then declare `save_if_absent = True`. A repeated request then keeps its one approval task. |
+| The MCP server | Read `result['tools']`; it was a plain list. |
+| A DynamoDB `Table` of another account | Check its rights: its own credentials are used now. |
+| Managed providers | Name the allowed tools of each MCP server, and bind an evaluation to the release pipeline. A cut-off answer is an error now. |
+| `aidlc-verify` | A pull request with fewer tests fails, unless a maintainer allows it. |
+| CQRS in Java | Send a tenant with each request and a key with each command. |
 
 ## Moving to Core v1.22.0
 

@@ -20,11 +20,14 @@ nav:
   - Get started:
       - Home: index.md
       - Where E2A fits: why.md
-      - How the parts fit: architecture.md
       - Quickstart: core/quickstart.md
+      - Adopt it step by step: adoption.md
+      - How the parts fit: architecture.md
       - One exception, end to end: settlement.md
       - All examples: examples.md
       - Versions: versions.md
+      - Evidence: evidence.md
+      - "Report: Google Cloud": live-google-cloud.md
   - E2A Core:
       - Overview: core/index.md
       - Concepts: core/concepts.md
@@ -32,6 +35,7 @@ nav:
       - Evidence and limits: core/limits.md
       - "Decision: creating agents": core/agent-decision.md
       - E2A for Java: java.md
+      - Python and Java: python-java.md
   - E2A CQRS:
       - Overview and quickstart: cqrs/index.md
       - How-to guides: cqrs/guides.md
@@ -52,6 +56,7 @@ nav:
       - Compare the profiles: providers/profiles.md
       - Connect your own service: providers/own.md
   - Reference:
+      - API contracts: contracts.md
       - E2A Core API: core/reference.md
       - E2A CQRS API: cqrs/reference.md
       - Adaptive agents API: adaptive-reference.md
