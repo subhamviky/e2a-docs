@@ -45,5 +45,6 @@ Around the agents:
 1. [Quickstart](quickstart.md): a first agent, offline.
 2. [Concepts](concepts.md): the five ideas, and one request step by step.
 3. [How-to guides](guides.md): tools, approval, your own agent, provider, tests.
-4. [API reference](reference.md): every public name.
-5. [Evidence and limits](limits.md): what is tested, what comes next and what to watch for.
+4. [API contracts](../contracts.md): what the main calls need, return and store, and what a repeat does.
+5. [API reference](reference.md): every public name.
+6. [Evidence and limits](limits.md): what is tested, what comes next and what to watch for.

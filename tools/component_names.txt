@@ -79,7 +79,7 @@ AIDLCPipelineOrchestrator.execute_pipeline | shown | Runs the request and return
 AIDLCPipelineRequest | type | The request. [What to fill in](requests.md#the-request). The pipeline writes `build_key`, `generator_key` and `correlation_id` itself.
 AIDLCPipelineResult | type | The result. Look at `success`, `phase_reached`, `errors` and `retryable` first.
 PipelineStateRecord | type | One saved state of a build, in `config['pipeline_state_store']`.
-AIDLCStaticPipeline | implement | The checks of phase C. The default accepts everything: set your own as `config['static_pipeline']`, or `E2A_VERIFIED` proves nothing. `aidlc-build` brings one.
+AIDLCStaticPipeline | implement | The checks of phase C. Set your own as `config['static_pipeline']`, with the security, test and structure hooks below. Without all three, the build is refused before it starts. `aidlc-build` brings one.
 AIDLCStaticPipeline._run_static_security_scans | hook | Search the project for secrets and unsafe code.
 AIDLCStaticPipeline._execute_test_suite | hook | Run the tests of the project.
 AIDLCStaticPipeline._verify_scaffold_contracts | hook | Check the classes against E2A's rules.
@@ -87,7 +87,7 @@ AIDLCStaticPipeline._run_rag_eval | hook | Not used in a build.
 AIDLCStaticPipeline._compile_artifact | hook | Not used in a build; the CI of the project does it.
 AIDLCStaticPipeline._run_dynamic_security_checks | hook | Not used in a build; the CI of the project does it.
 AIDLCStaticPipeline._execute_deployment_rollout | hook | Not used in a build; the CI of the project does it.
-AIDLCSagaCompensator | implement | Cleans up after a failed build. The defaults delete nothing; they only report the action, so write the hooks for your storage and set yours as `config['saga_compensator']`.
+AIDLCSagaCompensator | implement | Cleans up after a failed build. The defaults delete nothing and report `..._not_implemented`, so write the hooks for your storage and set yours as `config['saga_compensator']`.
 AIDLCSagaCompensator.compensate | shown | Called by the orchestrator. It touches only the failed work of the same build.
 AIDLCSagaCompensator._delete_scaffold | hook | Delete a project that was not completed.
 AIDLCSagaCompensator._delete_inherited_class | hook | Delete the classes of a failed generation.
@@ -119,6 +119,7 @@ BaseProjectBootstrapper._handle_error | hook | React to an error, and return the
 PythonPoetryBootstrapper | implement | The project for Python and Poetry. Extend it to change single files.
 JavaMavenBootstrapper | implement | The project for Java, Spring Boot and Maven. Extend it to change single files.
 ScaffoldRequest | type | The request. [What to fill in](requests.md#context-the-project-p0)
+check_values | call | Raises `ValueError` when the port, a version, a name or a dependency in the request cannot be used. `bootstrap` calls it before it writes anything.
 ScaffoldResult | type | The result.
 BootstrapAndGenerateWorkflow | call | Runs P0, then A2C, without G2C.
 BootstrapAndGenerateWorkflow.execute | shown | Returns the results of both.
@@ -134,6 +135,7 @@ GeneratorFactory | call | Finds the generator for a `generator_type`.
 GeneratorFactory.create | shown | Raises `ValueError` for an unknown type.
 GeneratorFactory.register | shown | Adds your generator, for this Python process.
 @module base_generator_agent
+ModelRefused | error | The model declined the request because of its provider's policy. The result is not `retryable`, because the same request would be declined again.
 BaseGeneratorAgent | implement | Generates one kind of file. The claim, the limits, the review and the writing order are fixed.
 BaseGeneratorAgent.generate | shown | Returns the result with a `status`. Raises `ValueError` when the request or the policy refuses it.
 BaseGeneratorAgent._validate_request | hook | `True` when the request has all you need.

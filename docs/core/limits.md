@@ -4,26 +4,17 @@ E2A is evolving. This page shows what supports it today, what comes next, and wh
 
 ## What is tested
 
-A test proves only what it runs against. So each part names its level of evidence.
-
-| Level | What it means |
+| Part | Level of evidence |
 |---|---|
-| **Unit** | The code runs with prepared inputs |
-| **Contract** | Every implementation passes the same list of behaviours |
-| **Emulator** | It runs against the cloud vendor's emulator, or a faithful copy of the service |
-| **Offline SDK** | The provider's real package builds the request; a prepared answer comes back |
-| **Live** | It ran against the real service |
+| Core and CQRS | Unit and contract tests, with races between threads |
+| Adapters | The same contract, on the cloud vendors' emulators |
+| Managed providers | Offline, with each provider's real package; `gemini_api` also live |
+| Orchestration | Unit tests, with prepared model steps |
+| Build tools | Complete builds, with containers that start |
+| E2A for Java | Unit tests |
+| The family on Google Cloud | Live, in short trials with synthetic data |
 
-| Part | Evidence for the versions on this site |
-|---|---|
-| Core and CQRS | Unit and contract: 502 tests on Python 3.11 and 3.12, with races between threads |
-| Adapters | Contract, on emulators: DynamoDB, Firestore, Cosmos DB, Pub/Sub and Service Bus; the other AWS services on a simulation |
-| Managed providers | Contract, with the offline SDK, for all six profiles. Live: `gemini_api`, [once](../providers/index.md#how-far-each-one-is-tested) |
-| Orchestration | Unit, with prepared model steps |
-| Build tools | Unit, and complete builds in CI: two services are packed in containers and started, and Terraform is tested for three clouds without creating anything |
-| E2A for Java | Unit: 68 tests |
-| Samples on this site | They run on each build, and their output is compared |
-| The family on Google Cloud | Live, in short trials in November and December 2026, with synthetic data |
+[Evidence](../evidence.md) has the numbers, the versions and a link to each run. The [report from Google Cloud](../live-google-cloud.md) says what passed there, what failed and what was not tested.
 
 ## What E2A does and what you do
 

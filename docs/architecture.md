@@ -1,6 +1,10 @@
 # How the parts fit
 
-E2A is a set of Python packages and a Java library. **They run inside your own service; E2A hosts nothing.** You can start with one package and add others later.
+E2A is a set of Python packages and a Java library. **They run inside your own service; E2A hosts nothing.** You can start with one package and add others later. E2A has three doors:
+
+![Run, build and connect, with the parts behind each](assets/family.svg)
+
+## The parts
 
 ![Your service uses the orchestration extension, the managed providers and the E2A packages. All of them build on e2a-framework. The build tools of a2c-framework write the service.](assets/parts.svg)
 
@@ -45,6 +49,16 @@ The approval pauses before the model or the posting, depending on the steps of y
 | Claims, checkpoints, events, conversations | The stores that you connect, in your cloud account | You |
 | Prompts and answers | The model provider that you choose | Your contract with the provider |
 | Logs, metrics and traces | The telemetry service that you connect | You |
+
+## See it at work
+
+| You want to see | Open |
+|---|---|
+| The frameworks, in the browser | [Showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/) |
+| Four finance services built on E2A | [Settlement](https://github.com/subhamviky/financial-settlement-platform) · [Reconciliation](https://github.com/subhamviky/payment-reconciliation-engine) · [Order to cash](https://github.com/subhamviky/order-to-cash-agentic-ai) · [Finance assistant](https://github.com/subhamviky/enterprise-finance-genai-assistant) |
+| These four and an audit service, together in the cloud | [Report from Google Cloud](live-google-cloud.md) |
+| The design behind each framework | [All design documents](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md) |
+| Decisions and the author's background | [Engineering portfolio](https://subhamviky.github.io/subhamviky/) |
 
 ## Who does what
 

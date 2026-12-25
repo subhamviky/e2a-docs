@@ -28,7 +28,7 @@ Most work around an agent is ordinary software: read an invoice, save an adjustm
 CQRS is part of the Core package, so there is nothing more to install.
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.22.0"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.23.0"
 ```
 
 This service adjusts an invoice, repeats the same command, and reads the result.

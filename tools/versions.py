@@ -1,7 +1,7 @@
 """Writes the table of docs/versions.md from pins.json, after comparing pins.json with the installed packages.
 
     python tools/versions.py            write it
-    python tools/versions.py --check    fail when a package names another version than pins.json, or the table is old
+    python tools/versions.py --check    fail when a package or docs/evidence.md names another version than pins.json, or the table is old
 """
 import json
 import re
@@ -15,7 +15,13 @@ PAGE = ROOT / 'docs/versions.md'
 BEGIN, END = '<!-- table:begin (tools/versions.py writes this part) -->\n', '<!-- table:end -->'
 
 
+EVIDENCE = ROOT / 'docs/evidence.md'
+
+
 def problems():
+    for name, pin in PINS.items():                       # new versions need new runs on the evidence page
+        if pin['version'] not in EVIDENCE.read_text():
+            yield f"docs/evidence.md does not name {name} {pin['version']}"
     refs = {pin['repo']: pin['ref'] for name, pin in PINS.items() if name != 'java'}
     for name, pin in PINS.items():
         if 'package' not in pin:
