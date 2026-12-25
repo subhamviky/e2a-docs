@@ -1,4 +1,4 @@
-# E2A documentation
+# Enterprise-to-Agentic (E2A) Framework Documentation
 
 **E2A is the enterprise layer for agentic AI.** It complements the model provider, managed agent platform and agent framework you choose, and looks after the business transaction: one posting per request, approval by a second person, and evidence. [Where E2A fits](docs/why.md)
 

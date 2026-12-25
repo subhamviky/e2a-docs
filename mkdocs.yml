@@ -1,5 +1,5 @@
 # Built with Zensical, which reads this MkDocs-style file.
-site_name: E2A documentation
+site_name: E2A Framework Documentation
 site_url: https://subhamviky.github.io/e2a-docs/
 site_description: The enterprise layer for agentic AI - it complements managed solutions with transactional rules, approval and evidence
 repo_url: https://github.com/subhamviky/e2a-docs
@@ -18,7 +18,7 @@ theme:
   features: [navigation.tabs, navigation.sections, navigation.footer, navigation.top, content.code.copy, toc.follow, search.highlight]
 nav:
   - Get started:
-      - E2A documentation: index.md
+      - Home: index.md
       - Where E2A fits: why.md
       - How the parts fit: architecture.md
       - Quickstart: core/quickstart.md
