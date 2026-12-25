@@ -49,13 +49,14 @@ Do not share one key store between the two languages. The tables and the fingerp
 
 ## Models in Java
 
-`e2a-managed-llm` connects Java to a text model with the provider's official package. It is version 0.1.0, in the [providers repository](https://github.com/subhamviky/e2a-managed-providers/tree/v0.5.0/java), and its 14 tests run offline.
+`e2a-managed-llm` connects Java to a text model with the provider's official package. It is version 0.2.0, in the [providers repository](https://github.com/subhamviky/e2a-managed-providers/tree/java-v0.2.0/java). Its 18 tests run offline, with the providers' real packages. Four of them run it inside a workflow that posts.
 
 | | |
 |---|---|
 | **Profiles** | `anthropic_bedrock`, `anthropic_claude_platform_aws`, `openai_azure`, `google_vertex` and `meta_llama_aws` (called `ogx_aws` in Python) |
 | **Not there** | `gemini_api`, search, guardrails and managed agents |
-| **Version** | It is built and tested with `e2a-core` 1.3.0. Before you use it with 1.23.0, build it with that version and run its tests. |
+| **Version** | Built and tested with `e2a-core` 1.23.0 |
+| **Install** | Install [E2A for Java](java.md#install) first. Then clone the tag `java-v0.2.0` and run `mvn -f java/pom.xml install -DskipTests` there. |
 
 You can also implement `LlmService` yourself: it is one method.
 
