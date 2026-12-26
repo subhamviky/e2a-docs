@@ -69,4 +69,4 @@ E2A is not a finished product. It grows release by release. [Evidence](evidence.
 
 I am actively looking for feedback from people who run real business processes: which rule is missing, which one is in the way, and what your ledger, approval or audit needs. [Share a scenario or a problem](https://github.com/subhamviky/e2a-framework/issues).
 
-E2A is an independent framework by [Subham Gupta](https://github.com/subhamviky). See it at work in the [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/), or in [four finance services](architecture.md#see-it-at-work).
+E2A is an independent framework by [Subham Gupta](https://github.com/subhamviky). See it at work in the [showcase app](https://subhamviky.github.io/enterprise-agentic-showcase/), or in [four finance services](architecture.md#see-it-at-work).
