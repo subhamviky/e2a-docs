@@ -6,7 +6,7 @@
 - **Read it here:** [Home](docs/index.md) · [Where E2A fits](docs/why.md) · [Adopt it step by step](docs/adoption.md) · [How the parts fit](docs/architecture.md) · [One exception, end to end](docs/settlement.md) · [E2A Core](docs/core/index.md) · [E2A CQRS](docs/cqrs/index.md) · [Adaptive agents](docs/orchestration.md) · [Java](docs/java.md) · [Build](docs/build/index.md) · [Providers](docs/providers/index.md) · [API contracts](docs/contracts.md) · [Python and Java](docs/python-java.md) · [Evidence](docs/evidence.md) · [Versions](docs/versions.md)
 - **PDF:** [Family guide](pdf/E2A_Family_Guide.pdf) · [E2A Core manual](pdf/E2A_Core_Manual.pdf) · [CQRS and adaptive agents](pdf/E2A_CQRS_and_Adaptive_Agents_Manual.pdf) · [Build](pdf/E2A_Build_Manual.pdf)
 - **More:** [all design documents](https://github.com/subhamviky/subhamviky/blob/main/DESIGN_DOCUMENTS.md) · [engineering portfolio](https://subhamviky.github.io/subhamviky/)
-- **Try it in the browser:** [showcase app](https://enterprise-agentic-showcase-cvbpnzmp8t3d5r8s8eoz7j.streamlit.app/)
+- **Try it in the browser:** [showcase app](https://subhamviky.github.io/enterprise-agentic-showcase/)
 
 E2A is evolving, and so is this documentation. [Feedback is very welcome](https://github.com/subhamviky/e2a-framework/issues).
 
