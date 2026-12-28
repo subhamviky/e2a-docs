@@ -38,7 +38,7 @@ zensical serve -f mkdocs.yml          # preview
 python tools/pdf.py                   # before a release
 ```
 
-The design documents of the other repositories have their own PDFs. `tools/design_pdf.mjs` builds one from its Markdown and draws its diagrams; the first lines of the file show how.
+The design documents of the other repositories have their own PDFs. `tools/design_pdf.mjs` builds one from its Markdown and draws its diagrams; the first lines of the file show how. `tools/records_pdf.py` does the same for the engineering records, which are many small files.
 
 After changing a pin, run `python tools/reference.py`, `python tools/components.py`, `python tools/providers.py` and `python tools/versions.py`, and review the difference.
 
