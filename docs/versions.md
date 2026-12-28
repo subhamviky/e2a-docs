@@ -5,19 +5,40 @@ These versions belong together, and this site is tested with them. pip refuses m
 <!-- table:begin (tools/versions.py writes this part) -->
 | Package | Version | Python | Needs exactly | Reference |
 |---|---|---|---|---|
-| `e2a-framework` | 1.23.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
-| `e2a-adapters` | 1.15.0 (tag `v1.23.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
-| `e2a-orchestration` | 0.5.3 | 3.12+ | e2a-framework 1.23.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.5.0 | 3.12+ | e2a-framework 1.23.0, e2a-adapters 1.15.0 | [Compare the profiles](providers/profiles.md) |
-| `a2c-framework` | 1.19.0 | 3.11+ | e2a-framework 1.23.0 | [Requests and commands](build/requests.md) |
-| `e2a-java` | 1.23.0 | Java 21 |  | [E2A for Java](java.md) |
+| `e2a-framework` | 1.27.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.17.0 (tag `v1.27.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.6.0 | 3.12+ | e2a-framework 1.27.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.6.1 | 3.12+ | e2a-framework 1.27.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.20.1 | 3.11+ | e2a-framework 1.27.0 | [Requests and commands](build/requests.md) |
+| `e2a-java` | 1.24.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
-The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.22.0 with adapters 1.14.0, orchestration v0.5.2, managed providers v0.4.1 and A2C v1.17.1.
-
-**Core v1.24.0 is out, too.** The other packages do not accept it yet, so stay on v1.23.0 when you use one of them.
+The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0. Before that, it was Core v1.23.0 with adapters 1.15.0, orchestration v0.5.3, managed providers v0.5.0 and A2C v1.19.0.
 
 **One Python version for all: 3.12.** Core alone runs on 3.11, but orchestration and the managed providers need 3.12. [Which version you need](python-java.md#which-python-version-you-need)
+
+## Moving from Core v1.23.0 to v1.27.0
+
+Update all packages of the set together. The new abilities are off until you use them, but some checks are stricter.
+
+| If you use | Do this | Since |
+|---|---|---|
+| Approvals | Put the model and the posting in two steps. An agent that calls a model after the approval and then posts is refused with `MODEL_AFTER_APPROVAL`. Reject the waiting requests of such an agent, and send them again. | v1.26.0 |
+| An agent that calls a model | Write `_evaluate_output` and `_fallback`. Without them the run ends before the model is called. | v1.24.0 |
+| `FirewallStage` | It searches every text field of the request now. Name the fields that may contain such sentences in `trusted_fields`. | v1.24.0 |
+| `retrieve()` with extra arguments | Remove the unknown ones; they are an error now. A filter had no effect before, so check what those users could see. Then use an index that supports filters. | v1.25.0 |
+| A reranker | It gets 20 passages now, not 5. Set `rag_candidates` to 5 to keep the old number. | v1.25.0 |
+| A price table | Add `cache_read_per_mtok` and `cache_write_per_mtok`. Without them, cached tokens cost the input price. | v1.25.0 |
+| Evaluation cases | `contains` finds whole words only. Use `amounts` for money, and mark a case that must never fail with `"critical": true`. | v1.24.0, v1.25.0 |
+| A tenant or table name with `#` | It has a new key in the cloud stores. Stop the old version before you start the new one. | v1.24.0 |
+| Long tool conversations | A tool call and its result now stay together, and the arguments count as input. Raise `context_budget` if it is tight. | v1.26.0 |
+| Your own checkpoint store | Accept `decision_reason` in `decide()`, and store it. | v1.27.0 |
+| Your own conversation store | Store `turn` and `status`, and run `check_conversation_turns`. | v1.27.0 |
+| The Firestore conversation store | Update every instance before you use chat turns. A conversation holds 64 turns, not 128. | v1.27.0 |
+| `converse()` | Pass the returned `version` with the next turn: it now goes up by two. | orchestration v0.6.0 |
+| G2C | Declare two agents when a posting needs an approval: a model agent that proposes, and a `deterministic` one that writes. | A2C v1.20.1 |
+
+New and optional: [a chat that keeps its history](core/guides.md#keep-a-conversation), and [approvals that end](core/guides.md#let-an-approval-end-and-keep-the-reason).
 
 ## Moving to Core v1.23.0
 

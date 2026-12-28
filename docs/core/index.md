@@ -37,7 +37,7 @@ Around the agents:
 ## When not to use it
 
 - For a prototype with one prompt, the provider's own package is enough.
-- For a long conversation in which the model plans freely, an agent framework such as LangChain fits better. Core can still govern the action at the end.
+- For a long conversation in which the model plans freely, an agent framework such as LangChain fits better. For a chat around a fixed process, [Core keeps the conversation](guides.md#keep-a-conversation). Core can still govern the action at the end.
 - Core does not host anything. You run it inside your own service.
 
 ## In this manual

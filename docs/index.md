@@ -13,7 +13,7 @@
 Your code reads the facts, the model explains them, and your check decides whether the answer is used. This runs on your machine, without a key:
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.23.0"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.27.0"
 ```
 
 <!-- run -->

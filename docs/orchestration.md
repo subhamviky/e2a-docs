@@ -19,7 +19,7 @@ If your code already knows what to read, [`create_governed_agent`](core/quicksta
 ## Install
 
 ```bash
-pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.5.3"
+pip install "e2a-orchestration[adaptive] @ git+https://github.com/subhamviky/e2a-orchestration.git@v0.6.0"
 ```
 
 It needs Python 3.12, and installs the matching E2A Core.
@@ -204,7 +204,9 @@ confirmed {'t1-adjust-invoice-7': 20}
 
 ## A conversation with several turns
 
-`converse()` keeps the history in E2A's conversation store. Each turn must name the version it continues. Two turns at once cannot overwrite each other: one gets `ConversationConflict` and can try again. Only messages that `visible` allows for this user reach the model.
+`converse()` keeps the history in E2A's conversation store. Each turn must name the version it continues. The turn is reserved before the model is called, on every instance that shares the store, so two turns at once cannot overwrite each other: one gets `ConversationConflict` and can try again. Pass the returned `version` with the next turn, because one turn raises it by two. Only messages that `visible` allows for this user reach the model.
+
+When a process stops in the middle, its turn stays open. Free the conversation with [`abandon_turn()`](core/guides.md#keep-a-conversation). For a chat that also changes data, use [`run_turn()` of Core](core/guides.md#keep-a-conversation) around a workflow.
 
 ## Good to know
 

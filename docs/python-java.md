@@ -10,7 +10,7 @@ The same rule does not mean the same code. This page compares three things:
 | **API** | Are the names and the steps alike, so that you can read one and write the other? |
 | **In Java** | What is there today? |
 
-Versions: Python 1.23.0 and Java 1.23.0, which come from the same tag.
+Versions: Python 1.27.0 and Java 1.24.0, which come from the same tag. Java has kept its number since v1.24.0, because its code did not change.
 
 ## Compare
 
@@ -20,7 +20,7 @@ Versions: Python 1.23.0 and Java 1.23.0, which come from the same tag.
 | **Agent**: read, decide, ask, check, act, confirm | Same | Alike; `run` is `final` | Yes, in `e2a-core` |
 | **Answer check** before an answer is used | Same | Alike | Yes. In both, a model step without a check ends with an error |
 | **Workflow**: steps, one request key, typed outcomes | Same | Alike, but Java always sets `status`, for example `COMPLETED` | Yes |
-| **Approval** by a second person | Same | Different: run the request again with an `Approval` | Yes, before the first posting. No `resume()` and no checkpoint store |
+| **Approval** by a second person | Same | Different: run the request again with an `Approval` | Yes, before the first posting. No `resume()`, no checkpoint store and no `approval_ttl_seconds` |
 | **Stages** for capacity, hostile text and approval | Same | Alike | Yes. No stage for a token budget |
 | **Tools** that read or change data | Same | Alike | Yes, through `ToolService`. You write the timeout and the retries |
 | **MCP server** | | | Python only |
@@ -33,7 +33,8 @@ Versions: Python 1.23.0 and Java 1.23.0, which come from the same tag.
 | **Provider profiles** with 20 connections | | | Python only |
 | **Model connection** | Same: the provider's official package behind one interface | Alike | [Text models for five profiles](#models-in-java), as a separate module |
 | **Cloud adapters** for stores, brokers and secrets | | | Python only; Java uses JPA |
-| **Adaptive agents** and conversations | | | Python only |
+| **Adaptive agents** | | | Python only |
+| **Conversations**: a turn that runs once, and a history window | | | Python only |
 | **Release gate and evaluation** | | | Python only |
 | **AI-DLC, P0, G2C and A2C** | Same | | The tools are in Python. They create services in both languages |
 

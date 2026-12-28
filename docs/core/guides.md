@@ -183,6 +183,110 @@ Always set `requested_by`, and take it from the signed-in identity, not from the
 
 An `approval_granted` field sent with the request is removed. Only `resume()` can approve. One approval covers one posting: a later step with `material=True` that needs an approval pauses again.
 
+The step that posts has no model. An agent that calls a model and then posts in the same step is refused with `MODEL_AFTER_APPROVAL`, because the model would run again after the approval and could write something that nobody saw. Let one step propose and the next one post.
+
+### Let an approval end, and keep the reason
+
+Two more lines are useful in practice:
+
+| You want | Do this |
+|---|---|
+| A request that nobody decides ends | Set `approval_ttl_seconds` in the configuration, for example `86400` for one day. A later decision gets `APPROVAL_EXPIRED`, and nothing is posted. Without the setting, a request waits without limit. |
+| To know why a person decided | Add `reason` to the decision: `{'approved': False, 'decided_by': 'ravi', 'reason': 'wrong invoice'}`. It is stored with the decision, and a rejected request returns it as `decision_reason`. |
+
+The person decides yes or no. To change the amount, reject the request and send a new one.
+
+## Keep a conversation
+
+A chat needs two things: the model must know what was said before, and a question that is sent twice must not run twice. `run_turn()` does both around your own workflow.
+
+<!-- run -->
+```python
+import json
+from e2a import (BaseAgent, BaseGovernanceFramework, BaseWorkflow, Identity, InMemoryConversationStore,
+                 Step, Steps, TurnAnswer, run_turn)
+from e2a_inmemory_adapters import InMemoryIdempotencyStore
+from e2a_simulated_llm import SimulatedLLMService
+
+
+class InvoiceModel(SimulatedLLMService):                # stands in for a real model; it sees only the messages
+    async def _dispatch_upstream_call(self, messages, *args, **kwargs):
+        invoice = 'INV-7' if 'INV-7' in json.dumps(messages) else None
+        return {'text': f'{invoice} has a late fee of 15.' if invoice else 'Which invoice?'}
+
+
+class Answer(BaseAgent):
+    def _build_messages(self, state, ctx):
+        return [{'role': 'system', 'content': 'You answer questions about invoices.'},
+                *state['conversation_history'],         # the earlier turns
+                {'role': 'user', 'content': state['query']}]
+
+    def _evaluate_output(self, response, state, ctx):
+        return 1.0 if response['text'] in ('INV-7 has a late fee of 15.', 'Which invoice?') else 0.0
+
+    def _fallback(self, state, ctx):
+        return {'text': 'I cannot answer this.'}
+
+
+class Controls(BaseGovernanceFramework):
+    stages = []                                         # add the firewall and the approval here
+
+
+class Chat(BaseWorkflow):
+    def _build_workflow(self, ctx):
+        return Steps(Step('answer', Answer()))
+
+    def _generate_idempotency_key(self, state, ctx):
+        raise ValueError('the turn gives the key')
+
+    def _handle_error(self, error, state, ctx):
+        state['error'] = str(error)
+
+
+store = InMemoryConversationStore(retention_seconds=1800, redact=lambda text: text.replace('ana@example.com', '[email]'))
+config = {'llm_service': InvoiceModel({}), 'governance_engine': Controls(),
+          'idempotency_store': InMemoryIdempotencyStore(), 'memory_window_turns': 5}
+ana = Identity('t1', 'ana')
+store.create(ana, 'chat-1', participants={'ana'})
+
+
+def ask(turn_id, question):
+    def work(history, key):
+        state = Chat().execute({'tenant_id': 't1', 'query': question, 'conversation_history': history},
+                               config, idempotency_key=key)
+        return TurnAnswer.from_state(state)
+    turn = run_turn(store, ana, 'chat-1', turn_id, question, work, config=config)
+    print(turn.status, '|', turn.entry.turn[-1]['content'])
+
+
+ask('q1', 'I am ana@example.com. What is open on INV-7?')
+ask('q2', 'Why is it so high?')
+ask('q2', 'Why is it so high?')
+print(store.load(ana, 'chat-1').messages[1].turn[0]['content'])
+```
+<!-- output -->
+```text
+DONE | INV-7 has a late fee of 15.
+DONE | INV-7 has a late fee of 15.
+REPEATED | INV-7 has a late fee of 15.
+I am [email]. What is open on INV-7?
+```
+
+- **Line 2:** the question says only "it". The model knows the invoice from the first turn.
+- **Line 3:** the browser sent the same question again. Nothing ran; the stored answer came back.
+- **Line 4:** the store keeps the text after your masking rule.
+
+Good to know:
+
+- **`turn_id`** comes from the client: new for each question, the same for a retry.
+- **One turn at a time.** Another question in the same chat gets `ConversationConflict` until the first one has its answer.
+- **The window** is `memory_window_turns`, 10 without a setting. A turn is kept or dropped whole, so a tool call never loses its result.
+- **`UNRESOLVED`** means that a turn started and has no result. The process may have stopped. Look up what the workflow did under `turn_key(...)`, then call `abandon_turn()`.
+- **An approval in a chat** works too: `TurnAnswer.from_state` keeps the number of the waiting request. Ask the checkpoint store for its state today; the chat holds the state of that moment. The [billing example](https://github.com/subhamviky/e2a-framework/blob/v1.27.0/reference/billing_chat.py) shows it from the question to the posting.
+- **If you must not store chat text,** return `TurnAnswer(..., remember=False)`. Then the turn is closed without its text, and later turns do not see it.
+
+For production, use the Firestore store of `e2a-adapters`, or [your own](../providers/own.md) and test it with `check_conversation_turns`. This is in Python only.
+
 ## Write your own agent
 
 Subclass `BaseAgent` when you need your own policy, more than one tool, or an action. Implement only the hooks you need.
