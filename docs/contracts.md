@@ -188,17 +188,31 @@ You implement `_build_workflow`, `_generate_idempotency_key` and `_handle_error`
 
 ## BaseWorkflow.resume
 
-`resume(checkpoint_id, decision, config, tenant_id=…)` continues a paused request. `decision` is `{'approved': True, 'decided_by': 'ravi'}`.
+`resume(checkpoint_id, decision, config, tenant_id=…)` continues a paused request. `decision` is `{'approved': True, 'decided_by': 'ravi'}`, with a `reason` if you want to keep one.
 
 | | |
 |---|---|
 | **Needs** | `tenant_id` and `config['checkpoint_store']`; `ValueError` without them. Take `decided_by` from the signed-in user. |
 | **Returns, approved** | The same results as `execute`. It goes on at the paused step, which runs again from its start, under the original key. |
-| **Returns, rejected** | `status: REJECTED`. Nothing runs. |
-| **Raises** | `ResumeRefused` with `code`: `UNKNOWN_CHECKPOINT` (not there, or of another tenant), `ALREADY_DECIDED`, or `DECIDER_REFUSED` (the requester, or a request without a requester) |
+| **Returns, rejected** | `status: REJECTED`, and `decision_reason` when a reason was given. Nothing runs. |
+| **Raises** | `ResumeRefused` with `code`: `UNKNOWN_CHECKPOINT` (not there, or of another tenant), `ALREADY_DECIDED`, `APPROVAL_EXPIRED` (it waited longer than `approval_ttl_seconds`), or `DECIDER_REFUSED` (the requester, or a request without a requester) |
 | **Sent twice** | The first decision wins; the second gets `ALREADY_DECIDED`. The same holds for two people at the same moment. |
 | **Watch for** | The decision is stored before the step runs. If the process dies between the two, send the original request again: it asks for a new approval, or answers `RECOVERY_REQUIRED` when the change may have been made. |
 | **You extend** | `_authorize_decision` for roles, limits or a delegate; `_rehydrate_state` for what the step sees |
+
+## run_turn
+
+`run_turn(store, identity, conversation_id, turn_id, question, work, config=…)` runs one chat turn at most once. `work(history, key)` gets the earlier turns and a request key, runs your workflow, and returns a `TurnAnswer`. [Example](core/guides.md#keep-a-conversation)
+
+| | |
+|---|---|
+| **Needs** | A conversation that the store has created, and a `turn_id` from the client: new for each question, the same for a retry |
+| **`DONE`** | The work ran now. `answer` has its answer, and `entry` what was stored. |
+| **`REPEATED`** | The turn has ended before. Nothing ran. The status of `entry` says how: `DONE`, `FAILED` or `ABANDONED`. |
+| **`UNRESOLVED`** | The turn has no result: it still runs, or its process stopped. Nothing ran. |
+| **Raises** | `ConversationConflict` when another turn is open. An error of `work` closes the turn as `FAILED` and is raised again. |
+| **Stored** | Question, tool calls with results, and answer, after your masking rule. A refused or failed run is stored without text. |
+| **You extend** | `memory=` for another choice of history, `visible=` to check again who may see an earlier turn |
 
 ## BaseAgent.run
 
@@ -447,6 +461,8 @@ As [`BaseWorkflow.resume`](#baseworkflowresume), with the same codes and the sam
 | **Returns** | An `Answer` with `text`, `version` and `verified` |
 | **Not verified** | A fixed text, and nothing is saved |
 | **Two turns at once, an old version or a used `turn_id`** | `ConversationConflict`: load the conversation again |
+| **The process stopped** | The turn stays open. Close it with `abandon_turn`. |
+| **The version** | One turn raises it by two: one for the reservation, one for the answer |
 
 ## AIDLCPipelineOrchestrator.execute_pipeline
 

@@ -7,7 +7,7 @@ The same rules for services in Java 21: one posting per request, a second person
 There is no package registry. Build the library from its Git tag, on your machine and in your CI:
 
 ```bash
-git clone --depth 1 --branch v1.23.0 https://github.com/subhamviky/e2a-framework.git
+git clone --depth 1 --branch v1.27.0 https://github.com/subhamviky/e2a-framework.git
 mvn -f e2a-framework/java/pom.xml install -DskipTests
 ```
 
@@ -15,7 +15,7 @@ mvn -f e2a-framework/java/pom.xml install -DskipTests
 <dependency>
     <groupId>com.subhamviky.e2a</groupId>
     <artifactId>e2a-core</artifactId>
-    <version>1.23.0</version>
+    <version>1.24.0</version>
 </dependency>
 ```
 

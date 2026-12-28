@@ -12,6 +12,7 @@ Every example with "Yes" runs on your machine without an account. Each build of 
 | Write your own `BaseAgent` | [Guide](core/guides.md#write-your-own-agent) | Yes |
 | Answer from documents | [Guide](core/guides.md#answer-from-your-documents) | Yes |
 | Change data, with a second person's approval | [Guide](core/guides.md#change-data-with-an-approval) | Yes |
+| Keep a conversation | [Guide](core/guides.md#keep-a-conversation) | Yes |
 | Combine agent, workflow, approval and ledger | [One exception, end to end](settlement.md) | Yes |
 | Run commands and queries without a model | [CQRS quickstart](cqrs/index.md#quickstart) | Yes |
 | Ask a second person in CQRS | [Guide](cqrs/guides.md#ask-a-second-person) | Yes |

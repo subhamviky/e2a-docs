@@ -73,6 +73,10 @@ DLP_MARKER | internal | The mark left where the model gateway masked text.
 ## Retrieval
 RAGPipeline | implement | Both sides of retrieval in one object.
 BaseRAGPipeline | implement | The read side: retrieve, rerank and check an answer.
+SearchFilter | type | Which passages a search may return, by the fields stored with them.
+chunk_field | call | Reads a named field of a passage.
+standard_hit | call | Puts the fields of a citation at the top of a search result.
+check_description | call | Refuses an index that another embedding model has filled.
 BaseIndexingPipeline | implement | The write side: split, embed and store documents.
 BaseEmbeddingModel | implement | One embedding model for both sides.
 BaseVectorIndex | implement | One index, separated by tenant.
@@ -122,7 +126,15 @@ ConversationMessage | type | One stored message with its evidence.
 EvidenceRef | type | A pointer to a source and its version.
 WorkflowRef | type | A pointer to a workflow and its status.
 InMemoryConversationStore | call | Conversation history for tests.
+run_turn | call | Runs one chat turn around your workflow at most once, and stores it whole.
+TurnAnswer | type | What the work of a turn returns: the answer and the workflow it started.
+TurnResult | type | Returned by `run_turn`: `DONE`, `REPEATED` or `UNRESOLVED`.
+abandon_turn | call | Closes a turn whose process stopped, so that the conversation goes on.
+open_turn | call | The turn that has no result yet, if there is one.
+turn_key | call | The request key of a turn, the same on every instance.
+history_messages | call | The stored dialogue as messages for a model.
 BaseMemoryManager | implement | Chooses what an agent remembers between turns.
+SlidingWindowMemory | call | Keeps the newest turns whole, and drops older ones.
 BasePromptRegistry | implement | Supplies prompts by name and version.
 ## Identity and credentials
 BaseIdentityResolver | implement | Turns verified token claims into an identity.
@@ -153,6 +165,7 @@ ScoringOnlineEvaluator | call | Scores finished runs in the background.
 RecordingOnlineEvaluator | call | Writes finished runs to a file.
 OutboxOnlineEvaluator | call | Sends finished runs through the outbox.
 BaseObservability | implement | Exports traces, metrics and logs.
+SpanHandle | type | What `span()` gives you, to add facts such as token counts.
 E2A_METRICS | type | The names of the metrics E2A emits.
 ## Delivery
 BasePipeline | implement | A release pipeline with the framework's own checks.
@@ -186,3 +199,4 @@ StructuredOutputInvalid | error | The structured answer does not match its schem
 StructuredOutputUnsupported | error | This model does not offer structured output.
 CapabilityError | error | The deployment needs a feature that nothing provides.
 CapabilityReadUnavailable | error | A capability's source is unavailable for now.
+FilterNotSupported | error | A search got a filter that its index cannot apply. Nothing was searched.
