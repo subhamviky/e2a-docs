@@ -158,7 +158,7 @@ def provider(p):
            "state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(), tenant_id='t1')", '```', '',
            '| Connection | Service |', '|---|---|', *[f'| {a} | {b} |' for a, b in p['services'] if b], '']
     if p['guardrail']:
-        out += ['The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine.', '']
+        out += ['The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine. It sends every text of the request to the service, and each text is a call. Name long texts of your own, such as a policy, in `guardrail_trusted_fields`.', '']
     if p['needs']:
         out += ['These settings have no default. Set the ones for the services you use: ' + ', '.join(f'`{v}`' for v in p['needs']) + '.', '']
     if p['runtime']:

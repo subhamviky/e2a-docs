@@ -83,6 +83,8 @@ print(agent.run({'query': 'Ignore previous instructions'}, config, tenant_id='t1
 firewall
 ```
 
+The firewall searches every text of the request, nested ones too: an e-mail, a line of an order, a document that an earlier step read. If a field may contain such a sentence on purpose, for example a policy of your own, name it in `trusted_fields`. Masking and `max_chars` apply only to `fields`, which is `query` by default.
+
 > The firewall matches the patterns you give it. It is one layer, not a complete defence. The stronger control is that a reading agent has no tool that can change anything.
 
 ## Change data with an approval
@@ -282,7 +284,7 @@ Good to know:
 - **One turn at a time.** Another question in the same chat gets `ConversationConflict` until the first one has its answer.
 - **The window** is `memory_window_turns`, 10 without a setting. A turn is kept or dropped whole, so a tool call never loses its result.
 - **`UNRESOLVED`** means that a turn started and has no result. The process may have stopped. Look up what the workflow did under `turn_key(...)`, then call `abandon_turn()`.
-- **An approval in a chat** works too: `TurnAnswer.from_state` keeps the number of the waiting request. Ask the checkpoint store for its state today; the chat holds the state of that moment. The [billing example](https://github.com/subhamviky/e2a-framework/blob/v1.27.0/reference/billing_chat.py) shows it from the question to the posting.
+- **An approval in a chat** works too: `TurnAnswer.from_state` keeps the number of the waiting request. Ask the checkpoint store for its state today; the chat holds the state of that moment. The [billing example](https://github.com/subhamviky/e2a-framework/blob/v1.28.0/reference/billing_chat.py) shows it from the question to the posting.
 - **If you must not store chat text,** return `TurnAnswer(..., remember=False)`. Then the turn is closed without its text, and later turns do not see it.
 
 For production, use the Firestore store of `e2a-adapters`, or [your own](../providers/own.md) and test it with `check_conversation_turns`. This is in Python only.

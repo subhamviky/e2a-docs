@@ -24,7 +24,7 @@ critic: src/invoice_review/agents/invoice_agent.py: direct provider SDK import: 
 | Secrets | Keys and tokens in changed files |
 | Critic | Model calls that go around E2A's limits |
 
-`--allow-infra` and `--allow-regeneration` are a maintainer's permission for a planned change. Ready workflows exist for [GitHub](https://github.com/subhamviky/a2c-framework/blob/main/.github/workflows/aidlc-verify.yml) and [GitLab](https://github.com/subhamviky/a2c-framework/blob/main/ci-templates/aidlc-verify.gitlab-ci.yml). A change that passes can still be wrong, so keep the review and your own tests.
+`--allow-infra` and `--allow-regeneration` are a maintainer's permission for a planned change. On GitHub it is a label, and it counts only when a maintainer who did not open the pull request set it after the last push. Ready workflows exist for [GitHub](https://github.com/subhamviky/a2c-framework/blob/main/.github/workflows/aidlc-verify.yml) and [GitLab](https://github.com/subhamviky/a2c-framework/blob/main/ci-templates/aidlc-verify.gitlab-ci.yml). A change that passes can still be wrong, so keep the review and your own tests.
 
 ## Let a coding assistant work on the service
 
@@ -120,7 +120,7 @@ Add two fields to `a2c_sdlc` in the request:
 
 ```json
 {"provider_profile": "anthropic_bedrock",
-  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.6.1"}
+  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"}
 ```
 
 The generated tests keep using the offline model, so they need no account.

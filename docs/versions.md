@@ -5,17 +5,39 @@ These versions belong together, and this site is tested with them. pip refuses m
 <!-- table:begin (tools/versions.py writes this part) -->
 | Package | Version | Python | Needs exactly | Reference |
 |---|---|---|---|---|
-| `e2a-framework` | 1.27.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
-| `e2a-adapters` | 1.17.0 (tag `v1.27.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
-| `e2a-orchestration` | 0.6.0 | 3.12+ | e2a-framework 1.27.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.6.1 | 3.12+ | e2a-framework 1.27.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
-| `a2c-framework` | 1.20.1 | 3.11+ | e2a-framework 1.27.0 | [Requests and commands](build/requests.md) |
-| `e2a-java` | 1.24.0 | Java 21 |  | [E2A for Java](java.md) |
+| `e2a-framework` | 1.28.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.17.0 (tag `v1.28.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.6.1 | 3.12+ | e2a-framework 1.28.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.7.0 | 3.12+ | e2a-framework 1.28.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.21.0 | 3.11+ | e2a-framework 1.28.0 | [Requests and commands](build/requests.md) |
+| `e2a-java` | 1.28.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
-The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0. Before that, it was Core v1.23.0 with adapters 1.15.0, orchestration v0.5.3, managed providers v0.5.0 and A2C v1.19.0.
+The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.27.0 with adapters 1.17.0, orchestration v0.6.0, managed providers v0.6.1, A2C v1.20.1 and E2A for Java 1.24.0. Before that, it was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0.
 
 **One Python version for all: 3.12.** Core alone runs on 3.11, but orchestration and the managed providers need 3.12. [Which version you need](python-java.md#which-python-version-you-need)
+
+## Moving to Core v1.28.0
+
+Several checks are stricter, and some reports show lower numbers, because calls were counted twice before.
+
+| If you use | Do this |
+|---|---|
+| A managed guardrail stage | It sends every text of the request to the service now, not only `query`. Expect more calls. Name long texts of your own in `guardrail_trusted_fields`. |
+| `FirewallStage` in Java | It searches every text field now, as in Python. If a field may contain such a sentence on purpose, name it in the fourth argument, `trustedFields`. |
+| An agent with a model step in Java | Write `evaluateOutput` and `fallback`. Without them the run ends before the model is called. |
+| A tool that posts a value from the model's answer | Take the value from your own system. A masked value in the payload stops the call: `NOT_COMMITTED`, with the status `MASKED_PAYLOAD`. A 16-digit reference can look like a card number. |
+| Parsed output (`structured_output`) | Personal data in it is masked too. If that breaks the schema, `structured_output_valid` is `False`. |
+| `max_requests_per_window` in CQRS | It works now; it had no effect before. Check the value, and let your edge set `cumulative_requests_in_window`. |
+| `model_routes` | A call that another model answered is counted once. Adjust alerts on tokens and cost. |
+| A cached answer | `usage` and `cost_usd` can be missing. |
+| `release_gate_allow_missing_evals` as text | `"false"` means false now, and an unknown word is an error. |
+| The release pipeline of the managed providers | Add attack cases, or allow a release without them. Before, a release said that they had passed although none ran. |
+| `aidlc-verify.yml` | Set `uses` and `a2c_ref` to the same tag, and add `pull-requests: read`. A label counts only when a maintainer who did not open the pull request set it after the last push. |
+| A generated service on Azure | After `aidlc-build --upgrade`, the next deployment closes its public address. To keep it open, set `public_without_login = true`. |
+| Tests with `InMemoryTransactionalStore` | Rows are kept per table. Read with the `table_or_collection_name` that wrote them. |
+
+New: [`gateway_user`](core/reference.md) runs a workflow with the signed-in user's token, for a gateway tool that needs it.
 
 ## Moving from Core v1.23.0 to v1.27.0
 
