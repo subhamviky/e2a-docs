@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.6.1"
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
 export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
 export LLM_MODEL_ID=my-deployment
 ```
@@ -67,7 +67,7 @@ state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(
 | Secrets | Azure Key Vault |
 | Telemetry | Application Insights |
 
-The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine.
+The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine. It sends every text of the request to the service, and each text is a call. Name long texts of your own, such as a policy, in `guardrail_trusted_fields`.
 
 These settings have no default. Set the ones for the services you use: `AZURE_OPENAI_API_KEY`, `AZURE_SEARCH_ENDPOINT`, `AZURE_SEARCH_API_KEY`, `AZURE_CONTENT_SAFETY_ENDPOINT`, `AZURE_CONTENT_SAFETY_KEY`, `APIM_MCP_URL`, `DELEGATED_RUNTIME_ID`.
 
@@ -87,4 +87,4 @@ E2A refuses to give such a runtime a tool that changes data. Tools that you conf
 
 - **Not in this profile:** prompt store.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.6.1/docs/design/openai/OPENAI_IN_MICROSOFT_FOUNDRY_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.7.0/docs/design/openai/OPENAI_IN_MICROSOFT_FOUNDRY_DESIGN.md).

@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.6.1"
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
 export GOOGLE_CLOUD_PROJECT=my-project
 ```
 
@@ -66,7 +66,7 @@ state = agent.run({'query': 'Why is invoice 7 higher?'}, config=provider.config(
 | Secrets | Google Secret Manager |
 | Telemetry | Cloud Trace and Cloud Logging |
 
-The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine.
+The guardrail is one more stage: add `provider.guardrail_stage` to the `stages` of your governance engine. It sends every text of the request to the service, and each text is a call. Name long texts of your own, such as a policy, in `guardrail_trusted_fields`.
 
 These settings have no default. Set the ones for the services you use: `VERTEX_INDEX`, `VERTEX_INDEX_ENDPOINT`, `VERTEX_DEPLOYED_INDEX_ID`, `MODEL_ARMOR_TEMPLATE`, `VERTEX_AGENT_ENGINE`, `MCP_GATEWAY_URL`.
 
@@ -86,4 +86,4 @@ E2A refuses to give such a runtime a tool that changes data. Tools that you conf
 
 - **Not in this profile:** MCP connector, prompt store.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.6.1/docs/design/gemini/GEMINI_ON_GOOGLE_CLOUD_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.7.0/docs/design/gemini/GEMINI_ON_GOOGLE_CLOUD_DESIGN.md).

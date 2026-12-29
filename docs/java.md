@@ -7,7 +7,7 @@ The same rules for services in Java 21: one posting per request, a second person
 There is no package registry. Build the library from its Git tag, on your machine and in your CI:
 
 ```bash
-git clone --depth 1 --branch v1.27.0 https://github.com/subhamviky/e2a-framework.git
+git clone --depth 1 --branch v1.28.0 https://github.com/subhamviky/e2a-framework.git
 mvn -f e2a-framework/java/pom.xml install -DskipTests
 ```
 
@@ -15,7 +15,7 @@ mvn -f e2a-framework/java/pom.xml install -DskipTests
 <dependency>
     <groupId>com.subhamviky.e2a</groupId>
     <artifactId>e2a-core</artifactId>
-    <version>1.24.0</version>
+    <version>1.28.0</version>
 </dependency>
 ```
 
@@ -161,4 +161,4 @@ The same happens when a process dies: after five minutes, its key needs recovery
 
 [Python and Java](python-java.md) compares the two in full.
 
-**Coming from an older version?** Versions before 1.21.0 could post twice after a failure. Since 1.23.0, a CQRS command without a tenant or a key is refused. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) lists what to check when you upgrade.
+**Coming from an older version?** Versions before 1.21.0 could post twice after a failure. Since 1.23.0, a CQRS command without a tenant or a key is refused. Since 1.28.0, `FirewallStage` searches every text of the request, and an agent with a model step needs `evaluateOutput` and `fallback` before the model is called. The [changelog](https://github.com/subhamviky/e2a-framework/blob/main/CHANGELOG.md) lists what to check when you upgrade.

@@ -31,6 +31,7 @@ BaseToolService | implement | A client for one tool or service, with timeout, re
 RestToolService | implement | The REST version of `BaseToolService`.
 MCPToolService | implement | The Model Context Protocol version, over HTTP.
 BaseMCPServer | implement | Publishes your tool services as an MCP server.
+gateway_user | call | Runs a workflow with the signed-in user's token, for the gateway tools that ask for it.
 CapabilityRegistry | call | Lists business capabilities and the implementations allowed to serve them.
 CapabilitySpec | type | One business capability: its version, input, output and risk.
 ImplementationBinding | type | One implementation of a capability, and which versions it serves.
@@ -47,14 +48,14 @@ EgressStage | implement | A check on the answer before the caller sees it.
 CapacityStage | call | Refuses work when the service is full or a dependency is down.
 InflightLimiter | call | Counts the requests in progress for `CapacityStage`.
 TokenBudgetStage | call | Stops before another model call when the token budget is used.
-FirewallStage | call | Refuses known injection patterns and masks sensitive input. Reads `state['query']` by default.
+FirewallStage | call | Refuses your injection patterns in every text of the request, except in `trusted_fields`. Masking and the maximum length apply to `fields`, which is `query` by default.
 ApprovalStage | call | Pauses for a person when your rule says so.
 SandboxStage | call | Requires a sandbox setting before a pending MCP tool runs.
-RedactionStage | call | Masks sensitive text in the answer.
+RedactionStage | call | Masks sensitive text in the answer, and in its parsed output.
 compile_redactions | call | Turns masking rules into the form the stages expect.
 redact_text | call | Applies masking rules to one text.
-ManagedGuardrailStage | implement | Uses a provider's guardrail service on the input.
-ManagedGuardrailEgressStage | implement | Uses a provider's guardrail service on the answer.
+ManagedGuardrailStage | implement | Sends every text of the request to a provider's guardrail service, except the fields in `guardrail_trusted_fields`.
+ManagedGuardrailEgressStage | implement | Uses a provider's guardrail service on the answer, and on its parsed output.
 GuardrailVerdict | type | What a guardrail service said about a text.
 BaseValidationService | implement | Checks the request before any agent runs.
 ValidationResult | type | Valid or not, with the errors.

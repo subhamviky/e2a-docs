@@ -42,7 +42,7 @@ Governance | call | The stages of a service, and which tools each agent may use.
 Stage | implement | One check. It throws a `GovernanceRefusal`.
 ApprovalStage | call | Pauses a step until a second person has approved it.
 CapacityStage | call | Refuses a request when the service is full.
-FirewallStage | call | Screens the fields that you name.
+FirewallStage | call | Searches every text of the request for your patterns, except in `trustedFields`. The maximum length applies to `fields`.
 Phase | type | Whether a stage runs before or after the facts are read.
 LlmService | implement | The connection to your model.
 LlmResponse | type | The answer of a model and its tokens.
