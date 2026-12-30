@@ -8,12 +8,12 @@ These versions belong together, and this site is tested with them. pip refuses m
 | `e2a-framework` | 1.28.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
 | `e2a-adapters` | 1.17.0 (tag `v1.28.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
 | `e2a-orchestration` | 0.6.1 | 3.12+ | e2a-framework 1.28.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.7.0 | 3.12+ | e2a-framework 1.28.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
+| `e2a-managed-providers` | 0.8.0 | 3.12+ | e2a-framework 1.28.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
 | `a2c-framework` | 1.21.0 | 3.11+ | e2a-framework 1.28.0 | [Requests and commands](build/requests.md) |
 | `e2a-java` | 1.28.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
-The packages are installed from Git tags, with the install line on each page. The set before this one was Core v1.27.0 with adapters 1.17.0, orchestration v0.6.0, managed providers v0.6.1, A2C v1.20.1 and E2A for Java 1.24.0. Before that, it was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0.
+The packages are installed from Git tags, with the install line on each page. Managed providers v0.8.0 replaces v0.7.0 in this set and adds the four Grok profiles; the other packages stay the same. The set before this one was Core v1.27.0 with adapters 1.17.0, orchestration v0.6.0, managed providers v0.6.1, A2C v1.20.1 and E2A for Java 1.24.0. Before that, it was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0.
 
 **One Python version for all: 3.12.** Core alone runs on 3.11, but orchestration and the managed providers need 3.12. [Which version you need](python-java.md#which-python-version-you-need)
 

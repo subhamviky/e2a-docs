@@ -9,7 +9,7 @@
 
 | Layer | Examples | The question it answers |
 |---|---|---|
-| Model | Gemini, OpenAI, Claude, Llama | What is a good answer? |
+| Model | Gemini, OpenAI, Claude, Llama, Grok | What is a good answer? |
 | Agent framework | LangChain, LangGraph, OpenAI Agents SDK, Google ADK | How does the model plan, use tools and keep going? |
 | Managed agent platform | Amazon Bedrock AgentCore, Microsoft Foundry, Gemini Enterprise Agent Platform | Where does the agent run, with which identity, and which tools may it call? |
 | **Enterprise domain layer** | **E2A** | **Was the business change made once, was it really made, and who approved it?** |
@@ -44,7 +44,7 @@ An agent finds that an invoice is 20 too high and proposes an adjustment.
 | The team changes from one provider to another | The profile changes. All of the above stays the same. |
 | Next week a normal program posts the same kind of adjustment, with no AI | [CQRS](cqrs/index.md) applies the same key and outcome rules. |
 
-[One settlement exception, end to end](settlement.md) runs this flow on your machine, on six provider profiles. For special cases, see [known limits](core/limits.md#known-limits).
+[One settlement exception, end to end](settlement.md) runs this flow on your machine, on ten provider profiles. For special cases, see [known limits](core/limits.md#known-limits).
 
 ## Three ways to combine
 

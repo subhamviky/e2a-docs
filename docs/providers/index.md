@@ -34,6 +34,26 @@ Profile `anthropic_claude_platform_aws`
 Profile `ogx_aws`
 </div>
 <div class="e2a-card" markdown>
+**[Grok API](grok_api.md)** — SpaceXSI
+
+Profile `grok_api`
+</div>
+<div class="e2a-card" markdown>
+**[Grok on Azure](grok_azure.md)** — SpaceXSI
+
+Profile `grok_azure`
+</div>
+<div class="e2a-card" markdown>
+**[Grok on Bedrock](grok_bedrock.md)** — SpaceXSI
+
+Profile `grok_bedrock`
+</div>
+<div class="e2a-card" markdown>
+**[Grok on Google Cloud](grok_vertex.md)** — SpaceXSI
+
+Profile `grok_vertex`
+</div>
+<div class="e2a-card" markdown>
 **[Your own service](own.md)** — anyone
 
 Your class or profile
@@ -46,7 +66,7 @@ Each page has the install line, the settings, the code and the services it conne
 
 <div data-widget="providers"></div>
 
-The agent on the left never changes. The profile names the class behind each connection point, which E2A calls a seam. There are 20 seams, and a profile fills the ones it needs. [Compare all six side by side](profiles.md).
+The agent on the left never changes. The profile names the class behind each connection point, which E2A calls a seam. There are 20 seams, and a profile fills the ones it needs. [Compare all ten side by side](profiles.md).
 
 <!-- run providers -->
 ```python
@@ -60,7 +80,7 @@ agent = create_governed_agent(
     prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
     evaluate=lambda answer, facts: str(facts['difference']) in answer)
 
-for profile in ('anthropic_bedrock', 'google_vertex', 'openai_azure', 'ogx_aws'):
+for profile in ('anthropic_bedrock', 'google_vertex', 'openai_azure', 'ogx_aws', 'grok_api'):
     model = managed_replay(SimulatedLLMService(default_response='Billed 20 more than agreed.'), profile)
     state = agent.run({'query': 'Why is invoice 7 higher?'}, config={'llm_service': model}, tenant_id='t1')
     print(profile, state['evaluation'])
@@ -71,6 +91,7 @@ anthropic_bedrock ACCEPTED
 google_vertex ACCEPTED
 openai_azure ACCEPTED
 ogx_aws ACCEPTED
+grok_api ACCEPTED
 ```
 
 Each request was built by the provider's own SDK and stopped before the network. It shows that the connection works, not how good the model's answer is.
@@ -101,7 +122,7 @@ Changing the profile keeps your code working. It does not make two models the sa
 | Profile | Offline, with the real SDK | Live |
 |---|---|---|
 | `gemini_api` | Yes | Once, on 21 December 2026: [six synthetic cases, three times each, with a Gemma model](https://github.com/subhamviky/e2a-managed-providers/blob/main/docs/design/evidence/live-gemini-20261221.md) |
-| `anthropic_bedrock`, `anthropic_claude_platform_aws`, `google_vertex`, `openai_azure`, `ogx_aws` | Yes | Open: [share your result](https://github.com/subhamviky/e2a-managed-providers/issues) if you try one |
+| `anthropic_bedrock`, `anthropic_claude_platform_aws`, `google_vertex`, `openai_azure`, `ogx_aws`, `grok_api`, `grok_azure`, `grok_bedrock`, `grok_vertex` | Yes | Open: [share your result](https://github.com/subhamviky/e2a-managed-providers/issues) if you try one |
 
 ## Where LangChain fits
 

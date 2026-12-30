@@ -108,7 +108,7 @@ ACCEPTED - Billed 20 more than agreed.
 <details markdown="1"><summary>Gemini API</summary>
 
 ```bash
-pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[gemini-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export GEMINI_API_KEY="your key"
 ```
 
@@ -135,7 +135,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Gemini on Google Cloud</summary>
 
 ```bash
-pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[google-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export GOOGLE_CLOUD_PROJECT=my-project
 ```
 
@@ -162,7 +162,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>OpenAI on Azure</summary>
 
 ```bash
-pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[openai-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export AZURE_OPENAI_ENDPOINT=https://my-resource.openai.azure.com
 export LLM_MODEL_ID=my-deployment
 ```
@@ -190,7 +190,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude on Bedrock</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export AWS_REGION=us-east-1
 ```
 
@@ -217,7 +217,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Claude Platform on AWS</summary>
 
 ```bash
-pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export AWS_REGION=us-east-1
 export ANTHROPIC_AWS_WORKSPACE_ID=my-workspace
 ```
@@ -245,7 +245,7 @@ print(state['evaluation'], '-', state['response']['text'])
 <details markdown="1"><summary>Llama on OGX</summary>
 
 ```bash
-pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[ogx] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 export OGX_URL=http://localhost:8321
 ```
 
@@ -266,6 +266,115 @@ print(state['evaluation'], '-', state['response']['text'])
 ```
 
 [More about Llama on OGX](../providers/ogx_aws.md)
+
+</details>
+
+<details markdown="1"><summary>Grok API</summary>
+
+```bash
+pip install "e2a-managed-providers[grok-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+export XAI_API_KEY="your key"
+```
+
+<!-- tab grok_api -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('grok_api')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Grok API](../providers/grok_api.md)
+
+</details>
+
+<details markdown="1"><summary>Grok on Azure</summary>
+
+```bash
+pip install "e2a-managed-providers[grok-azure] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+export AZURE_OPENAI_ENDPOINT=https://my-resource.services.ai.azure.com
+export LLM_MODEL_ID=my-deployment
+```
+
+<!-- tab grok_azure -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('grok_azure')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Grok on Azure](../providers/grok_azure.md)
+
+</details>
+
+<details markdown="1"><summary>Grok on Bedrock</summary>
+
+```bash
+pip install "e2a-managed-providers[grok-bedrock] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+export AWS_REGION=us-east-1
+```
+
+<!-- tab grok_bedrock -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('grok_bedrock')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Grok on Bedrock](../providers/grok_bedrock.md)
+
+</details>
+
+<details markdown="1"><summary>Grok on Google Cloud</summary>
+
+```bash
+pip install "e2a-managed-providers[grok-vertex] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+export GOOGLE_CLOUD_PROJECT=my-project
+```
+
+<!-- tab grok_vertex -->
+```python
+from e2a import bindings_from_profile, create_governed_agent
+
+agent = create_governed_agent(
+    name='invoice_review',
+    instructions='Explain the difference between billed and agreed. Never post.',
+    prepare=lambda state, read: {'billed': 120, 'agreed': 100, 'difference': 20},
+    evaluate=lambda answer, facts: str(facts['difference']) in answer)
+
+provider = bindings_from_profile('grok_vertex')          # the only line that changes
+state = agent.run({'query': 'Why is invoice 7 higher?'},
+                  config={'llm_service': provider.llm_service}, tenant_id='t1')
+print(state['evaluation'], '-', state['response']['text'])
+```
+
+[More about Grok on Google Cloud](../providers/grok_vertex.md)
 
 </details>
 

@@ -4,6 +4,6 @@
   "adapters": {"repo": "subhamviky/e2a-framework", "version": "1.17.0", "ref": "v1.28.0", "package": "e2a-adapters", "python": "3.11", "needs": [], "reference": ["providers/profiles.md"]},
   "java": {"repo": "subhamviky/e2a-framework", "version": "1.28.0", "ref": "v1.28.0"},
   "orchestration": {"repo": "subhamviky/e2a-orchestration", "version": "v0.6.1", "ref": "v0.6.1", "package": "e2a-orchestration", "python": "3.12", "needs": ["core"], "reference": ["adaptive-reference.md"]},
-  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.7.0", "ref": "v0.7.0", "package": "e2a-managed-providers", "python": "3.12", "needs": ["core", "adapters"], "reference": ["providers/profiles.md"]},
+  "providers": {"repo": "subhamviky/e2a-managed-providers", "version": "v0.8.0", "ref": "v0.8.0", "package": "e2a-managed-providers", "python": "3.12", "needs": ["core", "adapters"], "reference": ["providers/profiles.md"]},
   "a2c": {"repo": "subhamviky/a2c-framework", "version": "v1.21.0", "ref": "v1.21.0", "package": "a2c-framework", "python": "3.11", "needs": ["core"], "reference": ["build/requests.md"]}
 }

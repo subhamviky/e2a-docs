@@ -51,6 +51,10 @@ nav:
       - Claude on Bedrock: providers/anthropic_bedrock.md
       - Claude Platform on AWS: providers/anthropic_claude_platform_aws.md
       - Llama on OGX: providers/ogx_aws.md
+      - Grok API: providers/grok_api.md
+      - Grok on Azure: providers/grok_azure.md
+      - Grok on Bedrock: providers/grok_bedrock.md
+      - Grok on Google Cloud: providers/grok_vertex.md
       - Compare the profiles: providers/profiles.md
       - Connect your own service: providers/own.md
   - Reference:

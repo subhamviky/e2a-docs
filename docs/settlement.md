@@ -1,6 +1,6 @@
 # One settlement exception, end to end
 
-An invoice was billed at 120, but the agreement says 100. This page takes that one exception through the whole family: an agent explains it, a second person approves the correction, a fixed-rule service posts it once, and the same code runs on six provider profiles.
+An invoice was billed at 120, but the agreement says 100. This page takes that one exception through the whole family: an agent explains it, a second person approves the correction, a fixed-rule service posts it once, and the same code runs on ten provider profiles.
 
 Everything runs on your machine, with no key and no cloud account.
 
@@ -40,7 +40,7 @@ The model works only in step 1. It explains; it does not decide the amount and i
 
 ```bash
 pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.28.0"
-pip install "e2a-managed-providers[all] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.7.0"
+pip install "e2a-managed-providers[all] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
 ```
 
 Copy the parts below into one file, in this order.
@@ -306,7 +306,7 @@ def approve(paused, config):
     )
 ```
 
-## Run it on six providers
+## Run it on ten providers
 
 Asha asks, Ravi approves, and then Asha's request is sent a second time.
 
@@ -319,6 +319,10 @@ for profile in (
     'anthropic_bedrock',
     'anthropic_claude_platform_aws',
     'ogx_aws',
+    'grok_api',
+    'grok_azure',
+    'grok_bedrock',
+    'grok_vertex',
 ):
     invoices, config = landscape(profile)
     paused = flow.execute(dict(request), config)
@@ -341,6 +345,10 @@ openai_azure AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
 anthropic_bedrock AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
 anthropic_claude_platform_aws AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
 ogx_aws AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
+grok_api AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
+grok_azure AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
+grok_bedrock AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
+grok_vertex AWAITING_WEBHOOK COMMITTED REPLAYED ['InvoiceAdjusted 7 100']
 ```
 
 Each line shows the pause, the posting, the repeated request and the events. There is **one event on every provider**, although the request was sent twice.
