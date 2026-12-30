@@ -1,12 +1,13 @@
 # Enterprise-to-Agentic (E2A) Framework Documentation
 
-**E2A is the enterprise layer for agentic AI.** It adds what a business process needs around an AI agent: one posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.
+<div class="e2a-hero" markdown>
+<p class="e2a-hero-promise"><strong>The enterprise layer for agentic AI.</strong> One posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.</p>
+<p class="e2a-hero-sub">Keep your model provider, managed agent platform and agent framework. E2A sits above them and looks after the business transaction.</p>
+<p class="e2a-cta"><a class="e2a-btn go" href="core/quickstart/">Quickstart — run it without a key</a> <a class="e2a-btn" href="settlement/">One exception, end to end</a></p>
+<p class="e2a-badges"><span class="e2a-badge">v1.28.0</span> <span class="e2a-badge">6 tested provider profiles</span> <span class="e2a-badge">Evidence &amp; limits published</span></p>
+</div>
 
-**It complements the managed solutions you already use.** Keep your model provider, your managed agent platform and your agent framework. E2A sits above them and looks after the business transaction.
-
-![Your application uses E2A, and E2A uses the model provider, the managed platform or the agent framework you choose](assets/fits.svg)
-
-[See where E2A fits, and what each layer does](why.md) · [Follow one settlement exception from question to posting](settlement.md)
+<div id="e2a-chooser" data-widget="chooser"></div>
 
 ## Create a governed agent
 
@@ -44,22 +45,50 @@ Change the prepared response to "Billed 25 more." and run it again: `evaluate` r
 
 ## What E2A adds
 
-| Rule | What it means |
-|---|---|
-| **One effect per request** | A repeated request returns the first result. A lost connection is `UNKNOWN` and is reconciled, not sent again. [How it works](core/concepts.md#3-the-model-proposes-evidence-decides) |
-| **Approval that holds** | The process pauses, waits in a durable store, and only another person can release it. [Try it](core/guides.md#change-data-with-an-approval) |
-| **Checked answers** | No answer reaches the caller without your check. [Try it](core/quickstart.md) |
-| **Provider freedom** | Six tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md) |
+<div class="e2a-cards" markdown>
+<div class="e2a-card" markdown>
+**One effect per request**
+
+A repeated request returns the first result. A lost connection is `UNKNOWN` and is reconciled, not sent again. [How it works](core/concepts.md#3-the-model-proposes-evidence-decides)
+</div>
+<div class="e2a-card" markdown>
+**Approval that holds**
+
+The process pauses, waits in a durable store, and only another person can release it. [Try it](core/guides.md#change-data-with-an-approval)
+</div>
+<div class="e2a-card" markdown>
+**Checked answers**
+
+No answer reaches the caller without your check. [Try it](core/quickstart.md)
+</div>
+<div class="e2a-card" markdown>
+**Provider freedom**
+
+Six tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md)
+</div>
+</div>
 
 These rules are not new ideas. They come from enterprise systems that move money and goods, where transactional consistency, reliability and ledger protection are part of the daily work. E2A brings them to AI agents. [See the foundation](why.md#built-on-proven-enterprise-patterns)
 
 ## Where to start
 
-| Door | Start with | Not for you if |
-|---|---|---|
-| **Run** governed applications | [E2A Core](core/index.md) | You only need one prompt and an answer. Call the provider directly. |
-| **Build** software with AI | [Build with E2A](build/index.md): AI-DLC, P0, G2C and A2C | You want a coding assistant in your editor. |
-| **Connect** managed services | [Providers](providers/index.md) | You use one provider and will never need to change or compare. |
+<div class="e2a-cards" markdown>
+<div class="e2a-card" markdown>
+**Run** governed applications — [E2A Core](core/index.md)
+
+Not for you if you only need one prompt and an answer. Call the provider directly.
+</div>
+<div class="e2a-card" markdown>
+**Build** software with AI — [Build with E2A](build/index.md): AI-DLC, P0, G2C and A2C
+
+Not for you if you want a coding assistant in your editor.
+</div>
+<div class="e2a-card" markdown>
+**Connect** managed services — [Providers](providers/index.md)
+
+Not for you if you use one provider and will never need to change or compare.
+</div>
+</div>
 
 New to E2A? [Adopt it step by step](adoption.md), from the first decision to a running service.
 

@@ -1,6 +1,9 @@
 # Where E2A fits
 
-Agent frameworks help you build an agent. Managed platforms host and secure it. **E2A is the enterprise layer above them: it looks after the business transaction.** It complements managed solutions and is designed to be used with them.
+<div class="e2a-hero" markdown>
+<p class="e2a-hero-promise">Agent frameworks help you build an agent. Managed platforms host and secure it. <strong>E2A is the enterprise layer above them: it looks after the business transaction.</strong></p>
+<p class="e2a-hero-sub">It complements managed solutions and is designed to be used with them. <span class="e2a-badge">Evidence &amp; limits published</span></p>
+</div>
 
 ## The question each layer answers
 

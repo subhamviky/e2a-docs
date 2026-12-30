@@ -1,5 +1,7 @@
 # API contracts
 
+<p class="e2a-jump"><a href="#rules-for-every-call">Rules</a> <a href="#baseworkflowexecute">Workflow</a> <a href="#baseagentrun">Agent</a> <a href="#basetoolserviceexecute">Tools</a> <a href="#baseragpipelineretrieve">RAG</a> <a href="#baseidempotencystore">Idempotency</a> <a href="#baseorchestratorexecute">Orchestrator</a></p>
+
 What you can rely on when you call E2A: what a call needs, what it returns, what it stores, and what happens when it is sent twice. This page covers the 25 most important calls. Every public name is in the [references](core/reference.md).
 
 These contracts are for the versions [on this site](versions.md). E2A is before 2.0, so a new version can change one; the changelog then marks it "Behaviour change".

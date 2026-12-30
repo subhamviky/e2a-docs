@@ -30,3 +30,19 @@
 .e2a-tabs button:focus-visible{outline:3px solid var(--e-on);outline-offset:-3px}
 .md-typeset table:not([class]) td code{overflow-wrap:normal;word-break:normal}
 .md-typeset table:not([class]) td:nth-child(-n+2) code{white-space:nowrap}
+
+/* Homepage pilot: hero, CTA, badges, cards */
+.e2a-hero{border:1px solid var(--e-line);border-radius:.8rem;background:var(--e-card);padding:1.4rem 1.2rem;margin:1rem 0}
+.e2a-hero-promise{font-size:1.25rem;line-height:1.45;margin:.2rem 0}
+.e2a-hero-sub{opacity:.85;margin:.6rem 0}
+.e2a-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .6rem}
+.md-typeset a.e2a-btn{display:inline-block;padding:.6rem 1.1rem;border:1px solid var(--e-on);border-radius:2rem;font-weight:700;text-decoration:none;color:var(--e-on)}
+.md-typeset a.e2a-btn.go{background:var(--e-on);color:var(--e-onfg)}
+.e2a-badges{margin:.4rem 0 0}
+.e2a-badge{display:inline-block;border:1px solid var(--e-line);border-radius:1rem;padding:.15rem .7rem;font-size:.75rem;font-weight:600;margin-right:.3rem}
+.e2a-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;margin:1rem 0}
+.e2a-card{border:1px solid var(--e-line);border-radius:.6rem;background:var(--e-card);padding:1rem}
+.e2a-card p{margin:.4rem 0}
+
+.e2a-jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.md-typeset .e2a-jump a{border:1px solid var(--e-line);border-radius:1rem;padding:.25rem .8rem;font-size:.8rem;font-weight:600;text-decoration:none}

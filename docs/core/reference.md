@@ -1,5 +1,7 @@
 # E2A Core API
 
+<p class="e2a-jump"><a href="#entry-points">Entry points</a> <a href="#every-name-by-topic">By topic</a> <a href="#left-out-on-purpose">Left out</a></p>
+
 All 183 public names of E2A Core v1.28.0. Import each one from `e2a`: `from e2a import BaseAgent`.
 
 | Mark | Meaning |

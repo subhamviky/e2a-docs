@@ -4,6 +4,7 @@ site_url: https://subhamviky.github.io/e2a-docs/
 site_description: The enterprise layer for agentic AI - it complements managed solutions with transactional rules, approval and evidence
 repo_url: https://github.com/subhamviky/e2a-docs
 repo_name: e2a-docs
+edit_uri: edit/main/docs/
 copyright: Independent and evolving. Feedback is welcome. No affiliation with or endorsement by any named provider is implied.
 theme:
   name: material
@@ -15,7 +16,7 @@ theme:
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle: {icon: lucide/sun, name: Light mode}
-  features: [navigation.tabs, navigation.sections, navigation.footer, navigation.top, content.code.copy, toc.follow, search.highlight]
+  features: [navigation.tabs, navigation.sections, navigation.footer, navigation.top, content.code.copy, content.action.edit, toc.follow, search.highlight]
 nav:
   - Get started:
       - Home: index.md
@@ -25,9 +26,6 @@ nav:
       - How the parts fit: architecture.md
       - One exception, end to end: settlement.md
       - All examples: examples.md
-      - Versions: versions.md
-      - Evidence: evidence.md
-      - "Report: Google Cloud": live-google-cloud.md
   - E2A Core:
       - Overview: core/index.md
       - Concepts: core/concepts.md
@@ -64,6 +62,9 @@ nav:
       - E2A AI-DLC API: build/aidlc-reference.md
       - P0 and G2C API: build/extend-reference.md
       - E2A for Java API: java-reference.md
+      - Versions: versions.md
+      - Evidence: evidence.md
+      - "Report: Google Cloud": live-google-cloud.md
 plugins: [search]
 markdown_extensions:
   - tables
