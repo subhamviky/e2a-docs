@@ -41,7 +41,7 @@ The tests run on GitHub's Linux machines. The numbers are the tests of each tag,
 
 A live run counts for the version that ran. After an update, the CI runs are the evidence until the live run is repeated.
 
-The five other provider profiles have offline evidence only. [Compare them](providers/index.md#how-far-each-one-is-tested)
+The nine other provider profiles have offline evidence only. [Compare them](providers/index.md#how-far-each-one-is-tested)
 
 ## Check it yourself
 

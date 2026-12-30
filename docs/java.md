@@ -156,7 +156,7 @@ The same happens when a process dies: after five minutes, its key needs recovery
 | Continue after an approval | Run the request again with the same key and the `Approval`. There is no `resume()` yet, so put the approval before the first posting. |
 | Posting steps | Mark them with `materialStep()`. A posting in another step is refused. |
 | Adaptive agents, search and cloud adapters | Python only |
-| Connect a model | Implement `LlmService`, or use the [adapters for five profiles](python-java.md#models-in-java) |
+| Connect a model | Implement `LlmService`, or use the [adapters for seven profiles](python-java.md#models-in-java) |
 | Entry points | `final`, so the compiler protects the order of the checks |
 
 [Python and Java](python-java.md) compares the two in full.
