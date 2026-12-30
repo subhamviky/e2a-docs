@@ -104,6 +104,7 @@ def page():
     found = groups()
     shown = sum(role != 'internal' for _, rows in found for _, role, _ in rows)
     out = ['# E2A Core API', '',
+           '<p class="e2a-jump"><a href="#entry-points">Entry points</a> <a href="#every-name-by-topic">By topic</a> <a href="#left-out-on-purpose">Left out</a></p>', '',
            f"All {shown} public names of E2A Core {PIN['version']}. Import each one from `e2a`: `from e2a import BaseAgent`.", '',
            '| Mark | Meaning |', '|---|---|', '| **Call this** | A function or object you use as it is |',
            '| **Implement this** | A class you subclass; write the hooks, and leave the public methods alone |',
