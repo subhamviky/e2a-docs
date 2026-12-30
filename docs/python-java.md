@@ -50,14 +50,14 @@ Do not share one key store between the two languages. The tables and the fingerp
 
 ## Models in Java
 
-`e2a-managed-llm` connects Java to a text model with the provider's official package. It is version 0.2.0, in the [providers repository](https://github.com/subhamviky/e2a-managed-providers/tree/java-v0.2.0/java). Its 18 tests run offline, with the providers' real packages. Four of them run it inside a workflow that posts.
+`e2a-managed-llm` connects Java to a text model with the provider's official package. It is version 0.3.0, in the [providers repository](https://github.com/subhamviky/e2a-managed-providers/tree/java-v0.3.0/java). Its 19 tests run offline, with the providers' real packages. Four of them run it inside a workflow that posts.
 
 | | |
 |---|---|
-| **Profiles** | `anthropic_bedrock`, `anthropic_claude_platform_aws`, `openai_azure`, `google_vertex` and `meta_llama_aws` (called `ogx_aws` in Python) |
-| **Not there** | `gemini_api`, search, guardrails and managed agents |
+| **Profiles** | `anthropic_bedrock`, `anthropic_claude_platform_aws`, `openai_azure`, `google_vertex`, `grok_api`, `grok_azure` and `meta_llama_aws` (called `ogx_aws` in Python) |
+| **Not there** | `gemini_api`, `grok_bedrock`, `grok_vertex`, search, guardrails and managed agents |
 | **Version** | Built and tested with `e2a-core` 1.23.0 |
-| **Install** | Install [E2A for Java](java.md#install) first. Then clone the tag `java-v0.2.0` and run `mvn -f java/pom.xml install -DskipTests` there. |
+| **Install** | Install [E2A for Java](java.md#install) first. Then clone the tag `java-v0.3.0` and run `mvn -f java/pom.xml install -DskipTests` there. |
 
 You can also implement `LlmService` yourself: it is one method.
 

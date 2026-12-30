@@ -25,7 +25,7 @@ Every example with "Yes" runs on your machine without an account. Each build of 
 
 | You want to | Example | Runs offline |
 |---|---|---|
-| Use one of six providers | [Quickstart tabs](core/quickstart.md#use-a-real-provider) | Checked with a prepared answer; a real call needs an account |
+| Use one of ten profiles | [Quickstart tabs](core/quickstart.md#use-a-real-provider) | Checked with a prepared answer; a real call needs an account |
 | Switch the provider | [Providers](providers/index.md#switch-the-provider) | Yes, with prepared answers |
 | Let a managed agent runtime investigate | [Three ways to combine](why.md#3-a-managed-agent-or-a-langchain-agent-inside-e2a) | No; it needs an account |
 | Connect your own model or store | [Your own service](providers/own.md) | Yes |

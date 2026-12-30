@@ -20,7 +20,7 @@
         ['From a contract or base class', { r: 'G2C', why: 'It generates classes and checks them.', u: 'build/guides/#create-only-the-classes' }],
         ['From a design', { r: 'A2C', why: 'It turns the design into code, infrastructure and CI.', u: 'build/' }],
         ['I want the whole pipeline', { r: 'E2A AI-DLC', why: 'It runs P0, G2C and A2C as one request.', u: 'build/#quickstart' }]] }],
-      ['Connect a provider', { r: 'Managed providers', why: 'Six profiles for models and cloud services.', u: 'providers/' }]]
+      ['Connect a provider', { r: 'Managed providers', why: 'Ten profiles for models and cloud services.', u: 'providers/' }]]
   };
   function chooser(box) {
     var path = [];

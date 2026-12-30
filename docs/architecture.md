@@ -15,7 +15,7 @@ A solid arrow means "uses". The dashed arrow means "writes": the build tools cre
 | [E2A Core](core/index.md) | Agents, workflows, approval, tools and evidence | Everything else builds on it |
 | [E2A CQRS](cqrs/index.md) | Commands and reads in which no model decides | Your own code decides how a repeat and a conflict are handled |
 | [Orchestration](orchestration.md) | A model chooses what to read | Your code chooses the reads |
-| [Managed providers](providers/index.md) | Six profiles for models and platforms | [You write the class](providers/own.md) for your provider |
+| [Managed providers](providers/index.md) | Ten profiles for models and platforms | [You write the class](providers/own.md) for your provider |
 | Adapters | Stores, messages, secrets and identity on three clouds | Only the in-memory stores, for tests |
 | [A2C, G2C, P0](build/index.md) | Create a service and check its changes | You write the structure yourself |
 | AI-DLC | Runs G2C, P0 and A2C as one build | You call them one by one |

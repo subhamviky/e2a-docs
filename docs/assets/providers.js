@@ -389,5 +389,265 @@ window.E2A_PROVIDERS = [
   ],
   "binding": "e2a_managed.providers.ogx.llm_service:OGXLLMService",
   "live": false
+ },
+ {
+  "name": "grok_api",
+  "button": "Grok API",
+  "modelId": "grok-4.7",
+  "services": [
+   [
+    "Model",
+    "Grok API"
+   ],
+   [
+    "Embeddings",
+    "Gemini embeddings on Google Cloud"
+   ],
+   [
+    "Search index",
+    ""
+   ],
+   [
+    "Reranking",
+    ""
+   ],
+   [
+    "Guardrails",
+    ""
+   ],
+   [
+    "Prompt store",
+    ""
+   ],
+   [
+    "MCP gateway",
+    ""
+   ],
+   [
+    "Managed agent runtime",
+    "Grok agent on the Responses API"
+   ],
+   [
+    "Request claims",
+    "Firestore"
+   ],
+   [
+    "Paused workflows",
+    "Firestore"
+   ],
+   [
+    "Business rows",
+    "Firestore"
+   ],
+   [
+    "Messages",
+    "Pub/Sub"
+   ],
+   [
+    "Secrets",
+    "Google Secret Manager"
+   ],
+   [
+    "Telemetry",
+    "Cloud Trace and Cloud Logging"
+   ]
+  ],
+  "binding": "e2a_managed.providers.spacexsi_grok.llm_service:GrokAPILLMService",
+  "live": false
+ },
+ {
+  "name": "grok_azure",
+  "button": "Grok on Azure",
+  "modelId": "grok-4.7",
+  "services": [
+   [
+    "Model",
+    "Grok in Microsoft Foundry"
+   ],
+   [
+    "Embeddings",
+    "Azure OpenAI embeddings"
+   ],
+   [
+    "Search index",
+    "Azure AI Search"
+   ],
+   [
+    "Reranking",
+    "Azure AI Search semantic ranker"
+   ],
+   [
+    "Guardrails",
+    "Azure AI Content Safety"
+   ],
+   [
+    "Prompt store",
+    ""
+   ],
+   [
+    "MCP gateway",
+    "Azure API Management"
+   ],
+   [
+    "Managed agent runtime",
+    "Grok agent on the Responses API"
+   ],
+   [
+    "Request claims",
+    "Cosmos DB"
+   ],
+   [
+    "Paused workflows",
+    "Cosmos DB"
+   ],
+   [
+    "Business rows",
+    "Cosmos DB"
+   ],
+   [
+    "Messages",
+    "Service Bus"
+   ],
+   [
+    "Secrets",
+    "Azure Key Vault"
+   ],
+   [
+    "Telemetry",
+    "Application Insights"
+   ]
+  ],
+  "binding": "e2a_managed.providers.spacexsi_grok.llm_service:FoundryGrokLLMService",
+  "live": false
+ },
+ {
+  "name": "grok_bedrock",
+  "button": "Grok on Bedrock",
+  "modelId": "us.xai.grok-4.7",
+  "services": [
+   [
+    "Model",
+    "Grok on Amazon Bedrock"
+   ],
+   [
+    "Embeddings",
+    "Titan embeddings on Bedrock"
+   ],
+   [
+    "Search index",
+    "Amazon S3 Vectors"
+   ],
+   [
+    "Reranking",
+    "Bedrock Rerank"
+   ],
+   [
+    "Guardrails",
+    "Bedrock Guardrails"
+   ],
+   [
+    "Prompt store",
+    "Bedrock Prompt Management"
+   ],
+   [
+    "MCP gateway",
+    "AgentCore Gateway"
+   ],
+   [
+    "Managed agent runtime",
+    "AgentCore Runtime"
+   ],
+   [
+    "Request claims",
+    "DynamoDB"
+   ],
+   [
+    "Paused workflows",
+    "DynamoDB"
+   ],
+   [
+    "Business rows",
+    "DynamoDB"
+   ],
+   [
+    "Messages",
+    "SQS and SNS"
+   ],
+   [
+    "Secrets",
+    "AWS Secrets Manager"
+   ],
+   [
+    "Telemetry",
+    "CloudWatch and X-Ray"
+   ]
+  ],
+  "binding": "e2a_managed.providers.spacexsi_grok.llm_service:BedrockGrokLLMService",
+  "live": false
+ },
+ {
+  "name": "grok_vertex",
+  "button": "Grok on Google Cloud",
+  "modelId": "xai/grok-4.7",
+  "services": [
+   [
+    "Model",
+    "Grok on Google Cloud"
+   ],
+   [
+    "Embeddings",
+    "Gemini embeddings on Google Cloud"
+   ],
+   [
+    "Search index",
+    "Vertex AI Vector Search"
+   ],
+   [
+    "Reranking",
+    "Vertex AI Ranking API"
+   ],
+   [
+    "Guardrails",
+    "Model Armor"
+   ],
+   [
+    "Prompt store",
+    ""
+   ],
+   [
+    "MCP gateway",
+    "MCP servers on Cloud Run behind IAP"
+   ],
+   [
+    "Managed agent runtime",
+    "Vertex AI Agent Engine"
+   ],
+   [
+    "Request claims",
+    "Firestore"
+   ],
+   [
+    "Paused workflows",
+    "Firestore"
+   ],
+   [
+    "Business rows",
+    "Firestore"
+   ],
+   [
+    "Messages",
+    "Pub/Sub"
+   ],
+   [
+    "Secrets",
+    "Google Secret Manager"
+   ],
+   [
+    "Telemetry",
+    "Cloud Trace and Cloud Logging"
+   ]
+  ],
+  "binding": "e2a_managed.providers.spacexsi_grok.llm_service:VertexGrokLLMService",
+  "live": false
  }
 ];

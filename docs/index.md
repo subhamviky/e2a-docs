@@ -41,7 +41,7 @@ ACCEPTED - Billed 20 more than agreed.
 
 Change the prepared response to "Billed 25 more." and run it again: `evaluate` rejects it, and the caller gets a safe text instead.
 
-**With a real model, the agent stays the same.** Choose [Gemini](providers/gemini_api.md), [OpenAI on Azure](providers/openai_azure.md), [Claude on AWS](providers/anthropic_bedrock.md) or [another provider](providers/index.md), or follow the [quickstart](core/quickstart.md).
+**With a real model, the agent stays the same.** Choose [Gemini](providers/gemini_api.md), [OpenAI on Azure](providers/openai_azure.md), [Claude on AWS](providers/anthropic_bedrock.md), [Grok](providers/grok_api.md) or [another provider](providers/index.md), or follow the [quickstart](core/quickstart.md).
 
 ## What E2A adds
 
@@ -64,7 +64,7 @@ No answer reaches the caller without your check. [Try it](core/quickstart.md)
 <div class="e2a-card" markdown>
 **Provider freedom**
 
-Six tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md)
+Ten tested profiles connect models, search, guardrails and stores. [Compare them](providers/index.md)
 </div>
 </div>
 

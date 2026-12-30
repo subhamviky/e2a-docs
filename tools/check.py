@@ -33,12 +33,12 @@ def connections():
     """With only the settings a provider page names, the model, the platform's config and verify() must build."""
     import os
     sys.path.insert(0, str(ROOT / 'tools'))
-    from providers import PROFILES, VALUE
+    from providers import PROFILES, value
     code = ("import sys\nfrom e2a import bindings_from_profile\np = bindings_from_profile(sys.argv[1])\np.llm_service\n"
             "for step in ('config', 'verify'):\n    try: getattr(p, step)()\n    except Exception as e: print(step, type(e).__name__, e)")
     for row in PROFILES:
-        env = {k: v for k, v in os.environ.items() if not k.startswith(('AWS_', 'AZURE_', 'GOOGLE_', 'LLM_', 'E2A_'))}
-        env.update({v: VALUE[v].strip('"') for v in row[7]})
+        env = {k: v for k, v in os.environ.items() if not k.startswith(('AWS_', 'AZURE_', 'GOOGLE_', 'LLM_', 'E2A_', 'GROK_', 'XAI_'))}
+        env.update({v: value(row[0], v).strip('"') for v in row[7]})
         done = subprocess.run([sys.executable, '-I', '-c', code, row[0]], capture_output=True, text=True, env=env, timeout=120)
         if done.returncode or done.stdout.strip():
             problems.append(f'{row[0]}: {done.stdout.strip()}{done.stderr[-500:]}')
