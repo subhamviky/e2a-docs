@@ -6,13 +6,33 @@ Everything runs on your machine, with no key and no cloud account.
 
 ## The story
 
-| Step | Who does it | What protects the business |
-|---|---|---|
-| 1. Explain the difference | The agent, with a model | Your check compares the answer with the facts |
-| 2. Ask for approval | The workflow | The process pauses; the requester cannot approve |
-| 3. Approve | A second person | The decision is recorded, and the approved facts are kept |
-| 4. Post the correction | The invoice service, with no model | The write is refused if the invoice has changed since |
-| 5. Repeat the request | Anyone, by mistake | The first result is returned; nothing is posted again |
+<div class="e2a-cards" markdown>
+<div class="e2a-card" markdown>
+**1. Explain the difference** — the agent, with a model
+
+Your check compares the answer with the facts.
+</div>
+<div class="e2a-card" markdown>
+**2. Ask for approval** — the workflow
+
+The process pauses; the requester cannot approve.
+</div>
+<div class="e2a-card" markdown>
+**3. Approve** — a second person
+
+The decision is recorded, and the approved facts are kept.
+</div>
+<div class="e2a-card" markdown>
+**4. Post the correction** — the invoice service, with no model
+
+The write is refused if the invoice has changed since.
+</div>
+<div class="e2a-card" markdown>
+**5. Repeat the request** — anyone, by mistake
+
+The first result is returned; nothing is posted again.
+</div>
+</div>
 
 The model works only in step 1. It explains; it does not decide the amount and it cannot post.
 

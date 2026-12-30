@@ -2,15 +2,43 @@
 
 You choose a provider by choosing a profile. The application code stays the same.
 
-| Provider | Models by | Profile |
-|---|---|---|
-| [Gemini API](gemini_api.md) | Google | `gemini_api` |
-| [Gemini on Google Cloud](google_vertex.md) | Google | `google_vertex` |
-| [OpenAI on Azure](openai_azure.md) | OpenAI | `openai_azure` |
-| [Claude on Bedrock](anthropic_bedrock.md) | Anthropic | `anthropic_bedrock` |
-| [Claude Platform on AWS](anthropic_claude_platform_aws.md) | Anthropic | `anthropic_claude_platform_aws` |
-| [Llama on OGX](ogx_aws.md) | Meta | `ogx_aws` |
-| [Your own service](own.md) | Anyone | Your class or profile |
+<div class="e2a-cards" markdown>
+<div class="e2a-card" markdown>
+**[Gemini API](gemini_api.md)** — Google
+
+Profile `gemini_api`
+</div>
+<div class="e2a-card" markdown>
+**[Gemini on Google Cloud](google_vertex.md)** — Google
+
+Profile `google_vertex`
+</div>
+<div class="e2a-card" markdown>
+**[OpenAI on Azure](openai_azure.md)** — OpenAI
+
+Profile `openai_azure`
+</div>
+<div class="e2a-card" markdown>
+**[Claude on Bedrock](anthropic_bedrock.md)** — Anthropic
+
+Profile `anthropic_bedrock`
+</div>
+<div class="e2a-card" markdown>
+**[Claude Platform on AWS](anthropic_claude_platform_aws.md)** — Anthropic
+
+Profile `anthropic_claude_platform_aws`
+</div>
+<div class="e2a-card" markdown>
+**[Llama on OGX](ogx_aws.md)** — Meta
+
+Profile `ogx_aws`
+</div>
+<div class="e2a-card" markdown>
+**[Your own service](own.md)** — anyone
+
+Your class or profile
+</div>
+</div>
 
 Each page has the install line, the settings, the code and the services it connects. You can use only the model, the whole platform, or its managed agent: [three ways to combine](../why.md#three-ways-to-combine).
 

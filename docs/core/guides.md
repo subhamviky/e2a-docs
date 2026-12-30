@@ -1,5 +1,7 @@
 # How-to guides
 
+<p class="e2a-jump"><a href="#read-data-through-a-tool">Read tool</a> <a href="#change-data-with-an-approval">Approval</a> <a href="#keep-a-conversation">Conversation</a> <a href="#write-your-own-agent">Own agent</a> <a href="#answer-from-your-documents">Documents</a> <a href="#use-a-real-provider">Provider</a> <a href="#test-an-agent">Test</a></p>
+
 The samples run offline. Each guide stands on its own.
 
 ## Read data through a tool
