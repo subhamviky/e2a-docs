@@ -31,7 +31,7 @@ Versions: Python 1.28.0 and Java 1.28.0, from the same tag.
 | **Outbox, broker and dead letters** | | | Python only. In Java, a hook lets you save the event in your own transaction |
 | **Search** (RAG) | | | Python only |
 | **Provider profiles** with 20 connections | | | Python only |
-| **Model connection** | Same: the provider's official package behind one interface | Alike | [Text models for five profiles](#models-in-java), as a separate module |
+| **Model connection** | Same: the provider's official package behind one interface | Alike | [Text models for seven profiles](#models-in-java), as a separate module |
 | **Cloud adapters** for stores, brokers and secrets | | | Python only; Java uses JPA |
 | **Adaptive agents** | | | Python only |
 | **Conversations**: a turn that runs once, and a history window | | | Python only |
