@@ -2,7 +2,7 @@
 
 Each statement on this site about quality rests on something you can open. This page lists it: which version, which run, how many tests, where they ran, and what they prove.
 
-**Last checked: 29 December 2026.** For what is still open, see [evidence and limits](core/limits.md).
+**Last checked: 31 December 2026.** For what is still open, see [evidence and limits](core/limits.md).
 
 ## Five levels
 
@@ -20,16 +20,16 @@ A test proves only what it runs against.
 
 | Part and tag | Level | Tests | Where they ran | Run |
 |---|---|---|---|---|
-| Core and CQRS [`v1.28.0`](https://github.com/subhamviky/e2a-framework/tree/v1.28.0) | Unit, contract | 1,007 on each version, with races between threads | Python 3.11 and 3.12 | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
-| Adapters 1.17.0 (Core `v1.28.0`) | Contract, emulator | 197 | DynamoDB, Firestore, Cosmos DB, Pub/Sub and Service Bus on emulators; other AWS services on a simulation | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
-| E2A for Java 1.28.0 (Core `v1.28.0`) | Unit | 86 | Java 21 | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
-| Orchestration [`v0.6.1`](https://github.com/subhamviky/e2a-orchestration/tree/v0.6.1) | Unit, with prepared model steps | 63 | Python 3.12 | [CI](https://github.com/subhamviky/e2a-orchestration/actions) |
-| Managed providers [`v0.8.0`](https://github.com/subhamviky/e2a-managed-providers/tree/v0.8.0) | Contract, emulator, offline SDK | 1,199 | Python 3.12; ten profiles | [CI](https://github.com/subhamviky/e2a-managed-providers/actions/runs/52758204160) |
-| Model adapters for Java 0.3.0 ([`java-v0.3.0`](https://github.com/subhamviky/e2a-managed-providers/tree/java-v0.3.0/java)) | Offline SDK | 19 | Java 21, with E2A for Java 1.23.0; three providers' packages | [CI](https://github.com/subhamviky/e2a-managed-providers/actions/runs/52758204160) |
-| A2C [`v1.21.0`](https://github.com/subhamviky/a2c-framework/tree/v1.21.0) | Unit, and complete builds | 34 check programs; two services are packed in containers and started; Terraform is tested for three clouds without creating anything | Python 3.12 and Java 21 | [CI](https://github.com/subhamviky/a2c-framework/actions/workflows/ci.yml) |
+| Core and CQRS [`v1.29.0`](https://github.com/subhamviky/e2a-framework/tree/v1.29.0) | Unit, contract | 1,014 on each version, with races between threads | Python 3.11 and 3.12 | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
+| Adapters 1.17.0 (Core `v1.29.0`) | Contract, emulator | 197 | DynamoDB, Firestore, Cosmos DB, Pub/Sub and Service Bus on emulators; other AWS services on a simulation | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
+| E2A for Java 1.29.0 (Core `v1.29.0`) | Unit | 86 | Java 21 | [CI](https://github.com/subhamviky/e2a-framework/actions/workflows/ci.yml) |
+| Orchestration [`v0.6.2`](https://github.com/subhamviky/e2a-orchestration/tree/v0.6.2) | Unit, with prepared model steps | 63 | Python 3.12 | [CI](https://github.com/subhamviky/e2a-orchestration/actions) |
+| Managed providers [`v0.8.1`](https://github.com/subhamviky/e2a-managed-providers/tree/v0.8.1) | Contract, emulator, offline SDK | 1,278 | Python 3.12; ten profiles | [CI](https://github.com/subhamviky/e2a-managed-providers/actions/runs/52967933379) |
+| Model adapters for Java 0.3.0 ([`java-v0.3.0`](https://github.com/subhamviky/e2a-managed-providers/tree/java-v0.3.0/java)) | Offline SDK | 19 | Java 21, with E2A for Java 1.23.0; three providers' packages | [CI](https://github.com/subhamviky/e2a-managed-providers/actions/runs/52967933379) |
+| A2C [`v1.24.0`](https://github.com/subhamviky/a2c-framework/tree/v1.24.0) | Unit, and complete builds | 38 check programs; two services are packed in containers and started; Terraform is tested for three clouds without creating anything | Python 3.12 and Java 21 | [CI](https://github.com/subhamviky/a2c-framework/actions/workflows/ci.yml) |
 | This site | Every sample runs, and its output is compared | 36 samples, in Python and Java | Python 3.12 and Java 21 | [CI](https://github.com/subhamviky/e2a-docs/actions/workflows/docs.yml) |
 
-The tests run on GitHub's Linux machines. The numbers are the tests of each tag, counted on 30 December 2026. Where a link opens a list, look for the commit of the tag. The Java model adapters are tested in the same run as the managed providers.
+The tests run on GitHub's Linux machines. The numbers are the tests of each tag, counted on 31 December 2026. Where a link opens a list, look for the commit of the tag. The Java model adapters are tested in the same run as the managed providers.
 
 ## Live runs
 
@@ -46,7 +46,7 @@ The nine other provider profiles have offline evidence only. [Compare them](prov
 ## Check it yourself
 
 ```bash
-git clone --branch v1.28.0 https://github.com/subhamviky/e2a-framework.git
+git clone --branch v1.29.0 https://github.com/subhamviky/e2a-framework.git
 cd e2a-framework && pip install ".[test]" && python -m pytest -q tests
 ```
 

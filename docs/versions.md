@@ -5,17 +5,28 @@ These versions belong together, and this site is tested with them. pip refuses m
 <!-- table:begin (tools/versions.py writes this part) -->
 | Package | Version | Python | Needs exactly | Reference |
 |---|---|---|---|---|
-| `e2a-framework` | 1.28.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
-| `e2a-adapters` | 1.17.0 (tag `v1.28.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
-| `e2a-orchestration` | 0.6.1 | 3.12+ | e2a-framework 1.28.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.8.0 | 3.12+ | e2a-framework 1.28.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
-| `a2c-framework` | 1.21.0 | 3.11+ | e2a-framework 1.28.0 | [Requests and commands](build/requests.md) |
-| `e2a-java` | 1.28.0 | Java 21 |  | [E2A for Java](java.md) |
+| `e2a-framework` | 1.29.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.17.0 (tag `v1.29.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.6.2 | 3.12+ | e2a-framework 1.29.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.8.1 | 3.12+ | e2a-framework 1.29.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.24.0 | 3.11+ | e2a-framework 1.29.0 | [Requests and commands](build/requests.md) |
+| `e2a-java` | 1.29.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
-The packages are installed from Git tags, with the install line on each page. Managed providers v0.8.0 replaces v0.7.0 in this set and adds the four Grok profiles; the other packages stay the same. The set before this one was Core v1.27.0 with adapters 1.17.0, orchestration v0.6.0, managed providers v0.6.1, A2C v1.20.1 and E2A for Java 1.24.0. Before that, it was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0.
+The packages are installed from Git tags, with the install line on each page. Core v1.29.0 renames one hook parameter, and A2C v1.24.0 generates new projects in a written coding convention. The set before this one was Core v1.28.0 with adapters 1.17.0, orchestration v0.6.1, managed providers v0.8.0, A2C v1.21.0 and E2A for Java 1.28.0. Before that, it was Core v1.27.0 with adapters 1.17.0, orchestration v0.6.0, managed providers v0.6.1, A2C v1.20.1 and E2A for Java 1.24.0. Before that, it was Core v1.25.0 with adapters 1.16.0, orchestration v0.5.4, managed providers v0.6.0 and A2C v1.20.0.
 
 **One Python version for all: 3.12.** Core alone runs on 3.11, but orchestration and the managed providers need 3.12. [Which version you need](python-java.md#which-python-version-you-need)
+
+## Moving to Core v1.29.0
+
+| If you use | Do this |
+|---|---|
+| A hook of an agent with a parameter `messages` (`_prepare`, `_apply_policy`, `_evaluate_output`, `_fallback`, `_act`, `_confirm`, `_handle_error`), or `_handle_error` of a workflow | Rename it to `agent_log`. The old name still works until the next minor release, with a `DeprecationWarning`. The prompt that `_build_messages` returns keeps its name, and so do governance stages. |
+| `aidlc-build`, `aidlc-g2c` or `aidlc-p0` for a **new** Python or Java project | It is generated in a coding convention now (`e2a-default`, `warn`). Set `profile = "none"` in `coding_convention` to get the files of before. Existing projects keep what they have. |
+| `aidlc-verify.yml` | Set `uses` and `a2c_ref` to `v1.24.0`. |
+| `enforcement = "warn"` with a model | A2C asks the model again about findings, within the retry limit it already had, so a run can use more calls. |
+
+New: a [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) for the code of the family, and [the convention of a project](build/index.md#the-coding-convention).
 
 ## Moving to Core v1.28.0
 

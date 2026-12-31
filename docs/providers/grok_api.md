@@ -16,7 +16,7 @@ Providers retire models, so check the model id before you deploy.
 ## Install
 
 ```bash
-pip install "e2a-managed-providers[grok-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+pip install "e2a-managed-providers[grok-api] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.1"
 export XAI_API_KEY="your key"
 ```
 
@@ -80,4 +80,4 @@ E2A refuses to give such a runtime a tool that changes data. Tools that you conf
 
 - **Not in this profile:** hybrid search, reranking, managed guardrails, prompt store, MCP gateway, managed vector search.
 - **Before you switch to it:** read [what does not carry over](index.md#what-does-not-carry-over).
-- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.8.0/docs/design/grok/GROK_API_DESIGN.md).
+- **Design and limits in depth:** [design document](https://github.com/subhamviky/e2a-managed-providers/blob/v0.8.1/docs/design/grok/GROK_API_DESIGN.md).
