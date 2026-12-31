@@ -10,7 +10,7 @@ The same rule does not mean the same code. This page compares three things:
 | **API** | Are the names and the steps alike, so that you can read one and write the other? |
 | **In Java** | What is there today? |
 
-Versions: Python 1.28.0 and Java 1.28.0, from the same tag.
+Versions: Python 1.29.0 and Java 1.29.0, from the same tag.
 
 ## Compare
 

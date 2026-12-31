@@ -4,7 +4,7 @@
 <p class="e2a-hero-promise"><strong>The enterprise layer for agentic AI.</strong> One posting per request, evidence instead of the model's word, a second person's approval, and the same rules on every provider.</p>
 <p class="e2a-hero-sub">Keep your model provider, managed agent platform and agent framework. E2A sits above them and looks after the business transaction.</p>
 <p class="e2a-cta"><a class="e2a-btn go" href="core/quickstart/">Quickstart — run it without a key</a> <a class="e2a-btn" href="settlement/">One exception, end to end</a></p>
-<p class="e2a-badges"><span class="e2a-badge">v1.28.0</span> <span class="e2a-badge">6 tested provider profiles</span> <span class="e2a-badge">Evidence &amp; limits published</span></p>
+<p class="e2a-badges"><span class="e2a-badge">v1.29.0</span> <span class="e2a-badge">6 tested provider profiles</span> <span class="e2a-badge">Evidence &amp; limits published</span></p>
 </div>
 
 <div id="e2a-chooser" data-widget="chooser"></div>
@@ -14,7 +14,7 @@
 Your code reads the facts, the model explains them, and your check decides whether the answer is used. This runs on your machine, without a key:
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.28.0"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.29.0"
 ```
 
 <!-- run -->

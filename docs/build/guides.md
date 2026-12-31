@@ -88,8 +88,10 @@ print(sorted(p.name for p in root.iterdir() if not p.name.startswith('.')))
 <!-- output -->
 ```text
 scaffolded
-['Dockerfile', 'LICENSE', 'Makefile', 'README.md', 'docker-compose.yml', 'pyproject.toml', 'src', 'tests']
+['Dockerfile', 'LICENSE', 'Makefile', 'README.md', 'coding_convention.toml', 'docker-compose.yml', 'docs', 'pyproject.toml', 'specs', 'src', 'tests', 'tools']
 ```
+
+`coding_convention.toml`, `specs` and `tools` come from [the coding convention](index.md#the-coding-convention). `'coding_convention': {'profile': 'none'}` in the request leaves them out.
 
 ## Create only the classes
 
@@ -120,7 +122,7 @@ Add two fields to `a2c_sdlc` in the request:
 
 ```json
 {"provider_profile": "anthropic_bedrock",
-  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"}
+  "provider_requirement": "e2a-managed-providers[anthropic-aws] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.1"}
 ```
 
 The generated tests keep using the offline model, so they need no account.

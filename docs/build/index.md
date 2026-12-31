@@ -26,7 +26,7 @@ They complement your coding assistant. An assistant such as Claude Code, Codex o
 
 ```bash
 pipx install "poetry>=2.0,<3"
-pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.21.0"
+pip install "a2c-framework @ git+https://github.com/subhamviky/a2c-framework.git@v1.24.0"
 ```
 
 It needs Python 3.12 and `poetry`. No account is needed: `aidlc-build` works from templates, so it is offline and gives the same result each time.
@@ -81,6 +81,18 @@ The first command prints nothing when the request is fine. The second needs abou
 | `infra`, `.github/workflows`, `Dockerfile` | Terraform, CI and the container |
 | `AGENTS.md`, `CLAUDE.md` | The rules for a coding assistant that works on this service |
 | `docs/aidlc/build-report.json` | What was checked in this build, and what was left to your CI |
+
+## The coding convention
+
+A new Python or Java project is generated in a written convention: request data goes through parameters as a typed state and not through `self`, a method returns one result, and names show the role of a value. The [coding standard](https://github.com/subhamviky/e2a-framework/blob/main/docs/coding-standard.md) says the rules. The project states its choice in `coding_convention.toml`:
+
+```toml
+profile = "e2a-default"     # or "prefix-style", "custom" or "none"
+max_parameters = 5
+enforcement = "warn"        # or "block", from block_from on
+```
+
+With `warn`, `aidlc-verify` reports what a changed Python function misses and passes. With `block`, it fails the pull request. The gate checks Python only; Java names are checked in review.
 
 ## What you write
 

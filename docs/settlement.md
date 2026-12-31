@@ -39,8 +39,8 @@ The model works only in step 1. It explains; it does not decide the amount and i
 ## Install
 
 ```bash
-pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.28.0"
-pip install "e2a-managed-providers[all] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.0"
+pip install "e2a-framework @ git+https://github.com/subhamviky/e2a-framework.git@v1.29.0"
+pip install "e2a-managed-providers[all] @ git+https://github.com/subhamviky/e2a-managed-providers.git@v0.8.1"
 ```
 
 Copy the parts below into one file, in this order.
