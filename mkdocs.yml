@@ -41,6 +41,7 @@ nav:
       - Adaptive agents: orchestration.md
   - Build:
       - Overview and quickstart: build/index.md
+      - Coding standard and convention: build/coding-standard.md
       - Guides: build/guides.md
       - How a build works: build/lifecycle.md
   - Providers:
