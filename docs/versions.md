@@ -5,11 +5,11 @@ These versions belong together, and this site is tested with them. pip refuses m
 <!-- table:begin (tools/versions.py writes this part) -->
 | Package | Version | Python | Needs exactly | Reference |
 |---|---|---|---|---|
-| `e2a-framework` | 1.29.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
-| `e2a-adapters` | 1.17.0 (tag `v1.29.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
-| `e2a-orchestration` | 0.6.2 | 3.12+ | e2a-framework 1.29.0 | [Adaptive agents API](adaptive-reference.md) |
-| `e2a-managed-providers` | 0.8.1 | 3.12+ | e2a-framework 1.29.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
-| `a2c-framework` | 1.25.0 | 3.11+ | e2a-framework 1.29.0 | [Requests and commands](build/requests.md) |
+| `e2a-framework` | 1.30.0 | 3.11+ |  | [E2A Core API](core/reference.md), [E2A CQRS API](cqrs/reference.md), [E2A AI-DLC API](build/aidlc-reference.md) |
+| `e2a-adapters` | 1.17.0 (tag `v1.30.0` of Core) | 3.11+ |  | [Compare the profiles](providers/profiles.md) |
+| `e2a-orchestration` | 0.6.3 | 3.12+ | e2a-framework 1.30.0 | [Adaptive agents API](adaptive-reference.md) |
+| `e2a-managed-providers` | 0.8.2 | 3.12+ | e2a-framework 1.30.0, e2a-adapters 1.17.0 | [Compare the profiles](providers/profiles.md) |
+| `a2c-framework` | 1.25.1 | 3.11+ | e2a-framework 1.30.0 | [Requests and commands](build/requests.md) |
 | `e2a-java` | 1.29.0 | Java 21 |  | [E2A for Java](java.md) |
 <!-- table:end -->
 
