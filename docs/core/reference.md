@@ -2,7 +2,7 @@
 
 <p class="e2a-jump"><a href="#entry-points">Entry points</a> <a href="#every-name-by-topic">By topic</a> <a href="#left-out-on-purpose">Left out</a></p>
 
-All 183 public names of E2A Core v1.29.0. Import each one from `e2a`: `from e2a import BaseAgent`.
+All 183 public names of E2A Core v1.30.0. Import each one from `e2a`: `from e2a import BaseAgent`.
 
 | Mark | Meaning |
 |---|---|
@@ -34,7 +34,7 @@ create_governed_agent(
 
 Returns a `BaseAgent`. Raises `TypeError` or `ValueError` when the definition is incomplete.
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/governed_agent.py#L65)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/governed_agent.py#L65)
 
 ### BaseAgent
 
@@ -67,7 +67,7 @@ Returns the state. Look at `response`, `evaluation`, `outcome`, `refusal`, `erro
 | `_confirm` | Optional. Read back the physical result. |
 | `_handle_error` | Optional. React to an error; by default it is recorded. |
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agents.py#L51)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agents.py#L51)
 
 ### BaseWorkflow
 
@@ -93,7 +93,7 @@ Continues at the paused step. Raises `ResumeRefused` when the decision is not va
 | `_authorize_decision` | Optional. Who may approve. By default anyone except the requester. |
 | `_requires_idempotency_claim` | Optional. Return `False` for a request that changes nothing. |
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L153)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L153)
 
 ### BaseToolService
 
@@ -117,7 +117,7 @@ Returns a dict that always holds `physical_success`.
 | `_get_endpoint` | Required. Where to send the call. |
 | `_send_request` | Required for your own transport. Send it and return `physical_success`. |
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/tools.py#L41)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/tools.py#L41)
 
 ### ReadAccess
 
@@ -139,7 +139,7 @@ ReadAccess.resource(name)
 
 Returns an object the application registered under `config["resources"]`.
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L395)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L395)
 
 ### ModifyAccess
 
@@ -155,7 +155,7 @@ Returns the tool result with a typed `outcome`. Needs an idempotency key.
 ModifyAccess.acall(name, payload, idempotency_key=None)
 ```
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L424)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L424)
 
 ### bindings_from_profile
 
@@ -167,7 +167,7 @@ bindings_from_profile(profile=None, *, overrides=None, factories=None, verify=Fa
 
 Returns `Bindings`. Only registered packages can be named in a profile.
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L367)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L367)
 
 ### Bindings
 
@@ -191,7 +191,7 @@ Bindings.get(seam)
 
 Returns the object of one seam, built on first use.
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L246)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L246)
 
 ### resolve_config
 
@@ -203,7 +203,7 @@ resolve_config(key, config=None, kwargs=None, scope=None)
 
 Returns the first value found: call, config, environment variable, profile, default.
 
-[Source](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L327)
+[Source](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L327)
 
 ## Every name by topic
 
@@ -211,259 +211,259 @@ Returns the first value found: call, config, environment variable, profile, defa
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`create_governed_agent`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/governed_agent.py#L65) | Call this | One call for a read-only agent with a required answer check (experimental). |
-| [`BaseAgent`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agents.py#L51) | Implement this | One governed agent run. You write the hooks; `run()` owns the order and the controls. |
-| [`LLMOnlyAgent`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agents.py#L372) | Implement this | For text, audio, image or document input with no tool or retrieval. Uses its own set of hooks. |
-| [`PreparedResponse`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agents.py#L35) | Data | Returned from `_build_messages` when the answer already exists, so no model is called. |
-| [`TurnBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/adaptive.py#L15) | Call this | Caps the model calls, tool calls, tokens, cost and time of one adaptive turn. |
-| [`LocalAgentExecutor`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agent_invocation.py#L40) | Call this | Runs specialist agents in a bounded worker pool, with no waiting queue. |
-| [`LocalAgentDelegate`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agent_invocation.py#L140) | Call this | Lets one agent call one named specialist, with its own narrower settings. |
-| [`SpecialistModelBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/agent_invocation.py#L25) | Data | The token and price limits given to a delegated specialist. |
-| [`DelegatedRuntime`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/delegated.py#L63) | Implement this | Connects an agent runtime managed by a provider. Read-only tools only. |
+| [`create_governed_agent`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/governed_agent.py#L65) | Call this | One call for a read-only agent with a required answer check (experimental). |
+| [`BaseAgent`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agents.py#L51) | Implement this | One governed agent run. You write the hooks; `run()` owns the order and the controls. |
+| [`LLMOnlyAgent`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agents.py#L372) | Implement this | For text, audio, image or document input with no tool or retrieval. Uses its own set of hooks. |
+| [`PreparedResponse`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agents.py#L35) | Data | Returned from `_build_messages` when the answer already exists, so no model is called. |
+| [`TurnBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/adaptive.py#L15) | Call this | Caps the model calls, tool calls, tokens, cost and time of one adaptive turn. |
+| [`LocalAgentExecutor`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agent_invocation.py#L40) | Call this | Runs specialist agents in a bounded worker pool, with no waiting queue. |
+| [`LocalAgentDelegate`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agent_invocation.py#L140) | Call this | Lets one agent call one named specialist, with its own narrower settings. |
+| [`SpecialistModelBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/agent_invocation.py#L25) | Data | The token and price limits given to a delegated specialist. |
+| [`DelegatedRuntime`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/delegated.py#L63) | Implement this | Connects an agent runtime managed by a provider. Read-only tools only. |
 
 ### Workflows and approval
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseWorkflow`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L153) | Implement this | A business process: steps, one claim per request, pause and resume. |
-| [`Steps`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L95) | Call this | The ordered steps of a workflow. |
-| [`Step`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L46) | Call this | One agent run in a workflow. `material=True` marks the step that changes data. |
-| [`Route`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L62) | Call this | A step whose agent is chosen by a field of the state. |
-| [`operation_digest`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/provenance.py#L34) | Call this | A fingerprint of exactly what a person approved. |
-| [`verify_approval`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/provenance.py#L56) | Call this | Checks that the approved operation still matches the current facts. |
-| [`ArgumentSource`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/provenance.py#L22) | Data | Where an argument of a proposed action came from. |
-| [`SourceKind`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/provenance.py#L14) | Data | The kinds of source an argument can have. |
+| [`BaseWorkflow`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L153) | Implement this | A business process: steps, one claim per request, pause and resume. |
+| [`Steps`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L95) | Call this | The ordered steps of a workflow. |
+| [`Step`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L46) | Call this | One agent run in a workflow. `material=True` marks the step that changes data. |
+| [`Route`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L62) | Call this | A step whose agent is chosen by a field of the state. |
+| [`operation_digest`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/provenance.py#L34) | Call this | A fingerprint of exactly what a person approved. |
+| [`verify_approval`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/provenance.py#L56) | Call this | Checks that the approved operation still matches the current facts. |
+| [`ArgumentSource`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/provenance.py#L22) | Data | Where an argument of a proposed action came from. |
+| [`SourceKind`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/provenance.py#L14) | Data | The kinds of source an argument can have. |
 
 ### Request and access
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`RequestContext`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L129) | Data | Who is asking, for which tenant, with which key, deadline and settings. Read-only. |
-| [`ReadAccess`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L395) | Data | `io_read`: calls read-only tools and hands out named resources. |
-| [`ModifyAccess`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L424) | Data | `io_modify`: calls tools that change data, always with an idempotency key. |
-| [`MessageLog`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L179) | Data | The structured log of the run. Hooks add events to it. |
-| [`FailedKeys`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L213) | Data | The items that failed, so a batch can continue without them. |
-| [`Deadline`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L122) | Data | The time left for the whole request, shared by every step. |
+| [`RequestContext`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L129) | Data | Who is asking, for which tenant, with which key, deadline and settings. Read-only. |
+| [`ReadAccess`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L395) | Data | `io_read`: calls read-only tools and hands out named resources. |
+| [`ModifyAccess`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L424) | Data | `io_modify`: calls tools that change data, always with an idempotency key. |
+| [`MessageLog`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L179) | Data | The structured log of the run. Hooks add events to it. |
+| [`FailedKeys`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L213) | Data | The items that failed, so a batch can continue without them. |
+| [`Deadline`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L122) | Data | The time left for the whole request, shared by every step. |
 
 ### Tools
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/tools.py#L41) | Implement this | A client for one tool or service, with timeout, retry and a typed result. |
-| [`RestToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/tools.py#L170) | Implement this | The REST version of `BaseToolService`. |
-| [`MCPToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/tools.py#L187) | Implement this | The Model Context Protocol version, over HTTP. |
-| [`BaseMCPServer`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/tools.py#L224) | Implement this | Publishes your tool services as an MCP server. |
-| [`gateway_user`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L56) | Call this | Runs a workflow with the signed-in user's token, for the gateway tools that ask for it. |
-| [`CapabilityRegistry`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L236) | Call this | Lists business capabilities and the implementations allowed to serve them. |
-| [`CapabilitySpec`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L172) | Data | One business capability: its version, input, output and risk. |
-| [`ImplementationBinding`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L120) | Data | One implementation of a capability, and which versions it serves. |
-| [`CapabilityRequest`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L216) | Data | A request for a capability by business name, not by tool name. |
-| [`CapabilityReadTool`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L274) | Call this | Exposes a read-only capability as an ordinary tool. |
-| [`IntentRouter`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/routing.py#L64) | Call this | Suggests which capability fits a request. It never runs anything itself. |
-| [`CapabilityRoute`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/routing.py#L44) | Data | Connects an intent to one capability and version. |
-| [`RouteBinding`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/routing.py#L32) | Data | What a route may run, and the smallest confidence it accepts. |
-| [`RouteDecision`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/routing.py#L19) | Data | The router's suggestion. |
+| [`BaseToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/tools.py#L41) | Implement this | A client for one tool or service, with timeout, retry and a typed result. |
+| [`RestToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/tools.py#L170) | Implement this | The REST version of `BaseToolService`. |
+| [`MCPToolService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/tools.py#L187) | Implement this | The Model Context Protocol version, over HTTP. |
+| [`BaseMCPServer`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/tools.py#L224) | Implement this | Publishes your tool services as an MCP server. |
+| [`gateway_user`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L56) | Call this | Runs a workflow with the signed-in user's token, for the gateway tools that ask for it. |
+| [`CapabilityRegistry`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L236) | Call this | Lists business capabilities and the implementations allowed to serve them. |
+| [`CapabilitySpec`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L172) | Data | One business capability: its version, input, output and risk. |
+| [`ImplementationBinding`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L120) | Data | One implementation of a capability, and which versions it serves. |
+| [`CapabilityRequest`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L216) | Data | A request for a capability by business name, not by tool name. |
+| [`CapabilityReadTool`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L274) | Call this | Exposes a read-only capability as an ordinary tool. |
+| [`IntentRouter`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/routing.py#L64) | Call this | Suggests which capability fits a request. It never runs anything itself. |
+| [`CapabilityRoute`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/routing.py#L44) | Data | Connects an intent to one capability and version. |
+| [`RouteBinding`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/routing.py#L32) | Data | What a route may run, and the smallest confidence it accepts. |
+| [`RouteDecision`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/routing.py#L19) | Data | The router's suggestion. |
 
 ### Governance stages
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseGovernanceFramework`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/governance.py#L30) | Implement this | Holds the ordered stages and the tool policy of an application. |
-| [`IngressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L68) | Implement this | A check before the model or a tool runs. |
-| [`EgressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L82) | Implement this | A check on the answer before the caller sees it. |
-| [`CapacityStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L114) | Call this | Refuses work when the service is full or a dependency is down. |
-| [`InflightLimiter`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L92) | Call this | Counts the requests in progress for `CapacityStage`. |
-| [`TokenBudgetStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L132) | Call this | Stops before another model call when the token budget is used. |
-| [`FirewallStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L269) | Call this | Refuses your injection patterns in every text of the request, except in `trusted_fields`. Masking and the maximum length apply to `fields`, which is `query` by default. |
-| [`ApprovalStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L146) | Call this | Pauses for a person when your rule says so. |
-| [`SandboxStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L167) | Call this | Requires a sandbox setting before a pending MCP tool runs. |
-| [`RedactionStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L324) | Call this | Masks sensitive text in the answer, and in its parsed output. |
-| [`compile_redactions`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L181) | Call this | Turns masking rules into the form the stages expect. |
-| [`redact_text`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L186) | Call this | Applies masking rules to one text. |
-| [`ManagedGuardrailStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L356) | Implement this | Sends every text of the request to a provider's guardrail service, except the fields in `guardrail_trusted_fields`. |
-| [`ManagedGuardrailEgressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L451) | Implement this | Uses a provider's guardrail service on the answer, and on its parsed output. |
-| [`GuardrailVerdict`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L347) | Data | What a guardrail service said about a text. |
-| [`BaseValidationService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/validation.py#L35) | Implement this | Checks the request before any agent runs. |
-| [`ValidationResult`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/validation.py#L30) | Data | Valid or not, with the errors. |
+| [`BaseGovernanceFramework`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/governance.py#L30) | Implement this | Holds the ordered stages and the tool policy of an application. |
+| [`IngressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L68) | Implement this | A check before the model or a tool runs. |
+| [`EgressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L82) | Implement this | A check on the answer before the caller sees it. |
+| [`CapacityStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L114) | Call this | Refuses work when the service is full or a dependency is down. |
+| [`InflightLimiter`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L92) | Call this | Counts the requests in progress for `CapacityStage`. |
+| [`TokenBudgetStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L132) | Call this | Stops before another model call when the token budget is used. |
+| [`FirewallStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L269) | Call this | Refuses your injection patterns in every text of the request, except in `trusted_fields`. Masking and the maximum length apply to `fields`, which is `query` by default. |
+| [`ApprovalStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L146) | Call this | Pauses for a person when your rule says so. |
+| [`SandboxStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L167) | Call this | Requires a sandbox setting before a pending MCP tool runs. |
+| [`RedactionStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L324) | Call this | Masks sensitive text in the answer, and in its parsed output. |
+| [`compile_redactions`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L181) | Call this | Turns masking rules into the form the stages expect. |
+| [`redact_text`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L186) | Call this | Applies masking rules to one text. |
+| [`ManagedGuardrailStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L356) | Implement this | Sends every text of the request to a provider's guardrail service, except the fields in `guardrail_trusted_fields`. |
+| [`ManagedGuardrailEgressStage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L451) | Implement this | Uses a provider's guardrail service on the answer, and on its parsed output. |
+| [`GuardrailVerdict`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L347) | Data | What a guardrail service said about a text. |
+| [`BaseValidationService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/validation.py#L35) | Implement this | Checks the request before any agent runs. |
+| [`ValidationResult`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/validation.py#L30) | Data | Valid or not, with the errors. |
 
 ### Models
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseLLMAgentService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm.py#L135) | Implement this | The one gateway to a model: limits, retries, caching and accounting. Provider adapters subclass it. |
-| [`Message`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L124) | Data | One message, in the same shape for every provider. |
-| [`ModelResult`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L161) | Data | What an adapter returns, in the same shape for every provider. |
-| [`ToolCall`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L62) | Data | A tool the model asked for. |
-| [`ToolDeclaration`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L82) | Data | A tool described to the model. |
-| [`Usage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L96) | Data | Tokens in, out and cached. |
-| [`StopReason`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm_types.py#L37) | Data | Why the model stopped. |
-| [`schema_errors`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/schema_check.py#L26) | Call this | Lists where a value breaks a JSON schema. |
-| [`build_profile_llm`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/model_bootstrap.py#L14) | Call this | The model of a profile, or a simulated one when no profile is set. |
+| [`BaseLLMAgentService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm.py#L135) | Implement this | The one gateway to a model: limits, retries, caching and accounting. Provider adapters subclass it. |
+| [`Message`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L124) | Data | One message, in the same shape for every provider. |
+| [`ModelResult`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L161) | Data | What an adapter returns, in the same shape for every provider. |
+| [`ToolCall`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L62) | Data | A tool the model asked for. |
+| [`ToolDeclaration`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L82) | Data | A tool described to the model. |
+| [`Usage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L96) | Data | Tokens in, out and cached. |
+| [`StopReason`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm_types.py#L37) | Data | Why the model stopped. |
+| [`schema_errors`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/schema_check.py#L26) | Call this | Lists where a value breaks a JSON schema. |
+| [`build_profile_llm`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/model_bootstrap.py#L14) | Call this | The model of a profile, or a simulated one when no profile is set. |
 | `REASONING_EFFORTS` | Data | The accepted reasoning effort values. |
 
 ### Retrieval
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`RAGPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L567) | Implement this | Both sides of retrieval in one object. |
-| [`BaseRAGPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L274) | Implement this | The read side: retrieve, rerank and check an answer. |
-| [`SearchFilter`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L53) | Data | Which passages a search may return, by the fields stored with them. |
-| [`chunk_field`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L118) | Call this | Reads a named field of a passage. |
-| [`standard_hit`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L130) | Call this | Puts the fields of a citation at the top of a search result. |
-| [`check_description`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L229) | Call this | Refuses an index that another embedding model has filled. |
-| [`BaseIndexingPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L431) | Implement this | The write side: split, embed and store documents. |
-| [`BaseEmbeddingModel`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L29) | Implement this | One embedding model for both sides. |
-| [`BaseVectorIndex`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L138) | Implement this | One index, separated by tenant. |
-| [`BaseReranker`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L208) | Implement this | Reorders the hits for a question. |
-| [`PagedIndex`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/paged_index.py#L36) | Call this | Walks a list of ids page by page. |
-| [`check_dimensions`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L219) | Call this | Refuses an index built for another vector size. |
+| [`RAGPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L567) | Implement this | Both sides of retrieval in one object. |
+| [`BaseRAGPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L274) | Implement this | The read side: retrieve, rerank and check an answer. |
+| [`SearchFilter`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L53) | Data | Which passages a search may return, by the fields stored with them. |
+| [`chunk_field`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L118) | Call this | Reads a named field of a passage. |
+| [`standard_hit`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L130) | Call this | Puts the fields of a citation at the top of a search result. |
+| [`check_description`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L229) | Call this | Refuses an index that another embedding model has filled. |
+| [`BaseIndexingPipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L431) | Implement this | The write side: split, embed and store documents. |
+| [`BaseEmbeddingModel`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L29) | Implement this | One embedding model for both sides. |
+| [`BaseVectorIndex`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L138) | Implement this | One index, separated by tenant. |
+| [`BaseReranker`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L208) | Implement this | Reorders the hits for a question. |
+| [`PagedIndex`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/paged_index.py#L36) | Call this | Walks a list of ids page by page. |
+| [`check_dimensions`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L219) | Call this | Refuses an index built for another vector size. |
 
 ### Providers and configuration
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`bindings_from_profile`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L367) | Call this | Loads a provider profile. This is where you choose a provider. |
-| [`Bindings`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L246) | Data | The objects a profile connects. `config()` feeds a run; `verify()` checks features at start. |
-| [`Profile`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L188) | Data | The content of a profile. |
-| [`register_provider_package`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/bindings.py#L83) | Call this | Allows a package's classes to be named in a profile. |
-| [`register_capability`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capabilities.py#L40) | Call this | Adds a feature name that a provider package can declare. |
-| [`capabilities_of`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capabilities.py#L58) | Call this | The features an object declares. |
-| [`resolve_config`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L327) | Call this | Reads one setting: call, then config, environment, profile, default. |
-| [`scoped_config`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L356) | Call this | The settings for one agent or tenant. |
-| [`register_config_key`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L309) | Call this | Adds your own setting to the registry. |
-| [`unknown_config_keys`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L403) | Call this | Finds misspelled settings. |
-| [`config_reference_markdown`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L410) | Call this | Writes the full list of settings as a table. |
-| [`env_example`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L429) | Call this | Writes an example environment file. |
-| [`ConfigKey`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/config.py#L87) | Data | One registered setting. |
+| [`bindings_from_profile`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L367) | Call this | Loads a provider profile. This is where you choose a provider. |
+| [`Bindings`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L246) | Data | The objects a profile connects. `config()` feeds a run; `verify()` checks features at start. |
+| [`Profile`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L188) | Data | The content of a profile. |
+| [`register_provider_package`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/bindings.py#L83) | Call this | Allows a package's classes to be named in a profile. |
+| [`register_capability`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capabilities.py#L40) | Call this | Adds a feature name that a provider package can declare. |
+| [`capabilities_of`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capabilities.py#L58) | Call this | The features an object declares. |
+| [`resolve_config`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L327) | Call this | Reads one setting: call, then config, environment, profile, default. |
+| [`scoped_config`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L356) | Call this | The settings for one agent or tenant. |
+| [`register_config_key`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L309) | Call this | Adds your own setting to the registry. |
+| [`unknown_config_keys`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L403) | Call this | Finds misspelled settings. |
+| [`config_reference_markdown`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L410) | Call this | Writes the full list of settings as a table. |
+| [`env_example`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L429) | Call this | Writes an example environment file. |
+| [`ConfigKey`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/config.py#L87) | Data | One registered setting. |
 | `E2A_CONFIG` | Data | The registry of all settings. |
 
 ### Stores, locks and messages
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseIdempotencyStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L288) | Implement this | One owner per request key, so a repeat does not run twice. |
-| [`BaseCheckpointStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L348) | Implement this | Where a paused workflow waits for a decision. |
-| [`BaseTransactionalStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L85) | Implement this | Versioned reads and writes that detect a conflict. |
-| [`BaseCacheStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L131) | Implement this | A cache with a lifetime per entry. |
-| [`BaseDistributedLock`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L433) | Implement this | A lock that expires, with a token that shows who holds it. |
-| [`LeaseHandle`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L299) | Data | Proof that you hold a lock. |
-| [`ClaimResult`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L277) | Data | What a claim on a request key returned. |
-| [`ClaimStatus`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L175) | Data | Claimed, in progress, replayed, conflict, recovery required or failed. |
-| [`CommitResult`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L286) | Data | Whether a versioned write was committed. |
-| [`BaseMessageBroker`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L73) | Implement this | Publish and receive on one message broker. |
-| [`BrokerMessage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L42) | Data | One delivered message. |
-| [`IdempotentConsumer`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L199) | Implement this | Handles a repeated message once. |
-| [`BaseOutboxStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L364) | Implement this | Saves an event in the same transaction as the data. |
-| [`BaseOutboxSweeper`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L533) | Implement this | Sends saved events that were not sent yet. |
-| [`BrokerOutboxSweeper`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L484) | Call this | The sweeper for an outbox store and a broker. |
-| [`BaseReconciliationService`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L609) | Implement this | Settles requests whose result is unknown. |
-| [`BaseWebhookDispatcher`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L461) | Implement this | Sends signed webhooks. |
-| [`BaseSchemaTransformer`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L494) | Implement this | Converts events between versions. |
-| [`InMemoryBroker`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L115) | Call this | A broker for tests, in one process. |
-| [`InMemoryOutboxStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/messaging.py#L414) | Call this | An outbox for tests, in one process. |
+| [`BaseIdempotencyStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L288) | Implement this | One owner per request key, so a repeat does not run twice. |
+| [`BaseCheckpointStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L348) | Implement this | Where a paused workflow waits for a decision. |
+| [`BaseTransactionalStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L85) | Implement this | Versioned reads and writes that detect a conflict. |
+| [`BaseCacheStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L131) | Implement this | A cache with a lifetime per entry. |
+| [`BaseDistributedLock`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L433) | Implement this | A lock that expires, with a token that shows who holds it. |
+| [`LeaseHandle`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L299) | Data | Proof that you hold a lock. |
+| [`ClaimResult`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L277) | Data | What a claim on a request key returned. |
+| [`ClaimStatus`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L175) | Data | Claimed, in progress, replayed, conflict, recovery required or failed. |
+| [`CommitResult`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L286) | Data | Whether a versioned write was committed. |
+| [`BaseMessageBroker`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L73) | Implement this | Publish and receive on one message broker. |
+| [`BrokerMessage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L42) | Data | One delivered message. |
+| [`IdempotentConsumer`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L199) | Implement this | Handles a repeated message once. |
+| [`BaseOutboxStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L364) | Implement this | Saves an event in the same transaction as the data. |
+| [`BaseOutboxSweeper`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L533) | Implement this | Sends saved events that were not sent yet. |
+| [`BrokerOutboxSweeper`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L484) | Call this | The sweeper for an outbox store and a broker. |
+| [`BaseReconciliationService`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L609) | Implement this | Settles requests whose result is unknown. |
+| [`BaseWebhookDispatcher`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L461) | Implement this | Sends signed webhooks. |
+| [`BaseSchemaTransformer`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L494) | Implement this | Converts events between versions. |
+| [`InMemoryBroker`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L115) | Call this | A broker for tests, in one process. |
+| [`InMemoryOutboxStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/messaging.py#L414) | Call this | An outbox for tests, in one process. |
 
 ### Conversation and memory
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`ConversationStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L54) | Implement this | Versioned conversation history per tenant and participant. |
-| [`Conversation`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L47) | Data | One conversation at one version. |
-| [`ConversationMessage`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L31) | Data | One stored message with its evidence. |
-| [`EvidenceRef`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L16) | Data | A pointer to a source and its version. |
-| [`WorkflowRef`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L23) | Data | A pointer to a workflow and its status. |
-| [`InMemoryConversationStore`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L147) | Call this | Conversation history for tests. |
-| [`run_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L142) | Call this | Runs one chat turn around your workflow at most once, and stores it whole. |
-| [`TurnAnswer`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L54) | Data | What the work of a turn returns: the answer and the workflow it started. |
-| [`TurnResult`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L86) | Data | Returned by `run_turn`: `DONE`, `REPEATED` or `UNRESOLVED`. |
-| [`abandon_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L199) | Call this | Closes a turn whose process stopped, so that the conversation goes on. |
-| [`open_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L105) | Call this | The turn that has no result yet, if there is one. |
-| [`turn_key`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L122) | Call this | The request key of a turn, the same on every instance. |
-| [`history_messages`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L112) | Call this | The stored dialogue as messages for a model. |
-| [`BaseMemoryManager`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L505) | Implement this | Chooses what an agent remembers between turns. |
-| [`SlidingWindowMemory`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/turns.py#L24) | Call this | Keeps the newest turns whole, and drops older ones. |
-| [`BasePromptRegistry`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L32) | Implement this | Supplies prompts by name and version. |
+| [`ConversationStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L54) | Implement this | Versioned conversation history per tenant and participant. |
+| [`Conversation`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L47) | Data | One conversation at one version. |
+| [`ConversationMessage`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L31) | Data | One stored message with its evidence. |
+| [`EvidenceRef`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L16) | Data | A pointer to a source and its version. |
+| [`WorkflowRef`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L23) | Data | A pointer to a workflow and its status. |
+| [`InMemoryConversationStore`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L147) | Call this | Conversation history for tests. |
+| [`run_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L142) | Call this | Runs one chat turn around your workflow at most once, and stores it whole. |
+| [`TurnAnswer`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L54) | Data | What the work of a turn returns: the answer and the workflow it started. |
+| [`TurnResult`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L86) | Data | Returned by `run_turn`: `DONE`, `REPEATED` or `UNRESOLVED`. |
+| [`abandon_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L199) | Call this | Closes a turn whose process stopped, so that the conversation goes on. |
+| [`open_turn`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L105) | Call this | The turn that has no result yet, if there is one. |
+| [`turn_key`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L122) | Call this | The request key of a turn, the same on every instance. |
+| [`history_messages`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L112) | Call this | The stored dialogue as messages for a model. |
+| [`BaseMemoryManager`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L505) | Implement this | Chooses what an agent remembers between turns. |
+| [`SlidingWindowMemory`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/turns.py#L24) | Call this | Keeps the newest turns whole, and drops older ones. |
+| [`BasePromptRegistry`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L32) | Implement this | Supplies prompts by name and version. |
 
 ### Identity and credentials
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BaseIdentityResolver`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/identity.py#L68) | Implement this | Turns verified token claims into an identity. |
-| [`ClaimMapIdentityResolver`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/identity.py#L128) | Call this | The resolver driven by a mapping in the configuration. |
-| [`Identity`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/identity.py#L45) | Data | The tenant, subject and roles of the caller. |
-| [`require_roles`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/identity.py#L133) | Call this | Refuses a caller who lacks a role. |
-| [`BaseCredentialProvider`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L61) | Implement this | Supplies credentials for tools and gateways. |
-| [`TokenCredentialProvider`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/ports.py#L75) | Call this | The simple version: one bearer token from the settings. |
+| [`BaseIdentityResolver`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/identity.py#L68) | Implement this | Turns verified token claims into an identity. |
+| [`ClaimMapIdentityResolver`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/identity.py#L128) | Call this | The resolver driven by a mapping in the configuration. |
+| [`Identity`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/identity.py#L45) | Data | The tenant, subject and roles of the caller. |
+| [`require_roles`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/identity.py#L133) | Call this | Refuses a caller who lacks a role. |
+| [`BaseCredentialProvider`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L61) | Implement this | Supplies credentials for tools and gateways. |
+| [`TokenCredentialProvider`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/ports.py#L75) | Call this | The simple version: one bearer token from the settings. |
 
 ### Resilience
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`ResiliencePolicy`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L205) | Call this | Retry, circuit breaker and bulkhead for one dependency. |
-| [`RetryBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L101) | Call this | Limits retries to a share of normal traffic. |
-| [`CircuitBreaker`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L130) | Call this | Stops calling a dependency that keeps failing. |
-| [`Bulkhead`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L176) | Call this | Limits the calls in progress to one dependency. |
-| [`validate_capacity`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L317) | Call this | Checks that the worker, pool and queue sizes fit together. |
-| [`run_sync`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/resilience.py#L61) | Call this | Runs an async call from normal code. |
-| [`classify_error`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L246) | Call this | Says what kind of failure an upstream call had. |
-| [`ErrorClass`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L200) | Data | The kind of failure, and how long to wait. |
-| [`is_retryable`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L93) | Call this | Whether the same request may succeed if it is sent again. |
-| [`outcome_of`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L113) | Call this | Reads the typed outcome of a tool result. |
-| [`PhysicalOutcome`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L103) | Data | `COMMITTED`, `NOT_COMMITTED` or `UNKNOWN`. Evidence, not the model's word. |
+| [`ResiliencePolicy`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L205) | Call this | Retry, circuit breaker and bulkhead for one dependency. |
+| [`RetryBudget`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L101) | Call this | Limits retries to a share of normal traffic. |
+| [`CircuitBreaker`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L130) | Call this | Stops calling a dependency that keeps failing. |
+| [`Bulkhead`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L176) | Call this | Limits the calls in progress to one dependency. |
+| [`validate_capacity`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L317) | Call this | Checks that the worker, pool and queue sizes fit together. |
+| [`run_sync`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/resilience.py#L61) | Call this | Runs an async call from normal code. |
+| [`classify_error`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L246) | Call this | Says what kind of failure an upstream call had. |
+| [`ErrorClass`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L200) | Data | The kind of failure, and how long to wait. |
+| [`is_retryable`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L93) | Call this | Whether the same request may succeed if it is sent again. |
+| [`outcome_of`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L113) | Call this | Reads the typed outcome of a tool result. |
+| [`PhysicalOutcome`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L103) | Data | `COMMITTED`, `NOT_COMMITTED` or `UNKNOWN`. Evidence, not the model's word. |
 
 ### Evaluation and telemetry
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`EvalOutcome`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L57) | Data | A score, whether it passed, and why. |
-| [`score_case`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L276) | Call this | Scores one test case against the state of a run. |
-| [`calibration_report`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L466) | Call this | Compares a grader's scores with human verdicts. |
-| [`promote_candidates`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L497) | Call this | Picks production records worth a regression test. |
-| [`BaseOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L345) | Implement this | Receives finished runs for scoring, outside the request. |
-| [`ScoringOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L405) | Call this | Scores finished runs in the background. |
-| [`RecordingOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L375) | Call this | Writes finished runs to a file. |
-| [`OutboxOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/evals.py#L390) | Call this | Sends finished runs through the outbox. |
-| [`BaseObservability`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/observability.py#L102) | Implement this | Exports traces, metrics and logs. |
-| [`SpanHandle`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/observability.py#L41) | Data | What `span()` gives you, to add facts such as token counts. |
+| [`EvalOutcome`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L57) | Data | A score, whether it passed, and why. |
+| [`score_case`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L276) | Call this | Scores one test case against the state of a run. |
+| [`calibration_report`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L466) | Call this | Compares a grader's scores with human verdicts. |
+| [`promote_candidates`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L497) | Call this | Picks production records worth a regression test. |
+| [`BaseOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L345) | Implement this | Receives finished runs for scoring, outside the request. |
+| [`ScoringOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L405) | Call this | Scores finished runs in the background. |
+| [`RecordingOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L375) | Call this | Writes finished runs to a file. |
+| [`OutboxOnlineEvaluator`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/evals.py#L390) | Call this | Sends finished runs through the outbox. |
+| [`BaseObservability`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/observability.py#L102) | Implement this | Exports traces, metrics and logs. |
+| [`SpanHandle`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/observability.py#L41) | Data | What `span()` gives you, to add facts such as token counts. |
 | `E2A_METRICS` | Data | The names of the metrics E2A emits. |
 
 ### Delivery
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`BasePipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/pipeline.py#L49) | Implement this | A release pipeline with the framework's own checks. |
-| [`BaseInfraProvisioner`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/infra.py#L30) | Implement this | Produces and checks infrastructure for a deployment. |
+| [`BasePipeline`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/pipeline.py#L49) | Implement this | A release pipeline with the framework's own checks. |
+| [`BaseInfraProvisioner`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/infra.py#L30) | Implement this | Produces and checks infrastructure for a deployment. |
 
 ### Errors
 
 | Name | Mark | What it is for |
 |---|---|---|
-| [`GovernanceRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L20) | Error | Any refusal by a stage. Carries `code`, `stage`, `reason` and `retryable`. |
-| [`CapacityRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L35) | Error | The service is full. Can be retried. |
-| [`TokenBudgetRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L40) | Error | The token budget is used. |
-| [`FirewallRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L45) | Error | The input was refused. |
-| [`SandboxRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L50) | Error | A sandbox is required. |
-| [`ToolRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L55) | Error | A tool call was refused. |
-| [`ToolDenied`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/context.py#L235) | Error | This agent may not use this tool. |
-| [`MaterialToolRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/delegated.py#L43) | Error | A tool that changes data was offered to a managed runtime. |
-| [`IdentityRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/identity.py#L40) | Error | The caller's identity is missing or not enough. |
-| [`ApprovalRequired`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/stages.py#L60) | Error | Not a failure: the run waits for a person. |
-| [`ResumeRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/workflows.py#L119) | Error | The decision was refused: unknown, already made, or not allowed for this person. |
-| [`DehydrationInterrupt`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L37) | Error | Not a failure: the signal that a workflow is pausing. |
-| [`NFRViolationError`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L46) | Error | A measured limit was broken. The next four are kinds of it. |
-| [`AdmissionTimeout`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L72) | Error | No free capacity within the allowed wait. |
-| [`DeadlineExceeded`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L77) | Error | The request ran out of time. |
-| [`CircuitOpenError`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L81) | Error | The dependency is failing, so the call was not tried. |
-| [`BulkheadFullError`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L85) | Error | Too many calls to one dependency. |
-| [`ConcurrencyConflict`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L65) | Error | Someone else changed the data first. |
-| [`ConversationConflict`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/conversation.py#L12) | Error | Someone else added to the conversation first. |
-| [`BudgetExceeded`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/adaptive.py#L10) | Error | The adaptive turn reached a limit. |
-| [`DelegatedTurnLimit`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/delegated.py#L47) | Error | A managed runtime asked for too many tool calls. |
-| [`ModelRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/core.py#L185) | Error | The model declined for policy reasons. |
-| [`StructuredOutputInvalid`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm.py#L99) | Error | The structured answer does not match its schema. |
-| [`StructuredOutputUnsupported`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/llm.py#L95) | Error | This model does not offer structured output. |
-| [`CapabilityError`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capabilities.py#L36) | Error | The deployment needs a feature that nothing provides. |
-| [`CapabilityReadUnavailable`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/capability_resolution.py#L270) | Error | A capability's source is unavailable for now. |
-| [`FilterNotSupported`](https://github.com/subhamviky/e2a-framework/blob/v1.29.0/reference/e2a/rag.py#L45) | Error | A search got a filter that its index cannot apply. Nothing was searched. |
+| [`GovernanceRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L20) | Error | Any refusal by a stage. Carries `code`, `stage`, `reason` and `retryable`. |
+| [`CapacityRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L35) | Error | The service is full. Can be retried. |
+| [`TokenBudgetRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L40) | Error | The token budget is used. |
+| [`FirewallRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L45) | Error | The input was refused. |
+| [`SandboxRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L50) | Error | A sandbox is required. |
+| [`ToolRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L55) | Error | A tool call was refused. |
+| [`ToolDenied`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/context.py#L235) | Error | This agent may not use this tool. |
+| [`MaterialToolRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/delegated.py#L43) | Error | A tool that changes data was offered to a managed runtime. |
+| [`IdentityRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/identity.py#L40) | Error | The caller's identity is missing or not enough. |
+| [`ApprovalRequired`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/stages.py#L60) | Error | Not a failure: the run waits for a person. |
+| [`ResumeRefused`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/workflows.py#L119) | Error | The decision was refused: unknown, already made, or not allowed for this person. |
+| [`DehydrationInterrupt`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L37) | Error | Not a failure: the signal that a workflow is pausing. |
+| [`NFRViolationError`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L46) | Error | A measured limit was broken. The next four are kinds of it. |
+| [`AdmissionTimeout`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L72) | Error | No free capacity within the allowed wait. |
+| [`DeadlineExceeded`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L77) | Error | The request ran out of time. |
+| [`CircuitOpenError`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L81) | Error | The dependency is failing, so the call was not tried. |
+| [`BulkheadFullError`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L85) | Error | Too many calls to one dependency. |
+| [`ConcurrencyConflict`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L65) | Error | Someone else changed the data first. |
+| [`ConversationConflict`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/conversation.py#L12) | Error | Someone else added to the conversation first. |
+| [`BudgetExceeded`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/adaptive.py#L10) | Error | The adaptive turn reached a limit. |
+| [`DelegatedTurnLimit`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/delegated.py#L47) | Error | A managed runtime asked for too many tool calls. |
+| [`ModelRefusal`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/core.py#L185) | Error | The model declined for policy reasons. |
+| [`StructuredOutputInvalid`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm.py#L99) | Error | The structured answer does not match its schema. |
+| [`StructuredOutputUnsupported`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/llm.py#L95) | Error | This model does not offer structured output. |
+| [`CapabilityError`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capabilities.py#L36) | Error | The deployment needs a feature that nothing provides. |
+| [`CapabilityReadUnavailable`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/capability_resolution.py#L270) | Error | A capability's source is unavailable for now. |
+| [`FilterNotSupported`](https://github.com/subhamviky/e2a-framework/blob/v1.30.0/reference/e2a/rag.py#L45) | Error | A search got a filter that its index cannot apply. Nothing was searched. |
 
 ## Left out on purpose
 
