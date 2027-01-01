@@ -92,7 +92,7 @@ max_parameters = 5
 enforcement = "warn"        # or "block", from block_from on
 ```
 
-With `warn`, `aidlc-verify` reports what a changed Python function misses and passes. With `block`, it fails the pull request. The gate checks Python only; Java names are checked in review.
+With `warn`, `aidlc-verify` reports what a changed Python function misses and passes. With `block`, it fails the pull request. The gate checks Python only; Java names are checked in review. See [Coding standard and convention](coding-standard.md).
 
 ## What you write
 
