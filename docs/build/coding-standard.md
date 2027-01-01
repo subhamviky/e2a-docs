@@ -9,7 +9,7 @@ Every service in the E2A family follows one written standard: spec-first changes
 A project declares its naming rules and enforcement mode in `coding_convention.toml` at the service root:
 
 ```toml
-profile = "e2a-default"      # "e2a-default", "custom", or "none" (A2C v1.24.0 also accepts "prefix-style")
+profile = "e2a-default"      # "e2a-default", "custom", or "none"
 max_parameters = 5
 enforcement = "warn"         # "warn" or "block"
 # block_from = 2027-02-01    # optional: warn before this date, block from it on
@@ -17,7 +17,7 @@ enforcement = "warn"         # "warn" or "block"
 
 | Key | Purpose |
 |---|---|
-| `profile` | Selects a built-in pattern set (`e2a-default`, or `prefix-style` in A2C v1.24.0), `custom`, or `none` to opt out |
+| `profile` | Selects the built-in pattern set (`e2a-default`), `custom`, or `none` to opt out |
 | `max_parameters` | Maximum parameters besides `self` and `ctx` (default `5`) |
 | `enforcement` | `warn` reports findings without failing; `block` fails `aidlc-verify` |
 | `block_from` | Optional date before which `block` behaves as `warn` |
